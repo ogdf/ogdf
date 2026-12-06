@@ -18,10 +18,10 @@ if "%2" == "gurobi" (
         set "gurobiconfig=!gurobiconfig!md2019.lib"
     )
 
-    :: Uses cmake.exe and MSBuild.exe delivered with Visual Studio 2019, found via PATH environment variable
-    cmake !gurobiconfig! %cmakeconfig% -DCOIN_SOLVER=GRB -DCOIN_EXTERNAL_SOLVER_INCLUDE_DIRECTORIES=%GUROBI_HOME%\\include "Visual Studio 16 2019" -A x64 .
+    :: Uses cmake.exe and MSBuild.exe delivered with Visual Studio 2026, found via PATH environment variable
+    cmake !gurobiconfig! %cmakeconfig% -DCOIN_SOLVER=GRB -DCOIN_EXTERNAL_SOLVER_INCLUDE_DIRECTORIES=%GUROBI_HOME%\\include -G "Visual Studio 18 2026" -A x64 .
 ) else (
-    cmake %cmakeconfig% "Visual Studio 16 2019" -A x64 .
+    cmake %cmakeconfig% -G "Visual Studio 18 2026" -A x64 .
 )
 endlocal
 
