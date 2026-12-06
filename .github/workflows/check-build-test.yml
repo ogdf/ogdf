@@ -349,8 +349,6 @@ jobs:
       CCACHE_COMPILERCHECK: ${{ matrix.os != 'windows-latest' && '"%compiler% -v"' || '' }}
     steps:
       - uses: actions/checkout@v4
-      - uses: microsoft/setup-msbuild@v2 # windows
-        if: runner.os == 'Windows'
       - run: brew install coreutils findutils # macos
         if: runner.os == 'macOS'
       - uses: conda-incubator/setup-miniconda@v3
@@ -462,7 +460,6 @@ jobs:
     needs: [ style, dirs, self-sufficiency, docs ]
     steps:
       - uses: actions/checkout@v4
-      - uses: microsoft/setup-msbuild@v2
       - name: Set-up ccache
         uses: hendrikmuhs/ccache-action@v1.2
         with:
