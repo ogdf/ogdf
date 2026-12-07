@@ -99,7 +99,7 @@ void NodeColoringHalldorsson::performHalldorsson(const Graph& graph, List<node>&
 	}
 
 	// Perform the recursive algorithm with the smallest possible parameter k
-	bool halldorssonResult = halldorssonRecursive(graph, independentSet, k, alpha);
+	OGDF_IF_DBG(bool halldorssonResult =) halldorssonRecursive(graph, independentSet, k, alpha);
 	OGDF_ASSERT(halldorssonResult);
 	OGDF_ASSERT(checkIndependentSet(graph, independentSet));
 }

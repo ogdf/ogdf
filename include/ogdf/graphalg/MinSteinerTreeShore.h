@@ -346,10 +346,12 @@ T MinSteinerTreeShore<T>::weightOf(const edge e) const {
 
 template<typename T>
 bool MinSteinerTreeShore<T>::validateMapping() const {
+#ifdef OGDF_DEBUG
 	for (edge e : m_graph.edges) {
 		OGDF_ASSERT(m_mapping[e] != nullptr);
 		OGDF_ASSERT(m_mapping[e]->graphOf() == m_originalGraph);
 	}
+#endif
 	return true;
 }
 

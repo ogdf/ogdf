@@ -103,7 +103,7 @@ public:
 		m_incidentEdgeForLeaf.init(*this, nullptr);
 		m_graphNodeForInnerNode.init(*this, nullptr);
 		apex = findSPQRApex(n);
-		pc_tree::PCNode* root = makePCNode(apex, nullptr, nullptr);
+		OGDF_IF_DBG(pc_tree::PCNode* root =) makePCNode(apex, nullptr, nullptr);
 		// findSPQRApex(n, true); // clear arrays
 		OGDF_ASSERT(getRootNode() == root);
 		node o = spqr.original(n);

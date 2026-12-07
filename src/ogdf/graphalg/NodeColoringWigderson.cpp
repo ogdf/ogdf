@@ -78,7 +78,7 @@ NColor NodeColoringWigderson::call(const Graph& graph, NodeArray<NColor>& colors
 
 	// Perform Wigderson with the smallest possible k
 	NColor tmp = start;
-	bool wigdersonResult = wigdersonCaller(graphMain, colorsMain, tmp, k);
+	OGDF_IF_DBG(bool wigdersonResult =) wigdersonCaller(graphMain, colorsMain, tmp, k);
 	NColor numColors = getMaximumNodeColor(colorsMain) + 1 - start;
 	start += numColors;
 	OGDF_ASSERT(wigdersonResult);

@@ -385,7 +385,9 @@ public:
 				contractIntoCluster(rand_adj);
 
 				OGDF_ASSERT(copy.representsCombEmbedding());
+#ifdef OGDF_DEBUG
 				node c1, c2;
+#endif
 				OGDF_ASSERT(isTriconnected(copy, c1, c2));
 				OGDF_ASSERT(isTriangulated());
 			}
@@ -431,10 +433,9 @@ public:
 	}
 
 	void contractIntoCluster(adjEntry adj) {
-		edge to_contract = adj->theEdge();
 		node u = adj->theNode();
 		node v = adj->twinNode();
-		OGDF_ASSERT(!to_contract->isSelfLoop());
+		OGDF_ASSERT(!adj->theEdge()->isSelfLoop());
 
 		// l.lout() << "Contracting node " << v << " (°" << v->degree() << ") into the cluster of "
 		// 		 << u << " (°" << u->degree() << ")" << std::endl;
@@ -453,7 +454,7 @@ public:
 		if (!adj->isSource()) {
 			copy.reverseEdge(adj->theEdge());
 		}
-		node r = copy.contract(adj->theEdge());
+		OGDF_IF_DBG(node r =) copy.contract(adj->theEdge());
 		OGDF_ASSERT(r == u);
 #ifdef OGDF_DEBUG
 		CG.consistencyCheck();

@@ -123,7 +123,7 @@ public:
 		edge ue = pq.G->newEdge(u, pq.nodeFromIndex(pct_u.front()));
 		pq.log.lout() << "Collapsing tree at u into " << pq.fmtPQNode(u, false) << " via edge #"
 					  << ue->index() << " " << ue << "." << std::endl;
-		int un = collapseTree(pq, u, 1, markers);
+		OGDF_IF_DBG(int un =) collapseTree(pq, u, 1, markers);
 		moveAdjToFront(*pq.G, pq.edgeFromIndex(u_first_adj_idx)->getAdj(u));
 		pq.log.lout(Logger::Level::Minor) << printIncidentEdges(u->adjEntries) << std::endl;
 		OGDF_ASSERT(un == pct_u.size());
@@ -134,7 +134,7 @@ public:
 		edge ve = pq.G->newEdge(v, pq.nodeFromIndex(pct_v.front()));
 		pq.log.lout() << "Collapsing tree at v into " << pq.fmtPQNode(v, false) << " via edge #"
 					  << ve->index() << " " << ve << "." << std::endl;
-		int vn = collapseTree(pq, v, 2, markers);
+		OGDF_IF_DBG(int vn =) collapseTree(pq, v, 2, markers);
 		moveAdjToBack(*pq.G, pq.edgeFromIndex(v_last_adj_idx)->getAdj(v));
 		pq.log.lout(Logger::Level::Minor) << printIncidentEdges(v->adjEntries) << std::endl;
 		OGDF_ASSERT(vn == pct_v.size());
@@ -180,7 +180,7 @@ public:
 			if (!adj->isSource()) {
 				pq.G->reverseEdge(adj->theEdge());
 			}
-			node ret = pq.G->contract(adj->theEdge());
+			OGDF_IF_DBG(node ret =) pq.G->contract(adj->theEdge());
 			OGDF_ASSERT(ret == root);
 
 			if (pred == nullptr) {
@@ -230,7 +230,7 @@ SyncPlan::Result SyncPlan::propagatePQ(node u, NodePCRotation* pct, NodePCRotati
 	Logger::Indent _(&log);
 
 	if (v_was_cut) {
-		Result result = encapsulate(v);
+		OGDF_IF_DBG(Result result =) encapsulate(v);
 		OGDF_ASSERT(result == SyncPlan::Result::SUCCESS);
 		for (node n : FilteringBFS(*G, {v})) {
 			if (n != v) {
@@ -439,7 +439,7 @@ SyncPlan::Result SyncPlan::propagatePQ(node u, NodePCRotation* pct, NodePCRotati
 			// this contraction is always allowed, no matter what allow_contract_bb_pipe says
 			bool ac = true;
 			std::swap(ac, allow_contract_bb_pipe);
-			Result result = contract(ray);
+			OGDF_IF_DBG(Result result =) contract(ray);
 			std::swap(ac, allow_contract_bb_pipe);
 			OGDF_ASSERT(result == SyncPlan::Result::SUCCESS);
 		}

@@ -61,7 +61,7 @@ go_bandit([]() {
 		return C.lastFace();
 	};
 	auto deleteFace = [](CombinatorialEmbedding& C, face f) {
-		face o = C.joinFaces(f->firstAdj()->twin());
+		OGDF_IF_DBG(face o =) C.joinFaces(f->firstAdj()->twin());
 		OGDF_ASSERT(o != f);
 	};
 	auto clearFaces = [](CombinatorialEmbedding& C) { C.clear(); };

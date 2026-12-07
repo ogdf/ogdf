@@ -78,8 +78,8 @@ NColor NodeColoringBergerRompel::call(const Graph& graph, NodeArray<NColor>& col
 
 	// Perform Berger&Rompel with the smallest possible k
 	NColor numberColorsBegin = start;
-	bool bergerRompelResult = bergerRompelParameterized(graphMain, colorsMain, start, k, m_alpha);
-	OGDF_ASSERT(bergerRompelResult);
+	OGDF_IF_DBG(bool result =) bergerRompelParameterized(graphMain, colorsMain, start, k, m_alpha);
+	OGDF_ASSERT(result);
 	for (node v : graph.nodes) {
 		colors[v] = colorsMain[graphMain.copy(v)];
 	}

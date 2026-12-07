@@ -96,7 +96,7 @@ public:
 		auto [p1, n1] = getNodes(var1, !sign1);
 		auto [p2, n2] = getNodes(var2, !sign2);
 		edge e1 = newEdge(n1, p2);
-		edge e2 = newEdge(n2, p1);
+		OGDF_IF_DBG(edge e2 =) newEdge(n2, p1);
 		OGDF_ASSERT(e1->index() % 2 == 0);
 		OGDF_ASSERT(e1->index() + 1 == e2->index());
 		return e1->index();

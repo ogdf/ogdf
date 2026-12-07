@@ -45,7 +45,7 @@ namespace ogdf::sync_plan::internal {
 
 std::string to_string(const std::function<std::ostream&(std::ostream&)>& func) {
 	std::stringstream ss;
-	const std::ostream& ret = func(ss);
+	OGDF_IF_DBG(const std::ostream& ret =) func(ss);
 	OGDF_ASSERT(&ret == &ss);
 	return ss.str();
 }

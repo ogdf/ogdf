@@ -147,7 +147,7 @@ void SyncPlan::contractWheel(node centre) {
 		if (!adj->isSource()) {
 			G->reverseEdge(adj->theEdge());
 		}
-		node res = G->contract(adj->theEdge());
+		OGDF_IF_DBG(node res =) G->contract(adj->theEdge());
 		OGDF_ASSERT(res == centre);
 	}
 	is_wheel[centre] = false;

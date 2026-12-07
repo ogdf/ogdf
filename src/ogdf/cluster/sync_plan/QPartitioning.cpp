@@ -61,7 +61,7 @@ void QPartitioning::releaseQVertex(node n) {
 	int p = partitions[n];
 	partitions[n] = NO_PARTITION;
 	// room for improvement: the list is very short in our case, but do we really need to do this in our undo operations?
-	bool has_removed = partitioned_nodes[p].removeFirst(n);
+	OGDF_IF_DBG(bool has_removed =) partitioned_nodes[p].removeFirst(n);
 	OGDF_ASSERT(has_removed);
 	q_vertex_count--;
 }

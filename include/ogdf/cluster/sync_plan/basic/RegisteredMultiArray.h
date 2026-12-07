@@ -98,7 +98,7 @@ struct UsuallySmallMap {
 		}
 		if (m_size <= 0) {
 			ValueMapType& map = getValueMap();
-			int cnt = map.erase(key);
+			OGDF_IF_DBG(int cnt =) map.erase(key);
 			OGDF_ASSERT(cnt == 1);
 		} else if (m_size == 1) {
 			delete (ValuePairType*)m_value;

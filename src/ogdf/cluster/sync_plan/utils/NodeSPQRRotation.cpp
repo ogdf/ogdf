@@ -64,7 +64,7 @@ NodeSPQRRotation::RigidEmbedding::RigidEmbedding(Graph& G)
 			continue;
 		}
 		spqr.createSPQR(bc);
-		node root = spqr.spqrroot(bc);
+		OGDF_IF_DBG(node root =) spqr.spqrroot(bc);
 		OGDF_ASSERT(root != nullptr);
 	}
 
@@ -326,7 +326,7 @@ void NodeSPQRRotation::mapPartnerEdges() {
 	int reals = 0, reals2 = 0, bundle = 0;
 #endif
 	for (edge e : spqr.hEdgesSPQR(pnode)) {
-		bool is_virt = spqr.twinEdge(e) != nullptr;
+		OGDF_IF_DBG(bool is_virt = spqr.twinEdge(e) != nullptr);
 		bool is_real = spqr.original(e) != nullptr;
 		OGDF_ASSERT(is_virt != is_real);
 		if (is_real) {

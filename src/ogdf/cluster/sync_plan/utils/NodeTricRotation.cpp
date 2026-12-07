@@ -398,10 +398,12 @@ void NodeSSPQRRotation::mapPartnerEdges() {
 #endif
 			getIncidentRealEdgesInSubtree(adj->twin(), *skel, m_bundleEdgesForLeaf[leaf]);
 		}
+#ifdef OGDF_DEBUG
 		for (edge e : m_bundleEdgesForLeaf[leaf]) {
 			OGDF_ASSERT(e->graphOf() == m_G);
 			OGDF_ASSERT(e->isIncident(partner));
 		}
+#endif
 		OGDF_IF_DBG(deg += m_bundleEdgesForLeaf[leaf].size());
 		++leaf_it;
 	}
