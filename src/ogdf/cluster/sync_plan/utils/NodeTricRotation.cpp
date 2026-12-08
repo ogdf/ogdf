@@ -43,6 +43,7 @@
 #include <ogdf/cluster/sync_plan/utils/NodeTricRotation.h>
 #include <ogdf/graphalg/Triconnectivity.h>
 
+#include <cstddef>
 #include <ostream>
 #include <utility>
 #include <vector>

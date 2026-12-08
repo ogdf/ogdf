@@ -43,6 +43,7 @@
 #include <ogdf/decomposition/BCTree.h>
 #include <ogdf/decomposition/DynamicSPQRForest.h>
 
+#include <cstddef>
 #include <ostream>
 
 using namespace ogdf::pc_tree;

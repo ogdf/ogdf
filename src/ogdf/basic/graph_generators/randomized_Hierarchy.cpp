@@ -42,6 +42,7 @@
 #include <ogdf/basic/memory.h>
 
 #include <algorithm>
+#include <cstddef>
 #include <random>
 #include <vector>
 

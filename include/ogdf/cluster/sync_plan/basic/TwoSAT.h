@@ -35,6 +35,7 @@
 #include <ogdf/basic/basic.h>
 #include <ogdf/basic/simple_graph_alg.h>
 
+#include <cstddef>
 #include <utility>
 #include <vector>
 

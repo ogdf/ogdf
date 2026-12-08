@@ -47,6 +47,7 @@
 #include <ogdf/cluster/sync_plan/utils/Bijection.h>
 #include <ogdf/cluster/sync_plan/utils/Logging.h>
 
+#include <cstddef>
 #include <set>
 #include <sstream>
 #include <string>

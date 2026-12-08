@@ -41,7 +41,6 @@
 #include <ogdf/basic/SList.h>
 #include <ogdf/basic/basic.h>
 
-#include <cstddef>
 #include <functional>
 #include <initializer_list>
 #include <utility>
