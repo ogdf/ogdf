@@ -80,9 +80,9 @@ public:
 		OGDF_ASSERT(pos->index() % 2 == 0);
 		OGDF_ASSERT(pos->index() + 1 == neg->index());
 		m_assignment.push_back(false);
-		OGDF_ASSERT(m_node_map.size() == pos->index());
+		OGDF_ASSERT(m_node_map.size() == size_t(pos->index()));
 		m_node_map.push_back(pos);
-		OGDF_ASSERT(m_node_map.size() == neg->index());
+		OGDF_ASSERT(m_node_map.size() == size_t(neg->index()));
 		m_node_map.push_back(neg);
 		return (twosat_var)(pos->index() / 2);
 	}

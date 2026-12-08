@@ -97,7 +97,7 @@ go_bandit([] {
 								- OGDF_ALLOCATOR::memoryInThreadFreeList();
 					};
 					size_t used_before = get_used();
-					for (int i = 0; i < MAX; ++i) {
+					for (size_t i = 0; i < MAX; ++i) {
 						objects.push_back(new OGDFObject<OBJ_SIZE>());
 					}
 					AssertThat(get_used() - used_before, IsGreaterThanOrEqualTo(ALL_OBJS_SIZE));
@@ -134,7 +134,7 @@ go_bandit([] {
 
 				it("correctly defragments its thread free list", [&] {
 					PoolMemoryAllocator::defragThread();
-					for (int i = 0; i < MAX; ++i) { // first set of objects from main thread for later
+					for (size_t i = 0; i < MAX; ++i) { // first set of objects from main thread for later
 						objects.push_back(new OGDFObject<OBJ_SIZE>());
 					}
 					AssertThat(std::is_sorted(objects.begin(), objects.end()), IsTrue());
@@ -148,12 +148,12 @@ go_bandit([] {
 
 				ogdf::Thread([&] {
 					it("handles allocations and deletions mixed between threads", [&] {
-						for (int i = 0; i < MAX; ++i) { // second set of objects from side thread
+						for (size_t i = 0; i < MAX; ++i) { // second set of objects from side thread
 							objects.push_back(new OGDFObject<OBJ_SIZE>());
 						}
 						std::shuffle(objects.begin(), objects.end(), std::mt19937(randomSeed()));
 						AssertThat(objects.size(), Equals(MAX * 2));
-						for (int i = 0; i < MAX; ++i) { // half of objects deleted in side thread
+						for (size_t i = 0; i < MAX; ++i) { // half of objects deleted in side thread
 							delete objects.back();
 							objects.pop_back();
 						}
@@ -200,14 +200,14 @@ go_bandit([] {
 							std::vector<size_t> thread_sizes_new;
 							PoolMemoryAllocator::getThreadFreeListSizes(thread_sizes_new);
 							std::vector<OGDFObject<OBJ_SIZE>*> objects2;
-							for (int i = 0; i < thread_sizes_new.at(OBJ_SIZE); ++i) {
+							for (size_t i = 0; i < thread_sizes_new.at(OBJ_SIZE); ++i) {
 								objects2.push_back(new OGDFObject<OBJ_SIZE>());
 							}
 							PoolMemoryAllocator::getThreadFreeListSizes(thread_sizes_new);
-							AssertThat(thread_sizes_new.at(OBJ_SIZE), Equals(0));
+							AssertThat(thread_sizes_new.at(OBJ_SIZE), Equals(size_t(0)));
 
 							// now we should be using from the global list
-							for (int i = 0; i < MAX; ++i) {
+							for (size_t i = 0; i < MAX; ++i) {
 								objects.push_back(new OGDFObject<OBJ_SIZE>());
 							}
 							AssertThat(std::is_sorted(objects.begin(), objects.end()), IsTrue());

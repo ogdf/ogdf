@@ -259,7 +259,7 @@ NodeSSPQRRotation::NodeSSPQRRotation(const SimpleSPQRTree& _spqr, node n) : spqr
 			process(adj, *skel, root);
 		}
 	}
-	OGDF_ASSERT(getLeafCount() == n->degree());
+	OGDF_ASSERT(getLeafCount() == size_t(n->degree()));
 	OGDF_ASSERT(checkValid());
 }
 
@@ -325,7 +325,7 @@ PCNode* NodeSSPQRRotation::process(adjEntry skel_adj, OverlappingGraphCopy& skel
 				process(adj, *twin, n);
 				adj = adj->cyclicSucc();
 			}
-			OGDF_ASSERT(n->getDegree() >= twin_adj->theNode()->degree());
+			OGDF_ASSERT(n->getDegree() >= size_t(twin_adj->theNode()->degree()));
 			return n;
 		}
 	}

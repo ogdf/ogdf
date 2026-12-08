@@ -172,7 +172,7 @@ void copyEmbedding(const Graph& from, Graph& to, std::function<adjEntry(adjEntry
 			}
 		}
 
-		OGDF_ASSERT(order.size() == size_t(tn->degree()));
+		OGDF_ASSERT(order.size() == tn->degree());
 		to.sort(tn, order);
 	}
 }

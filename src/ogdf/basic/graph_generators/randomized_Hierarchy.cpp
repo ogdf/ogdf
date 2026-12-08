@@ -236,8 +236,8 @@ void randomProperMaximalLevelPlaneGraph(Graph& G, std::vector<std::vector<node>>
 
 	// create all edges on each level
 	for (int l = 0; l < K - 1; ++l) {
-		int lp = 0;
-		int up = 0;
+		size_t lp = 0;
+		size_t up = 0;
 		bool wrap_forw = false; // whether there is an edge from emb[l].back() to emb[l+1].front()
 		bool wrap_back = false; // whether there is an edge from emb[l].front() to emb[l+1].back()
 		while (true) {

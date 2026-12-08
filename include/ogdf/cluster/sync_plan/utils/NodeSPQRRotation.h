@@ -108,9 +108,9 @@ public:
 		OGDF_ASSERT(getRootNode() == root);
 		node o = spqr.original(n);
 		if (spqr.typeOfGNode(o) == BCTree::GNodeType::Normal) {
-			OGDF_ASSERT(getLeafCount() == o->degree());
+			OGDF_ASSERT(getLeafCount() == size_t(o->degree()));
 		} else {
-			OGDF_ASSERT(getLeafCount() <= o->degree());
+			OGDF_ASSERT(getLeafCount() <= size_t(o->degree()));
 		}
 		OGDF_ASSERT(checkValid());
 		// room for improvement: reuse highest, edges and children arrays

@@ -180,7 +180,7 @@ public:
 			// only the adj in the parent cluster survived the join, take its twin to get the (new) adj in this cluster
 			adjEntry pred = bij.back().first->twin();
 			int bij_idx = 0;
-			int vec_idx = 0;
+			size_t vec_idx = 0;
 			for (const PipeBijPair& pair : bij) {
 				adjEntry curr = pair.first->twin();
 				// generate embedding
@@ -378,7 +378,7 @@ void ogdf::reduceLevelPlanarityToClusterPlanarity(const Graph& LG,
 	cluster p = CG.rootCluster();
 	for (int l = emb.size() - 1; l >= 0; --l) {
 		cluster c = CG.newCluster(p);
-		for (int i = 0; i < emb[l].size(); ++i) {
+		for (size_t i = 0; i < emb[l].size(); ++i) {
 			node n = emb[l][i];
 			node u = G.newNode();
 			node v = G.newNode();
@@ -406,7 +406,7 @@ void ogdf::insertAugmentationEdges(const ClusterGraph& CG, Graph& G,
 	if (assert_minimal) {
 		OGDF_ASSERT(isCConnected(CG) == augmentation.empty());
 	}
-	int i = 0;
+	size_t i = 0;
 #endif
 	for (auto it = augmentation.rbegin(); it != augmentation.rend(); ++it) {
 		auto& pair = *it;
