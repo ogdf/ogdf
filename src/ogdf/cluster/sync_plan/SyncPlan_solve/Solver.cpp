@@ -170,7 +170,7 @@ bool SyncPlan::solveReduced(bool fail_fast) {
 			}
 			block.spqr->embed(block.subgraph);
 		} else {
-			bool planar = planarEmbed(block.subgraph);
+			OGDF_IF_DBG(bool planar =) planarEmbed(block.subgraph);
 			OGDF_ASSERT(planar);
 		}
 		OGDF_ASSERT(block.subgraph.representsCombEmbedding());

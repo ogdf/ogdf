@@ -11,7 +11,7 @@ stages:
 style:
   except:
     - schedules
-  image: $CI_REGISTRY/clang:15
+  image: $CI_REGISTRY/clang:18
   script:
     - util/style/test_clang_format.sh
     - util/style/test_eols.sh
@@ -38,7 +38,7 @@ dirs:
 docs:
   except:
     - schedules
-  image: $CI_REGISTRY/clang:15
+  image: $CI_REGISTRY/clang:18
   script: util/test_doxygen.sh
   tags:
     - docker
@@ -69,10 +69,10 @@ gcc-13-debug:
     - docker
   stage: test-advanced
 
-clang-15-debug:
+clang-18-debug:
   except:
     - schedules
-  image: $CI_REGISTRY/clang:15
+  image: $CI_REGISTRY/clang:18
   script: util/test_build_and_run.sh static debug clang gurobi -DOGDF_INCLUDE_CGAL=ON
   tags:
     - docker
@@ -95,10 +95,10 @@ gcc-13-release:
     - docker
   stage: test-advanced
 
-clang-15-release:
+clang-18-release:
   except:
     - schedules
-  image: $CI_REGISTRY/clang:15
+  image: $CI_REGISTRY/clang:18
   script: util/test_build_and_run.sh static release clang gurobi -DOGDF_INCLUDE_CGAL=ON
   tags:
     - docker

@@ -37,6 +37,8 @@
 #include <ogdf/graphalg/NodeColoringJohnson.h>
 #include <ogdf/graphalg/NodeColoringModule.h>
 
+#include <limits>
+
 namespace ogdf {
 
 using NColor = NodeColoringModule::NodeColor;
@@ -67,7 +69,7 @@ NColor NodeColoringJohnson::call(const Graph& graph, NodeArray<NColor>& colors, 
 
 			// Select a specific min degree node
 			if (m_minDegreeProcedure != MinDegreeProcedure::smallestIndex) {
-				int extremalDegree;
+				int extremalDegree = std::numeric_limits<int>::max();
 				if (m_minDegreeProcedure == MinDegreeProcedure::minDegreeOriginal
 						|| m_minDegreeProcedure == MinDegreeProcedure::maxDegreeOriginal) {
 					extremalDegree = gSubgraph.original(minDegreeNode)->degree();

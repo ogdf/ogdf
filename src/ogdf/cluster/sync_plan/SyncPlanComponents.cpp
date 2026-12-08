@@ -322,9 +322,11 @@ void SyncPlanComponents::relabelExplodedStar(node center1, node center2, List<no
 		conn_count -= 1;
 	}
 
+#ifdef OGDF_DEBUG
 	for (node n : remnants) {
 		OGDF_ASSERT(n->graphOf() == G);
 	}
+#endif
 	BCTree bc(*G, remnants);
 	insert(bc);
 }
@@ -343,14 +345,14 @@ void SyncPlanComponents::preJoin(node keep, node merge) {
 	}
 
 	bc_size[keep] += bc_size[merge] - 2;
-	node n_bc = BC.contract(BC.newEdge(keep, merge));
+	OGDF_IF_DBG(node n_bc =) BC.contract(BC.newEdge(keep, merge));
 	OGDF_ASSERT(n_bc == keep);
 	conn_count--;
 }
 
 void SyncPlanComponents::postSplitOffEncapsulatedBlock(node cut, EncapsulatedBlock& block) {
 	node bc_cut = biconnectedComponent(cut);
-	int conn_id = bcConnectedId(bc_cut);
+	OGDF_IF_DBG(int conn_id = bcConnectedId(bc_cut));
 	OGDF_ASSERT(isCutComponent(bc_cut));
 	OGDF_ASSERT(!isCutComponent(block.bicon));
 

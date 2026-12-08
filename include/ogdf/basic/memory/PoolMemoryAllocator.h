@@ -145,12 +145,12 @@ private:
 #endif
 	}
 
-	static int slicesPerBlock(uint16_t nBytes) {
-		int nWords;
+	static size_t slicesPerBlock(uint16_t nBytes) {
+		size_t nWords;
 		return slicesPerBlock(nBytes, nWords);
 	}
 
-	static int slicesPerBlock(uint16_t nBytes, int& nWords) {
+	static size_t slicesPerBlock(uint16_t nBytes, size_t& nWords) {
 		nWords = (nBytes + OGDF_SIZEOF_POINTER - 1) / OGDF_SIZEOF_POINTER;
 		return (BLOCK_SIZE - OGDF_SIZEOF_POINTER) / (nWords * OGDF_SIZEOF_POINTER);
 	}
@@ -158,7 +158,7 @@ private:
 	static void* fillPool(MemElemPtr& pFreeBytes, uint16_t nBytes);
 
 	static MemElemPtr allocateBlock();
-	static void makeSlices(MemElemPtr p, int nWords, int nSlices);
+	static void makeSlices(MemElemPtr p, size_t nWords, size_t nSlices);
 
 	//! Holds all allocated memory independently of whether it is cleared in chunks of size #BLOCK_SIZE.
 	static BlockChain* s_blocks;

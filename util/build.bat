@@ -18,16 +18,16 @@ if "%2" == "gurobi" (
         set "gurobiconfig=!gurobiconfig!md2019.lib"
     )
 
-    :: Uses cmake.exe and MSBuild.exe delivered with Visual Studio 2019, found via PATH environment variable
-    cmake !gurobiconfig! %cmakeconfig% -DCOIN_SOLVER=GRB -DCOIN_EXTERNAL_SOLVER_INCLUDE_DIRECTORIES=%GUROBI_HOME%\\include "Visual Studio 16 2019" -A x64 .
+    :: Uses the Visual Studio 2026 generator; "cmake --build" below locates the matching MSBuild.exe itself
+    cmake !gurobiconfig! %cmakeconfig% -DCOIN_SOLVER=GRB -DCOIN_EXTERNAL_SOLVER_INCLUDE_DIRECTORIES=%GUROBI_HOME%\\include -G "Visual Studio 18 2026" -A x64 .
 ) else (
-    cmake %cmakeconfig% "Visual Studio 16 2019" -A x64 .
+    cmake %cmakeconfig% -G "Visual Studio 18 2026" -A x64 .
 )
 endlocal
 
 if %errorlevel% neq 0 (
 	exit /b %errorlevel%
 )
-set msBuildCommand=msbuild OGDF-PROJECT.sln /m /p:Configuration=%config% /nologo /v:m /p:TrackFileAccess=false
-%msBuildCommand%
+set buildCommand=cmake --build . --config %config% --parallel -- /nologo /v:m /p:TrackFileAccess=false
+%buildCommand%
 exit /b %errorlevel%

@@ -931,7 +931,7 @@ void FMMMLayout::export_node_positions(NodeArray<NodeAttributes>& A, List<Rectan
 }
 
 inline int FMMMLayout::get_max_mult_iter(int act_level, int max_level, int node_nr) {
-	int iter;
+	int iter = fixedIterations();
 	switch (maxIterChange()) {
 	case FMMMOptions::MaxIterChange::Constant:
 		iter = fixedIterations();

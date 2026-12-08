@@ -77,7 +77,7 @@ protected:
 		T cost; //!< Cost
 		Y extra;
 
-		Metadata() : start(nullptr), terminals(0), cost(0) { }
+		Metadata() : start(nullptr), terminals(0), cost(0), extra() { }
 	};
 
 	ArrayBuffer<Metadata<ExtraDataType>> m_components; //!< List of full components (based on metadata)

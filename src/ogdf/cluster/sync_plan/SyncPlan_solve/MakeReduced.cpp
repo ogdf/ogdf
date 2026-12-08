@@ -133,7 +133,7 @@ bool SyncPlan::makeReduced(int check_planarity_every) {
 		Logger::Indent _(&log);
 
 		if (pipe.degree() <= 3) {
-			Result result = convertSmall(pipe.node1);
+			OGDF_IF_DBG(Result result =) convertSmall(pipe.node1);
 			OGDF_ASSERT(result == SyncPlan::Result::SUCCESS);
 			// SYNCPLAN_PROFILE_STOP("makeReduced-step")
 			continue;
@@ -146,7 +146,8 @@ bool SyncPlan::makeReduced(int check_planarity_every) {
 					components.isCutVertex(pipe.node1) ? Operation::ENCAPSULATE_CONTRACT
 													   : Operation::CONTRACT_BICON);
 #endif
-			Result contract_result = contract(pipe.node1);
+
+			OGDF_IF_DBG(Result contract_result =) contract(pipe.node1);
 			OGDF_ASSERT(contract_result == SyncPlan::Result::SUCCESS);
 #ifdef SYNCPLAN_OPSTATS
 			printOPStatsEnd(true, dur_ns(tpc::now() - contract_start));

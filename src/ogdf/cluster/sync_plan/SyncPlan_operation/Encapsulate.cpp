@@ -112,8 +112,11 @@ SyncPlan::Result SyncPlan::encapsulate(node g_cut) {
 	}
 	// SYNCPLAN_PROFILE_START("encapsulate")
 	node bc_cut = components.biconnectedComponent(g_cut);
-	int old_conn_count = components.connectedCount(), block_count = bc_cut->degree(),
-		degree = g_cut->degree();
+#ifdef OGDF_DEBUG
+	int old_conn_count = components.connectedCount();
+	int block_count = bc_cut->degree();
+	int degree = g_cut->degree();
+#endif
 	log.lout(Logger::Level::High) << "ENCAPSULATE CUT " << fmtPQNode(g_cut) << " in component "
 								  << components.fmtBCNode(bc_cut) << "." << std::endl;
 	Logger::Indent _(&log);

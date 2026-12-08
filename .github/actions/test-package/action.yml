@@ -12,7 +12,7 @@ inputs:
 runs:
   using: "composite"
   steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
       with:
         sparse-checkout: |
           doc/examples/special
@@ -73,7 +73,7 @@ runs:
         cmake_test_args: "${{ inputs.cmake_test_args }}"
 
     - name: Store build results for debugging
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       if: failure()
       with:
         name: test-${{ inputs.os }}

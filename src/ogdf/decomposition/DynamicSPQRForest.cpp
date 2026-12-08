@@ -102,7 +102,7 @@ void DynamicSPQRForest::createSPQR(node vB) const {
 			continue;
 		}
 
-		node vT;
+		node vT = nullptr;
 		switch (C.m_type) {
 		case Triconnectivity::CompType::bond:
 			vT = newSPQRNode(vB, TNodeType::PComp);

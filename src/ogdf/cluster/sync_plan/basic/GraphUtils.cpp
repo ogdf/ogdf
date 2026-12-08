@@ -55,7 +55,7 @@ void moveEnd(Graph& G, adjEntry keep_adj, adjEntry new_adj, Direction dir) {
 
 edge splitEdge(Graph& G, edge old_edge, node new_adj_to_source, node new_adj_to_target,
 		edge new_edge) {
-	auto old_source = old_edge->source();
+	OGDF_IF_DBG(auto old_source = old_edge->source());
 	auto old_target = old_edge->target();
 
 	if (new_edge == nullptr) {
@@ -77,8 +77,10 @@ edge splitEdge(Graph& G, edge old_edge, node new_adj_to_source, node new_adj_to_
 adjEntry splitEdge(Graph& G, adjEntry adj, node new_adj_to_node, node new_adj_to_twin, edge new_edge) {
 	bool reverse = !adj->isSource();
 	edge e = adj->theEdge();
+#ifdef OGDF_DEBUG
 	node n = adj->theNode();
 	node t = adj->twinNode();
+#endif
 	if (reverse) {
 		G.reverseEdge(e);
 	}

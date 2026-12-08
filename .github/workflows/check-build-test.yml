@@ -43,11 +43,11 @@ jobs:
     needs: [ precheck ]
     name: "Check code style"
     runs-on: ubuntu-latest
-    container: docker.io/ogdf/clang:15
+    container: docker.io/ogdf/clang:18
     steps:
       - name: "Add workspace as a safe directory in containers"
         run: git config --system --add safe.directory $GITHUB_WORKSPACE
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Run style checks
         run: util/style/test_all.sh
       - name: Generate patch with style fixes upon failure
@@ -58,7 +58,7 @@ jobs:
           git status
         if: failure()
       - name: Store patch with style fixes
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: style-fixes
@@ -69,7 +69,7 @@ jobs:
     name: "Check directory structure"
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Test directory structure
         run: util/test_directory_structure.sh
 
@@ -77,9 +77,9 @@ jobs:
     needs: [ precheck ]
     name: "Check Doxygen"
     runs-on: ubuntu-latest
-    container: docker.io/ogdf/clang:15
+    container: docker.io/ogdf/clang:18
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: util/test_doxygen.sh
 
   self-sufficiency:
@@ -89,7 +89,7 @@ jobs:
     env:
       CCACHE_COMPILERCHECK: "%compiler% -v"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set-up ccache
         uses: hendrikmuhs/ccache-action@v1.2
@@ -103,7 +103,7 @@ jobs:
           # the script calls gcc directly, so ensure that it finds the ccache version instead
           export PATH="/usr/lib/ccache:/usr/local/opt/ccache/libexec:$PATH"
           util/test_self-sufficiency.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         name: Upload ccache debug info
         if: ${{ env.CCACHE_DEBUG == 1 }}
         with:
@@ -114,7 +114,7 @@ jobs:
   static-analysis:
     name: "Static Analysis"
     runs-on: ubuntu-latest
-    container: docker.io/ogdf/clang:15
+    container: docker.io/ogdf/clang:18
     needs: [ style, dirs, self-sufficiency, docs ]
     env:
       CCACHE_COMPILERCHECK: "%compiler% -v"
@@ -129,7 +129,7 @@ jobs:
           env
       - name: "Add workspace as a safe directory in containers"
         run: git config --system --add safe.directory $GITHUB_WORKSPACE
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set-up ccache
         uses: hendrikmuhs/ccache-action@v1.2
@@ -138,7 +138,7 @@ jobs:
       - name: Set-up ccache HTTP proxy
         uses: ./.github/actions/ccache-proxy
       - name: Restore clang-tidy cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ${{ github.workspace }}/.ctcache
           key: clang-tidy-cache-${{ github.run_id }}.${{ github.run_attempt }}
@@ -170,7 +170,7 @@ jobs:
         run: |
           echo ${{ github.event.number }} > static-analysis/PR-NUMBER
       - name: Store static analysis results
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: static-analysis
@@ -180,12 +180,12 @@ jobs:
           cd build-static-analysis
           make clean
       - name: Store static analysis results
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: build-static-analysis
           path: build-static-analysis/
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         name: Upload ccache debug info
         if: ${{ env.CCACHE_DEBUG == 1 || env.CTCACHE_DUMP == 1 }}
         with:
@@ -194,7 +194,7 @@ jobs:
             ${{ github.workspace }}/ccache-debug
             ${{ github.workspace }}/ctcache-debug
       - name: Save clang-tidy cache
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         if: always()
         with:
           path: ${{ github.workspace }}/.ctcache
@@ -210,7 +210,7 @@ jobs:
     steps:
       - name: "Add workspace as a safe directory in containers"
         run: git config --system --add safe.directory $GITHUB_WORKSPACE
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set-up ccache
         uses: hendrikmuhs/ccache-action@v1.2
@@ -224,12 +224,12 @@ jobs:
           util/test_coverage.sh -DOGDF_ARCH=haswell -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
         shell: bash
       - name: Store coverage data
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: coverage
           path: coverage/
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         name: Upload ccache debug info
         if: ${{ env.CCACHE_DEBUG == 1 }}
         with:
@@ -244,7 +244,7 @@ jobs:
     steps:
       - name: "Add workspace as a safe directory in containers"
         run: git config --system --add safe.directory $GITHUB_WORKSPACE
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Run analysis
         run: |
           mkdir -p .git/info
@@ -257,19 +257,18 @@ jobs:
         run: |
           util/test_includes.sh
       - name: Store report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: iwyu-stats
           path: iwyu-stats/
-
 
   build-linux:
     name: "Test ${{ matrix.mode }} build on Linux with ${{ matrix.compiler }}"
     strategy:
       matrix: # when updating compilers, also update the prune-all-caches script
         mode: [ debug, release ]
-        compiler: [ 'gcc:9', 'gcc:13', 'clang:15' ]
+        compiler: [ 'gcc:9', 'gcc:13', 'clang:18' ]
     runs-on: ubuntu-latest
     container: docker.io/ogdf/${{ matrix.compiler }}
     needs: [ style, dirs, self-sufficiency, docs ]
@@ -286,7 +285,7 @@ jobs:
         shell: bash
       - name: "Add workspace as a safe directory in containers"
         run: git config --system --add safe.directory $GITHUB_WORKSPACE
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Set-up ccache
         uses: hendrikmuhs/ccache-action@v1.2
         with:
@@ -310,14 +309,14 @@ jobs:
             ${{ matrix.mode }} \
             ${{ env.GH_COMPILER_NAME }} \
             default_s \
-            ${{ matrix.compiler != 'clang:15' && '-DOGDF_INCLUDE_CGAL=ON -DOGDF_USE_ASSERT_EXCEPTIONS=ON' || '' }} \
+            ${{ matrix.compiler != 'clang:18' && '-DOGDF_INCLUDE_CGAL=ON -DOGDF_USE_ASSERT_EXCEPTIONS=ON' || '' }} \
             -DOGDF_USE_ASSERT_EXCEPTIONS=ON -DOGDF_ARCH=haswell \
             -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
-        # extra flags used when collecting coverage (on clang:15) are disabled here
+        # extra flags used when collecting coverage (on clang:18) are disabled here
         # ---
         # see "Cloud hosts used by GitHub-hosted runners" in the GH Actions docs
         # for the oldest used microarchitecture to use with OGDF_ARCH
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         name: Upload ccache debug info
         if: ${{ env.CCACHE_DEBUG == 1 }}
         with:
@@ -325,7 +324,7 @@ jobs:
           name: ${{ github.job }}-${{ env.GH_COMPILER_NAME }}-${{ env.GH_COMPILER_VER }}-${{ matrix.mode }}
           path: ${{ github.workspace }}/ccache-debug
       - name: Store failed test reports
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: failed-tests-logs-${{ github.job }}-${{ env.GH_COMPILER_NAME }}-${{ env.GH_COMPILER_VER }}-${{ matrix.mode }}
@@ -348,12 +347,10 @@ jobs:
     env:
       CCACHE_COMPILERCHECK: ${{ matrix.os != 'windows-latest' && '"%compiler% -v"' || '' }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: microsoft/setup-msbuild@v2 # windows
-        if: runner.os == 'Windows'
+      - uses: actions/checkout@v7
       - run: brew install coreutils findutils # macos
         if: runner.os == 'macOS'
-      - uses: conda-incubator/setup-miniconda@v3
+      - uses: conda-incubator/setup-miniconda@v4
         with:
           channels: conda-forge
           auto-activate: true
@@ -389,14 +386,14 @@ jobs:
             -DOGDF_EXTERNAL_BACKWARD=ON -DSTACK_DETAILS_AUTO_DETECT=FALSE \
             ${{ runner.os == 'Windows' && '-DCMAKE_C_COMPILER_LAUNCHER=ccache.exe -DCMAKE_CXX_COMPILER_LAUNCHER=ccache.exe' || '-DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache' }}
         shell: bash -el {0}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         name: Upload ccache debug info
         if: ${{ env.CCACHE_DEBUG == 1 }}
         with:
           name: ${{ github.job }}-${{ matrix.mode }}-${{ matrix.os }}
           path: ${{ github.workspace }}/ccache-debug
       - name: Store failed test reports
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: failed-tests-logs-${{ github.job }}-${{ matrix.os }}-${{ matrix.mode }}
@@ -407,11 +404,11 @@ jobs:
     strategy:
       matrix: # when updating macos versions, also update the prune-all-caches script
         mode: [ debug, release ]
-        os: [ macos-14, macos-15, macos-15-intel ]
+        os: [ macos-15, macos-15-intel ]
     runs-on: ${{ matrix.os }}
     needs: [ style, dirs, self-sufficiency, docs ]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: brew install coreutils findutils
       - name: Set-up ccache
         uses: hendrikmuhs/ccache-action@v1.2
@@ -432,7 +429,7 @@ jobs:
       - name: Test ${{ matrix.mode }} build and run
         run: |
           util/test_build_and_run.sh \
-            ${{ matrix.compiler == 'macos-14' && 'static' || 'dynamic' }} \
+            ${{ matrix.compiler == 'macos-15' && 'static' || 'dynamic' }} \
             ${{ matrix.mode }} \
             default_c \
             default_s \
@@ -440,14 +437,14 @@ jobs:
             ${{ matrix.compiler == 'macos-15-intel' && '-DOGDF_ARCH=ivybridge' || '' }} \
             -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
         # ivybridge is the oldest intel arch we encountered from SIGILL ccaching problems
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         name: Upload ccache debug info
         if: ${{ env.CCACHE_DEBUG == 1 }}
         with:
           name: build-${{ matrix.os }}-${{ matrix.mode }}
           path: ${{ github.workspace }}/ccache-debug
       - name: Store failed test reports
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: failed-tests-logs-build-${{ matrix.os }}-${{ matrix.mode }}
@@ -461,8 +458,7 @@ jobs:
     runs-on: windows-latest
     needs: [ style, dirs, self-sufficiency, docs ]
     steps:
-      - uses: actions/checkout@v4
-      - uses: microsoft/setup-msbuild@v2
+      - uses: actions/checkout@v7
       - name: Set-up ccache
         uses: hendrikmuhs/ccache-action@v1.2
         with:
@@ -474,7 +470,7 @@ jobs:
         env:
           CMAKE_C_COMPILER_LAUNCHER: ccache.exe
           CMAKE_CXX_COMPILER_LAUNCHER: ccache.exe
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         name: Upload ccache debug info
         if: ${{ env.CCACHE_DEBUG == 1 }}
         with:

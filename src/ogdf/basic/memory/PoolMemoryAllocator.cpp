@@ -44,7 +44,7 @@ namespace ogdf {
 
 struct PoolMemoryAllocator::PoolElement {
 	MemElemPtr m_gp;
-	int m_size;
+	size_t m_size;
 };
 
 struct PoolMemoryAllocator::BlockChain {
@@ -129,7 +129,7 @@ void PoolMemoryAllocator::flushPool() {
 		MemElemPtr& pHead = s_tp[nBytes];
 		if (pHead != nullptr) {
 			MemElemPtr pTail = pHead;
-			int n = 1;
+			size_t n = 1;
 
 			while (pTail->m_next != nullptr) {
 				pTail = pTail->m_next;
@@ -160,8 +160,8 @@ void PoolMemoryAllocator::flushPool() {
 }
 
 void* PoolMemoryAllocator::fillPool(MemElemPtr& pFreeBytes, uint16_t nBytes) {
-	int nWords;
-	int nSlices = slicesPerBlock(max(nBytes, (uint16_t)MIN_BYTES), nWords);
+	size_t nWords;
+	size_t nSlices = slicesPerBlock(max(nBytes, (uint16_t)MIN_BYTES), nWords);
 
 #ifdef OGDF_MEMORY_POOL_NTS
 	pFreeBytes = allocateBlock();
@@ -174,7 +174,7 @@ void* PoolMemoryAllocator::fillPool(MemElemPtr& pFreeBytes, uint16_t nBytes) {
 	// as we would get from a new block
 	if (pe.m_size >= nSlices) {
 		MemElemPtr p = pFreeBytes = pe.m_gp;
-		for (int i = 1; i < nSlices; ++i) {
+		for (size_t i = 1; i < nSlices; ++i) {
 			p = p->m_next;
 		}
 
@@ -208,7 +208,7 @@ PoolMemoryAllocator::MemElemPtr PoolMemoryAllocator::allocateBlock() {
 	return reinterpret_cast<MemElemPtr>(pBlock);
 }
 
-void PoolMemoryAllocator::makeSlices(MemElemPtr pBlock, int nWords, int nSlices) {
+void PoolMemoryAllocator::makeSlices(MemElemPtr pBlock, size_t nWords, size_t nSlices) {
 	do {
 		pBlock = pBlock->m_next = pBlock + nWords;
 	} while (--nSlices > 1);

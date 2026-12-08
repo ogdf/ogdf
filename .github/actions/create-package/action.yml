@@ -12,7 +12,7 @@ inputs:
 runs:
   using: "composite"
   steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - name: Set-up ccache
       uses: hendrikmuhs/ccache-action@v1.2
@@ -65,14 +65,14 @@ runs:
         cmake_test_args: "${{ inputs.cmake_test_args }}"
 
     - name: Store packages
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       if: always()
       with:
         name: packages-${{ inputs.os }}
         path: packages/
 
     - name: Store build results for debugging
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       if: failure()
       with:
         name: build-${{ inputs.os }}

@@ -35,37 +35,14 @@
 #include <ogdf/basic/basic.h>
 #include <ogdf/basic/simple_graph_alg.h>
 
+#include <cstddef>
 #include <utility>
 #include <vector>
 
 namespace ogdf {
 
-#ifdef OGDF_DEBUG
-
-//! In debug mode, twosat_var is a class instead of a simple int to prevent unintened use of the default 0-value instead of TwoSAT_Var_Undefined
-class OGDF_EXPORT twosat_var {
-	int m_val;
-
-public:
-	OGDF_DEPRECATED("uninitialized value")
-
-	twosat_var() : m_val(0) { }
-
-	explicit twosat_var(int val) : m_val(val) { }
-
-	explicit operator int() { return m_val; }
-
-	bool operator==(const twosat_var& rhs) const { return m_val == rhs.m_val; }
-
-	bool operator!=(const twosat_var& rhs) const { return m_val != rhs.m_val; }
-};
-
-const twosat_var TwoSAT_Var_Undefined(-1);
-
-#else
 using twosat_var = int;
 const twosat_var TwoSAT_Var_Undefined = -1;
-#endif
 
 //! A simple solver for TwoSAT instances, representing the instance as implication graph and solving it via its strongly-connected components.
 class OGDF_EXPORT TwoSAT : protected Graph {
@@ -80,9 +57,9 @@ public:
 		OGDF_ASSERT(pos->index() % 2 == 0);
 		OGDF_ASSERT(pos->index() + 1 == neg->index());
 		m_assignment.push_back(false);
-		OGDF_ASSERT(m_node_map.size() == pos->index());
+		OGDF_ASSERT(m_node_map.size() == size_t(pos->index()));
 		m_node_map.push_back(pos);
-		OGDF_ASSERT(m_node_map.size() == neg->index());
+		OGDF_ASSERT(m_node_map.size() == size_t(neg->index()));
 		m_node_map.push_back(neg);
 		return (twosat_var)(pos->index() / 2);
 	}
@@ -96,7 +73,7 @@ public:
 		auto [p1, n1] = getNodes(var1, !sign1);
 		auto [p2, n2] = getNodes(var2, !sign2);
 		edge e1 = newEdge(n1, p2);
-		edge e2 = newEdge(n2, p1);
+		OGDF_IF_DBG(edge e2 =) newEdge(n2, p1);
 		OGDF_ASSERT(e1->index() % 2 == 0);
 		OGDF_ASSERT(e1->index() + 1 == e2->index());
 		return e1->index();
@@ -128,7 +105,10 @@ public:
 		return true;
 	}
 
-	bool getAssignment(twosat_var var) const { return m_assignment[(int)var]; }
+	bool getAssignment(twosat_var var) const {
+		OGDF_ASSERT(var != TwoSAT_Var_Undefined);
+		return m_assignment[(int)var];
+	}
 
 	void clear() override {
 		Graph::clear();
@@ -148,6 +128,7 @@ public:
 
 protected:
 	std::pair<node, node> getNodes(twosat_var var, bool flip = false) const {
+		OGDF_ASSERT(var != TwoSAT_Var_Undefined);
 		int idx = getNodeIndex(var, true);
 		node pos = m_node_map[idx];
 		OGDF_ASSERT(pos->index() == idx);

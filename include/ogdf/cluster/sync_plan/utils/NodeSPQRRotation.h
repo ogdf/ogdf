@@ -43,6 +43,7 @@
 #include <ogdf/decomposition/BCTree.h>
 #include <ogdf/decomposition/DynamicSPQRForest.h>
 
+#include <cstddef>
 #include <functional>
 
 namespace ogdf {
@@ -103,14 +104,14 @@ public:
 		m_incidentEdgeForLeaf.init(*this, nullptr);
 		m_graphNodeForInnerNode.init(*this, nullptr);
 		apex = findSPQRApex(n);
-		pc_tree::PCNode* root = makePCNode(apex, nullptr, nullptr);
+		OGDF_IF_DBG(pc_tree::PCNode* root =) makePCNode(apex, nullptr, nullptr);
 		// findSPQRApex(n, true); // clear arrays
 		OGDF_ASSERT(getRootNode() == root);
 		node o = spqr.original(n);
 		if (spqr.typeOfGNode(o) == BCTree::GNodeType::Normal) {
-			OGDF_ASSERT(getLeafCount() == o->degree());
+			OGDF_ASSERT(getLeafCount() == size_t(o->degree()));
 		} else {
-			OGDF_ASSERT(getLeafCount() <= o->degree());
+			OGDF_ASSERT(getLeafCount() <= size_t(o->degree()));
 		}
 		OGDF_ASSERT(checkValid());
 		// room for improvement: reuse highest, edges and children arrays

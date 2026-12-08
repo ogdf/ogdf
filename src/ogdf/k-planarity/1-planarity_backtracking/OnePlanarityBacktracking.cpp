@@ -130,9 +130,11 @@ void extractCrossableKuratowskiEdgePairs(OnePlanarization& p, EdgePairPartition&
 		}
 	}
 	OGDF_ASSERT(minor.numberOfEdges() == 10 || minor.numberOfEdges() == 9);
+#ifdef OGDF_DEBUG
 	for (edge e : kuratowski.edgeList) {
 		OGDF_ASSERT(rep[e]);
 	}
+#endif
 
 	hiddenEdges.restore();
 

@@ -43,6 +43,7 @@
 #include <ogdf/cluster/sync_plan/utils/NodeTricRotation.h>
 #include <ogdf/graphalg/Triconnectivity.h>
 
+#include <cstddef>
 #include <ostream>
 #include <utility>
 #include <vector>
@@ -259,7 +260,7 @@ NodeSSPQRRotation::NodeSSPQRRotation(const SimpleSPQRTree& _spqr, node n) : spqr
 			process(adj, *skel, root);
 		}
 	}
-	OGDF_ASSERT(getLeafCount() == n->degree());
+	OGDF_ASSERT(getLeafCount() == size_t(n->degree()));
 	OGDF_ASSERT(checkValid());
 }
 
@@ -325,7 +326,7 @@ PCNode* NodeSSPQRRotation::process(adjEntry skel_adj, OverlappingGraphCopy& skel
 				process(adj, *twin, n);
 				adj = adj->cyclicSucc();
 			}
-			OGDF_ASSERT(n->getDegree() >= twin_adj->theNode()->degree());
+			OGDF_ASSERT(n->getDegree() >= size_t(twin_adj->theNode()->degree()));
 			return n;
 		}
 	}
@@ -398,10 +399,12 @@ void NodeSSPQRRotation::mapPartnerEdges() {
 #endif
 			getIncidentRealEdgesInSubtree(adj->twin(), *skel, m_bundleEdgesForLeaf[leaf]);
 		}
+#ifdef OGDF_DEBUG
 		for (edge e : m_bundleEdgesForLeaf[leaf]) {
 			OGDF_ASSERT(e->graphOf() == m_G);
 			OGDF_ASSERT(e->isIncident(partner));
 		}
+#endif
 		OGDF_IF_DBG(deg += m_bundleEdgesForLeaf[leaf].size());
 		++leaf_it;
 	}

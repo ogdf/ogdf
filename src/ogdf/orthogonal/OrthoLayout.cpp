@@ -141,7 +141,7 @@ void OrthoLayout::call(PlanRep& PG, adjEntry adjExternal, Layout& drawing) {
 	RoutingChannel<int> rcGrid(PG, gridDrawing.toGrid(separation), m_cOverhang);
 	rcGrid.computeRoutingChannels(OR);
 
-	const OrthoRep::VertexInfoUML* pInfoExp;
+	const OrthoRep::VertexInfoUML* pInfoExp = nullptr;
 	for (node v : PG.nodes) {
 		pInfoExp = OR.cageInfo(v);
 		if (pInfoExp) {

@@ -43,6 +43,7 @@
 #include <ogdf/decomposition/BCTree.h>
 #include <ogdf/decomposition/DynamicSPQRForest.h>
 
+#include <cstddef>
 #include <ostream>
 
 using namespace ogdf::pc_tree;
@@ -64,7 +65,7 @@ NodeSPQRRotation::RigidEmbedding::RigidEmbedding(Graph& G)
 			continue;
 		}
 		spqr.createSPQR(bc);
-		node root = spqr.spqrroot(bc);
+		OGDF_IF_DBG(node root =) spqr.spqrroot(bc);
 		OGDF_ASSERT(root != nullptr);
 	}
 
@@ -277,7 +278,7 @@ pc_tree::PCNode* NodeSPQRRotation::makePCNode(node t, node t_parent, pc_tree::PC
 		for (node ct : children[t]) {
 			logd << "Child " << spqr.typeOfTNode(ct) << "-node " << ct->index() << std::endl;
 		}
-		OGDF_ASSERT(alloc->degree() == n->getDegree());
+		OGDF_ASSERT(size_t(alloc->degree()) == n->getDegree());
 
 	} else {
 		for (adjEntry adj : edges[t]) {
@@ -292,9 +293,9 @@ pc_tree::PCNode* NodeSPQRRotation::makePCNode(node t, node t_parent, pc_tree::PC
 	if (n != parent) {
 		logm << "Result: " << n << std::endl;
 		if (parent == nullptr) {
-			OGDF_ASSERT(n->getDegree() == (edges[t].size() + children[t].size()));
+			OGDF_ASSERT(n->getDegree() == size_t(edges[t].size() + children[t].size()));
 		} else {
-			OGDF_ASSERT(n->getDegree() == (edges[t].size() + children[t].size() + 1));
+			OGDF_ASSERT(n->getDegree() == size_t(edges[t].size() + children[t].size() + 1));
 		}
 	}
 	return n;
@@ -320,13 +321,13 @@ void NodeSPQRRotation::mapPartnerEdges() {
 		pnode = children[pnode].front();
 	}
 	OGDF_ASSERT(spqr.typeOfTNode(pnode) == DynamicSPQRForest::TNodeType::PComp);
-	OGDF_ASSERT(spqr.hEdgesSPQR(pnode).size() == getLeafCount());
+	OGDF_ASSERT(size_t(spqr.hEdgesSPQR(pnode).size()) == getLeafCount());
 
 #ifdef OGDF_DEBUG
 	int reals = 0, reals2 = 0, bundle = 0;
 #endif
 	for (edge e : spqr.hEdgesSPQR(pnode)) {
-		bool is_virt = spqr.twinEdge(e) != nullptr;
+		OGDF_IF_DBG(bool is_virt = spqr.twinEdge(e) != nullptr);
 		bool is_real = spqr.original(e) != nullptr;
 		OGDF_ASSERT(is_virt != is_real);
 		if (is_real) {

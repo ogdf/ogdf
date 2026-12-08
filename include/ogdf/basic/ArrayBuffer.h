@@ -342,7 +342,7 @@ public:
 	template<typename EE = E, typename std::enable_if<OGDF_TRIVIALLY_COPYABLE<EE>::value, int>::type = 0>
 	void compactCopy(Array<E, INDEX>& A2) const {
 		OGDF_ASSERT(this != &A2);
-		if (num) {
+		if (num > 0) {
 			A2.init(num);
 			OGDF_ASSERT(sizeof(E) <= size_t(std::numeric_limits<INDEX>::max() / num));
 

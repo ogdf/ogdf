@@ -60,7 +60,7 @@ struct ExternE {
 /** In particular links to appropriate highest-XY-Path and z-nodes are maintained
  */
 struct WInfo {
-	node w;
+	node w = nullptr;
 
 	//!  All possible base minortypes on w
 	enum class MinorType {
@@ -70,19 +70,19 @@ struct WInfo {
 		D = 0x0008, // minor D
 		E = 0x0010 // minor E
 	};
-	int minorType;
+	int minorType = 0;
 
-	ArrayBuffer<adjEntry>* highestXYPath;
-	ArrayBuffer<adjEntry>* zPath;
+	ArrayBuffer<adjEntry>* highestXYPath = nullptr;
+	ArrayBuffer<adjEntry>* zPath = nullptr;
 
-	bool pxAboveStopX;
-	bool pyAboveStopY;
+	bool pxAboveStopX = false;
+	bool pyAboveStopY = false;
 
 	SListPure<SListPure<edge>> pertinentPaths;
 
 	SListIterator<ExternE> externEStart;
 	SListIterator<ExternE> externEEnd;
-	node firstExternEAfterW;
+	node firstExternEAfterW = nullptr;
 };
 
 inline int operator&(int lhs, WInfo::MinorType rhs) { return lhs & static_cast<int>(rhs); }
