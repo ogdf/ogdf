@@ -74,14 +74,14 @@ jobs:
       # https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#pull_request
       - name: Checkout repository at PR base branch
         if: github.event.workflow_run.event == 'pull_request'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: refs/pull/${{ steps.pr-info.outputs.pr-number }}/merge
           fetch-depth: 0
           path: 'checkout'
       - name: Checkout repository branch
         if: github.event.workflow_run.event != 'pull_request'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.workflow_run.head_branch }}
           fetch-depth: 0

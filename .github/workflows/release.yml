@@ -14,7 +14,7 @@ jobs:
 
     steps:
       - name: Check out the repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Log in to Docker Hub
         uses: docker/login-action@5b7b28b1cc417bbd34cd8c225a957c9ce9adf7f2

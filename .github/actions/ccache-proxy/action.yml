@@ -14,7 +14,7 @@ runs:
       run: |
         pipx install mitmproxy
       if: ${{ runner.os == 'Windows' }}
-    - uses: JarvusInnovations/background-action@v1
+    - uses: JarvusInnovations/background-action@v2
       name: Start HTTPS proxy for ccache
       with:
         run: mitmdump --mode reverse:https://${CCACHE_REMOTE_STORAGE_HOST}@44443
@@ -22,3 +22,4 @@ runs:
         tail: false
         log-output-if: failure
         wait-for: 10s
+        shutdown: false

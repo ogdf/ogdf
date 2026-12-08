@@ -47,7 +47,7 @@ jobs:
           pipx ensurepath
       - name: "Add workspace as a safe directory in containers"
         run: git config --system --add safe.directory $GITHUB_WORKSPACE
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build
         uses: ./.github/actions/create-package
         with:
@@ -99,7 +99,7 @@ jobs:
 
       - name: "Add workspace as a safe directory in containers"
         run: git config --system --add safe.directory $GITHUB_WORKSPACE
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: .github/actions
           sparse-checkout-cone-mode: false
@@ -122,7 +122,7 @@ jobs:
       - name: Install macos build utils
         shell: bash
         run: brew install ninja
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build
         uses: ./.github/actions/create-package
         with:
@@ -148,7 +148,7 @@ jobs:
       - name: Install macos build utils
         shell: bash
         run: brew install ninja
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: .github/actions
           sparse-checkout-cone-mode: false
@@ -166,7 +166,7 @@ jobs:
     name: "Build on Windows"
     runs-on: windows-2022
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Update library search path for cmake-install-based installation
         run: echo "C:\\Program Files (x86)\\OGDF-PROJECT\\bin" >> "$GITHUB_PATH"
         shell: bash
@@ -192,7 +192,7 @@ jobs:
     runs-on: windows-2022
     needs: [ build-windows ]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: .github/actions
           sparse-checkout-cone-mode: false
