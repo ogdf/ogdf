@@ -150,7 +150,7 @@ void BoyerMyrvoldPlanar::mergeBiconnectedComponent(ArrayBuffer<int>& stack) {
 
 	// set new external face neighbors and save adjEntry, where edges will be merged
 	adjEntry mergeEntry = nullptr;
-	Direction dir;
+	Direction dir = Direction::after;
 	if (doEmbed) {
 		dir = (x_dir == BoyerMyrvoldPlanar::DirectionCCW) ? Direction::before : Direction::after;
 		mergeEntry = beforeShortCircuitEdge(x, !x_dir)->twin();

@@ -212,7 +212,7 @@ void ClusterOrthoLayout::call(ClusterPlanRep& PG, adjEntry adjExternal, Layout& 
 	RoutingChannel<int> rcGrid(PG, gridDrawing.toGrid(m_separation), m_cOverhang);
 	rcGrid.computeRoutingChannels(OR, m_align);
 
-	const OrthoRep::VertexInfoUML* pInfoExp;
+	const OrthoRep::VertexInfoUML* pInfoExp = nullptr;
 	for (node v : PG.nodes) {
 		pInfoExp = OR.cageInfo(v);
 		if (pInfoExp) {
