@@ -44,6 +44,9 @@ jobs:
           mkdir -p ~/.config/pip/
           printf "[global]\nbreak-system-packages = true" >> ~/.config/pip/pip.conf
           pip3 install pipx
+          # /github/home is writable by other accounts in containers, which recent pipx refuses
+          echo "PIPX_HOME=/opt/pipx" >> "$GITHUB_ENV"
+          echo "PIPX_BIN_DIR=/usr/local/bin" >> "$GITHUB_ENV"
           pipx ensurepath
       - name: "Add workspace as a safe directory in containers"
         run: git config --system --add safe.directory $GITHUB_WORKSPACE
