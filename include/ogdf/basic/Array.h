@@ -809,6 +809,7 @@ private:
 template<class E, class INDEX>
 void Array<E, INDEX>::expandArray(INDEX add) {
 	INDEX sOld = size(), sNew = sOld + add;
+	OGDF_ASSERT(sNew >= 0);
 
 	// Shrinking to no elements releases the block. realloc(p, 0) and malloc(0) may return
 	// nullptr (the MSVC runtime and glibc free the block and return nullptr for realloc), which
@@ -846,9 +847,12 @@ void Array<E, INDEX>::grow(INDEX add, const E& x) {
 	INDEX sOld = size();
 	expandArray(add);
 
-	// initialize new array entries
-	for (E* pDest = m_pStart + sOld; pDest < m_pStop; pDest++) {
-		new (pDest) E(x);
+	// initialize new array entries (if the array was shrunk, there are none, and m_pStart + sOld
+	// would point beyond the array or offset a nullptr)
+	if (add > 0) {
+		for (E* pDest = m_pStart + sOld; pDest < m_pStop; pDest++) {
+			new (pDest) E(x);
+		}
 	}
 }
 
@@ -862,9 +866,12 @@ void Array<E, INDEX>::grow(INDEX add) {
 	INDEX sOld = size();
 	expandArray(add);
 
-	// initialize new array entries
-	for (E* pDest = m_pStart + sOld; pDest < m_pStop; pDest++) {
-		new (pDest) E();
+	// initialize new array entries (if the array was shrunk, there are none, and m_pStart + sOld
+	// would point beyond the array or offset a nullptr)
+	if (add > 0) {
+		for (E* pDest = m_pStart + sOld; pDest < m_pStop; pDest++) {
+			new (pDest) E();
+		}
 	}
 }
 
