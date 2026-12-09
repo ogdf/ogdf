@@ -39,8 +39,6 @@
 
 #include <ogdf/external/coin.h>
 
-class CoinPackedMatrix;
-
 namespace ogdf {
 class GraphAttributes;
 template<class E>
