@@ -32,7 +32,7 @@ jobs:
   build-linux:
     name: "Build on Linux"
     runs-on: ubuntu-latest
-    container: debian:bullseye # should have the oldest gcc/stdlib version we want to support
+    container: debian:bookworm # should have the oldest gcc/stdlib version we want to support
     env:
       CCACHE_COMPILERCHECK: "%compiler% -v"
     steps:
