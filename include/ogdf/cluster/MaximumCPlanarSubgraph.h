@@ -148,7 +148,7 @@ public:
 
 	void setBranchingGap(double d) { m_branchingGap = d; }
 
-	void setTimeLimit(string s) { m_time = s.c_str(); }
+	void setTimeLimit(const string& s) { m_time = s.c_str(); }
 
 	void setTimeLimit(std::chrono::milliseconds milliSec) {
 		// format string only supports seconds

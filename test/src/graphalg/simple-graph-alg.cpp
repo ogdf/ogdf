@@ -60,7 +60,7 @@
  * @param expVals is an initializer list with values for the second array.
  */
 template<typename ArrayType>
-void bijectiveMappingAssert(ArrayType assignedVals, std::initializer_list<int> expVals) {
+void bijectiveMappingAssert(const ArrayType& assignedVals, std::initializer_list<int> expVals) {
 	std::set<int> expSet(expVals);
 	int size = expSet.size();
 	Array<int> expectedVals(expVals);

@@ -121,7 +121,7 @@ MaxFlowRequirement determineProperties(const Graph& graph, node s, node t) {
  * @param flows the calculated flow
  */
 template<typename T>
-bool printInstance(const Graph& graph, const EdgeArray<T> caps, const node s, const node t,
+bool printInstance(const Graph& graph, const EdgeArray<T>& caps, const node s, const node t,
 		const EdgeArray<T>& flows) {
 	if (!printedFailedInstance) {
 		printedFailedInstance = true;
@@ -225,7 +225,7 @@ void describeMaxFlowModule(const string& name, const MaxFlowRequirement reqs = M
 		for_each_file("maxflow", [&](const ResourceFile* file) {
 			it("works on " + file->fullPath(), [&] {
 				// optimal solution value is extracted from the filename
-				std::string filename = file->name();
+				const std::string& filename = file->name();
 				string tmp = filename.substr(0, filename.length() - 4);
 				tmp = tmp.substr(tmp.find_last_of('.') + 1);
 				std::stringstream ss(tmp);
@@ -342,7 +342,7 @@ void describeMaxFlowModule(const string& name, const MaxFlowRequirement reqs = M
 }
 
 template<typename T>
-void registerTestSuite(const string typeName) {
+void registerTestSuite(const string& typeName) {
 	const string suffix = "<" + typeName + ">";
 
 	describeMaxFlowModule<MaxFlowSTPlanarItaiShiloach<T>, T>("MaxFlowSTPlanarItaiShiloach" + suffix,
@@ -363,7 +363,7 @@ void registerTestSuite(const string typeName) {
  * @param initializer A lambda expression used to initialize the test instances.
  *                    Each call is provided with the graph to be initialized and a counter.
  */
-void describeConnectivityTester(string title, int expected,
+void describeConnectivityTester(const string& title, int expected,
 		std::function<void(Graph&, int)> initializer) {
 	describe(title, [&]() {
 		const int maxNodes = 50;

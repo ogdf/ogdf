@@ -46,6 +46,7 @@
 
 #include <algorithm>
 #include <unordered_set>
+#include <utility>
 #include <vector>
 
 namespace ogdf {
@@ -122,7 +123,7 @@ private:
 	struct BoundedList {
 		explicit BoundedList(ListPure<node> l_init = ListPure<node>(), int nodesInList_init = 0,
 				int size_init = 0) {
-			list = l_init;
+			list = std::move(l_init);
 			nodesInList = nodesInList_init;
 			size = size_init;
 		}

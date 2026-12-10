@@ -71,7 +71,7 @@ namespace ogdf {
  */
 template<typename D>
 void randomGeographicalThresholdGraph(Graph& G, Array<int>& weights, D& dist, double threshold,
-		std::function<double(double)> h, int dimension = 2) {
+		const std::function<double(double)>& h, int dimension = 2) {
 	OGDF_ASSERT(dimension >= 1);
 	OGDF_ASSERT(threshold >= 0.0);
 
@@ -106,11 +106,11 @@ void randomGeographicalThresholdGraph(Graph& G, Array<int>& weights, D& dist, do
 }
 
 /**
- * @copybrief ::randomGeographicalThresholdGraph(Graph &, Array<int> &, D &, double, std::function<double(double)>, int)
+ * @copybrief ::randomGeographicalThresholdGraph(Graph &, Array<int> &, D &, double, const std::function<double(double)> &, int)
  *
  * This generator uses \f$r^{-\alpha}\f$ for the given \p alpha as heuristic function.
  *
- * @see ::randomGeographicalThresholdGraph(Graph &G, Array<int> &weights, D &dist, double threshold, std::function<double(double)> h, int dimension)
+ * @see ::randomGeographicalThresholdGraph(Graph &G, Array<int> &weights, D &dist, double threshold, const std::function<double(double)>& h, int dimension)
  *      for detailed description.
  *
  * @tparam D the random distribution to use (see \p dist).

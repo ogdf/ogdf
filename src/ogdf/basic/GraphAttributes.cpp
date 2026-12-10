@@ -835,11 +835,11 @@ void GraphAttributes::transferToOriginal(GraphAttributes& origAttr) const {
 
 	auto pushBends = [&](DPolyline& origBends, edge eInChain, bool isReversed) {
 		if (isReversed) {
-			for (auto bendPoint : reverse(bends(eInChain))) {
+			for (const auto& bendPoint : reverse(bends(eInChain))) {
 				origBends.pushBack(bendPoint);
 			}
 		} else {
-			for (auto bendPoint : bends(eInChain)) {
+			for (const auto& bendPoint : bends(eInChain)) {
 				origBends.pushBack(bendPoint);
 			}
 		}
@@ -900,11 +900,11 @@ void GraphAttributes::transferToCopy(GraphAttributes& copyAttr) const {
 		if (eCopy != nullptr && (bothAttrs & edgeGraphics)) {
 			DPolyline& copyBends = copyAttr.bends(eCopy);
 			if (GC.isReversed(eOrig)) {
-				for (auto bendPoint : reverse(bends(eOrig))) {
+				for (const auto& bendPoint : reverse(bends(eOrig))) {
 					copyBends.pushBack(bendPoint);
 				}
 			} else {
-				for (auto bendPoint : bends(eOrig)) {
+				for (const auto& bendPoint : bends(eOrig)) {
 					copyBends.pushBack(bendPoint);
 				}
 			}

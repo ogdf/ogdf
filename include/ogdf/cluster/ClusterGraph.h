@@ -546,7 +546,7 @@ public:
 	//! Constructs a cluster tree
 	void copyClusterTree(
 			const ClusterGraph& C, const Graph& G, ClusterArray<cluster>& originalClusterTable,
-			std::function<node(node)> nodeMap = [](node v) { return v; });
+			const std::function<node(node)>& nodeMap = [](node v) { return v; });
 
 	//! Collapses all nodes in the list \p nodes to the first node; multi-edges are removed.
 	template<class NODELIST>
@@ -601,7 +601,7 @@ public:
 	 * @see chooseIteratorFrom
 	 */
 	cluster chooseCluster(
-			std::function<bool(cluster)> includeCluster = [](cluster) { return true; },
+			const std::function<bool(cluster)>& includeCluster = [](cluster) { return true; },
 			bool isFastTest = true) const;
 
 	//! Turns automatic update of node depth values on or off.

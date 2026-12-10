@@ -1276,10 +1276,7 @@ bool PlanarSeparatorModule::separateComponents(GraphCopy& G, List<node>& separat
 	connectedComponents(G, comps, componentSizes);
 
 	// we need the map componentSizes sorted by value, so copy to vector and sort the vector
-	std::vector<std::pair<int, int>> vec;
-	for (const auto& item : componentSizes) {
-		vec.emplace_back(item);
-	}
+	std::vector<std::pair<int, int>> vec(componentSizes.begin(), componentSizes.end());
 	auto cmp = [](const std::pair<int, int>& x, const std::pair<int, int>& y) {
 		return x.second > y.second;
 	};

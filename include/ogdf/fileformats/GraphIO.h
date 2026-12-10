@@ -1886,7 +1886,7 @@ public:
 
 	//! Set a color value (R/G/B/A) based on an integer.
 	//! Checks if the value is in the right range.
-	static OGDF_EXPORT bool setColorValue(int value, std::function<void(uint8_t)> setFunction) {
+	static OGDF_EXPORT bool setColorValue(int value, const std::function<void(uint8_t)>& setFunction) {
 		if (value < 0 || value > 255) {
 			GraphIO::logger.lout() << "Error: color value is not between 0 and 255." << std::endl;
 			return false;

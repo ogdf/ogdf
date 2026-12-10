@@ -109,7 +109,7 @@ static T getCostOfSolution(const EdgeWeightedGraphCopy<T>& wg) {
 }
 
 template<typename T, typename Fun>
-static void testReduction(Fun reductionFun) {
+static void testReduction(const Fun& reductionFun) {
 	int numberOfNodes = randomNumber(50, 120);
 	int numberOfEdges = randomNumber(numberOfNodes - 1, 3 * numberOfNodes);
 	int numberOfTerminals = randomNumber(1, numberOfNodes);
@@ -176,7 +176,7 @@ static void testPrecomposedReductions(int numberOfTests) {
 }
 
 template<typename T>
-static void testWildMixesOfReductions(string typeName, int numberOfTests) {
+static void testWildMixesOfReductions(const string& typeName, int numberOfTests) {
 	std::pair<string, std::function<void(SteinerTreePreprocessing<T>&)>> reductions[] = {
 			{"nearest-vertex",
 					[](SteinerTreePreprocessing<T>& stprep) {

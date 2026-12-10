@@ -61,9 +61,10 @@
  * to be performed on it.
  */
 static void testBinaryOperation(const string& name,
-		std::function<void(const Graph&, const Graph&, Graph&)> func,
-		std::function<int(int, int)> numNodes, std::function<int(int, int, int, int)> numEdges,
-		std::set<GraphProperty> reqs = {}) {
+		const std::function<void(const Graph&, const Graph&, Graph&)>& func,
+		const std::function<int(int, int)>& numNodes,
+		const std::function<int(int, int, int, int)>& numEdges,
+		const std::set<GraphProperty>& reqs = {}) {
 	describe(name, [&] {
 		forEachGraphItWorks(
 				reqs,
@@ -89,8 +90,9 @@ static void testBinaryOperation(const string& name,
 
 //! Shortcut for testBinaryOperation with numNodes = n1 * n2 and NodeMap param.
 static void testGraphProduct(const string& name,
-		std::function<void(const Graph&, const Graph&, Graph&, NodeMap&)> func,
-		std::function<int(int, int, int, int)> numEdges, std::set<GraphProperty> reqs = {}) {
+		const std::function<void(const Graph&, const Graph&, Graph&, NodeMap&)>& func,
+		const std::function<int(int, int, int, int)>& numEdges,
+		const std::set<GraphProperty>& reqs = {}) {
 	testBinaryOperation(
 			name,
 			[&func](const Graph& G1, const Graph& G2, Graph& product) {

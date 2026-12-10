@@ -221,7 +221,7 @@ void validatePartnerPCTree(const NodePCRotation* u_pc, const NodePCRotation* v_p
 			EdgeArray<PCNode*> u_leaf_for_inc_edge(*u_pc->getGraph(), nullptr);
 			u_pc->generateLeafForIncidentEdgeMapping(u_leaf_for_inc_edge);
 			for (auto v_leaf : v_pc->getLeaves()) {
-				List<edge> u_edges = v_pc->getPartnerEdgesForLeaf(v_leaf);
+				const List<edge>& u_edges = v_pc->getPartnerEdgesForLeaf(v_leaf);
 				OGDF_ASSERT(u_edges.size() == 1);
 				PCNode* u_leaf = u_leaf_for_inc_edge[u_edges.front()];
 				const List<edge>& v_edges = u_pc->getPartnerEdgesForLeaf(u_leaf);

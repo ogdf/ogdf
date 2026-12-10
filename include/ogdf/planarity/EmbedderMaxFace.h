@@ -69,7 +69,7 @@ public:
 
 protected:
 	//! Calls \p fun for every ingoing edge (\a w,\p v).
-	void forEachIngoingNeighbor(node v, std::function<void(node)> fun) {
+	void forEachIngoingNeighbor(node v, const std::function<void(node)>& fun) {
 		for (adjEntry adj : v->adjEntries) {
 			if (adj->theEdge()->target() == v) {
 				fun(adj->twinNode());
@@ -77,7 +77,7 @@ protected:
 		}
 	}
 
-	void computeNodeLength(node bT, std::function<int&(node)> setter) {
+	void computeNodeLength(node bT, const std::function<int&(node)>& setter) {
 		forEachIngoingNeighbor(bT, [&](node vT) {
 			node vH = pBCTree->cutVertex(vT, bT);
 			int length_v_in_block = 0;
@@ -94,8 +94,10 @@ protected:
 
 	void internalMaximumFaceRec(const node& bT, node& bT_opt, int& ell_opt, Graph& blockGraph,
 			NodeArray<int>& paramNodeLength, StaticSPQRTree* spqrTree,
-			std::function<node&(node)> getBENode, std::function<int&(node, node)> getCstrLength,
-			std::function<int&(node, node)> getNodeLength, int* const maxFaceSizeToUpdate = nullptr) {
+			const std::function<node&(node)>& getBENode,
+			const std::function<int&(node, node)>& getCstrLength,
+			const std::function<int&(node, node)>& getNodeLength,
+			int* const maxFaceSizeToUpdate = nullptr) {
 		node tmp_bT_opt = bT;
 		NodeArray<EdgeArray<int>> edgeLengthSkel;
 		EdgeArray<int> edgeLengthForEllOpt(blockGraph, 1);

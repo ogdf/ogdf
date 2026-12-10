@@ -102,7 +102,7 @@ public:
 protected:
 	//! Finds k edge-independent spanning trees and invokes \p func for each one,
 	//! The search is stopped if \p func returns false.
-	void findDo(unsigned int k, std::function<bool(Solution&)> func) const;
+	void findDo(unsigned int k, const std::function<bool(Solution&)>& func) const;
 
 private:
 	const Graph* m_G; //!< The associated graph.

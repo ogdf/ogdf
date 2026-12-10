@@ -130,7 +130,7 @@ ClusterGraph& ClusterGraph::operator=(const ClusterGraph& C) {
 }
 
 void ClusterGraph::copyClusterTree(const ClusterGraph& C, const Graph& G,
-		ClusterArray<cluster>& originalClusterTable, std::function<node(node)> nodeMap) {
+		ClusterArray<cluster>& originalClusterTable, const std::function<node(node)>& nodeMap) {
 	for (cluster c : C.clusters) {
 		if (c == C.m_rootCluster) {
 			originalClusterTable[c] = m_rootCluster;
@@ -1183,7 +1183,7 @@ void ClusterGraph::registrationChanged(const ogdf::Graph* newG) {
 	}
 }
 
-cluster ClusterGraph::chooseCluster(std::function<bool(cluster)> includeCluster,
+cluster ClusterGraph::chooseCluster(const std::function<bool(cluster)>& includeCluster,
 		bool isFastTest) const {
 	return *chooseIteratorFrom<internal::GraphObjectContainer<ClusterElement>, cluster>(
 			const_cast<internal::GraphObjectContainer<ClusterElement>&>(clusters),

@@ -542,7 +542,7 @@ public:
 	 */
 	Cycle(BFSTree* tree, edge startEdge);
 
-	Cycle& operator=(Cycle&& other) {
+	Cycle& operator=(Cycle&& other) noexcept {
 		tree = other.tree;
 		nodes = std::move(other.nodes);
 		edges = std::move(other.edges);
@@ -559,7 +559,7 @@ public:
 		return *this;
 	}
 
-	Cycle(Cycle&& other)
+	Cycle(Cycle&& other) noexcept
 		: tree {other.tree}
 		, nodes(std::move(other.nodes))
 		, edges(std::move(other.edges))

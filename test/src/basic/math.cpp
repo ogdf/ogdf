@@ -109,11 +109,10 @@ void test(const string& name, int maxExponent = sizeof(T) * 8 - 1) {
 }
 
 template<typename T>
-void testUnSigned(string name) {
+void testUnSigned(const string& name) {
 	test<typename std::make_signed<T>::type>(name, sizeof(T) * 8 - 2);
 	test<typename std::make_unsigned<T>::type>("unsigned " + name);
 }
-
 }
 
 go_bandit([]() {

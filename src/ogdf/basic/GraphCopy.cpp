@@ -141,7 +141,8 @@ void GraphCopy::setOriginalGraph(const Graph* G) {
 	m_eIterator.init(this, nullptr);
 }
 
-void copyEmbedding(const Graph& from, Graph& to, std::function<adjEntry(adjEntry)> adjMapFromTo) {
+void copyEmbedding(const Graph& from, Graph& to,
+		const std::function<adjEntry(adjEntry)>& adjMapFromTo) {
 	AdjEntrySet order(to);
 	for (node fn : from.nodes) {
 		node tn = nullptr;

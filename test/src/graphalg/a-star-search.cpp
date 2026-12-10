@@ -63,7 +63,7 @@ void validatePath(const node source, const node target, const Graph& graph,
 
 template<typename T>
 void performSingleTest(const Graph& graph, const node source, const node target,
-		const EdgeArray<T> cost, const double maxGap, const bool directed, Dijkstra<T>& dijkstra,
+		const EdgeArray<T>& cost, const double maxGap, const bool directed, Dijkstra<T>& dijkstra,
 		AStarSearch<T>& astar, long& ticksDijkstra, long& ticksUninformedAStar,
 		long& ticksAStarHeuristic) {
 	NodeArray<T> distance(graph, -1);
@@ -170,7 +170,7 @@ void performTests(const bool directed, const double maxGap, const bool pathLike)
 }
 
 template<typename T>
-void registerTests(string typeName) {
+void registerTests(const string& typeName) {
 	EpsilonTest et;
 	for (int i = 0; i < 16; i++) {
 		bool pathLike = i % 2;

@@ -1010,7 +1010,7 @@ public:
 	 * @see chooseIteratorFrom
 	 */
 	node chooseNode(
-			std::function<bool(node)> includeNode = [](node) { return true; },
+			const std::function<bool(node)>& includeNode = [](node) { return true; },
 			bool isFastTest = true) const;
 
 	/**
@@ -1021,7 +1021,7 @@ public:
 	 * @see chooseIteratorFrom
 	 */
 	edge chooseEdge(
-			std::function<bool(edge)> includeEdge = [](edge) { return true; },
+			const std::function<bool(edge)>& includeEdge = [](edge) { return true; },
 			bool isFastTest = true) const;
 
 	//! Returns a container with all nodes of the graph.

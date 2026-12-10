@@ -56,7 +56,7 @@ namespace planar_separators {
 class OGDF_EXPORT SeparatorDualHelper {
 public:
 	SeparatorDualHelper(std::shared_ptr<GraphCopy> pGraph, std::shared_ptr<BFSTree> pTree)
-		: graph {pGraph}, tree {pTree} { }
+		: graph {std::move(pGraph)}, tree {std::move(pTree)} { }
 
 	/**
 	 * Auxiliary lightweight data structure to represent cycles.

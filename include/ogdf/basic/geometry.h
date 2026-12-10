@@ -1019,7 +1019,7 @@ public:
 	DPolygon& operator=(const DRect& rect);
 
 	//! Returns the line segment that starts at position \p it.
-	DSegment segment(ListConstIterator<DPoint> it) const;
+	DSegment segment(const ListConstIterator<DPoint>& it) const;
 
 	//! Inserts point \p p, that must lie on a polygon segment.
 	ListIterator<DPoint> insertPoint(const DPoint& p) { return insertPoint(p, begin(), begin()); }
@@ -1029,8 +1029,8 @@ public:
 	 *
 	 * That is, from the segment starting at \p p1 to the segment ending at \p p2.
 	 */
-	ListIterator<DPoint> insertPoint(const DPoint& p, ListIterator<DPoint> p1,
-			ListIterator<DPoint> p2);
+	ListIterator<DPoint> insertPoint(const DPoint& p, const ListIterator<DPoint>& p1,
+			const ListIterator<DPoint>& p2);
 
 	//! Inserts point p on every segment (a,b) with \p p in the open range ]a, b[.
 	void insertCrossPoint(const DPoint& p);

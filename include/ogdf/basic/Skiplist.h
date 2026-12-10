@@ -220,9 +220,9 @@ public:
 		return it;
 	}
 
-	bool operator==(const SkiplistIterator<X> other) const { return el == other.el; }
+	bool operator==(const SkiplistIterator<X>& other) const { return el == other.el; }
 
-	bool operator!=(const SkiplistIterator<X> other) const { return !operator==(other); }
+	bool operator!=(const SkiplistIterator<X>& other) const { return !operator==(other); }
 };
 
 }

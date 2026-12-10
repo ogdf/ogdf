@@ -592,7 +592,7 @@ public:
 	}
 
 	//! Removes edges in \p edges
-	void delEdges(ArrayBuffer<edge> edges) {
+	void delEdges(const ArrayBuffer<edge>& edges) {
 		for (edge e : edges) {
 			m_graph.delEdge(e);
 		}

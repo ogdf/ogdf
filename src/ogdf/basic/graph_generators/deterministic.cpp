@@ -47,7 +47,7 @@ using std::uniform_real_distribution;
 
 namespace ogdf {
 
-void customGraph(Graph& G, int n, List<std::pair<int, int>> edges, Array<node>& nodes) {
+void customGraph(Graph& G, int n, const List<std::pair<int, int>>& edges, Array<node>& nodes) {
 	nodes.init(n);
 
 	G.clear();
@@ -61,7 +61,7 @@ void customGraph(Graph& G, int n, List<std::pair<int, int>> edges, Array<node>& 
 	}
 }
 
-void circulantGraph(Graph& G, int n, Array<int> jumps) {
+void circulantGraph(Graph& G, int n, const Array<int>& jumps) {
 	G.clear();
 	Array<node> nodes(n);
 	for (int i = 0; i < n; i++) {

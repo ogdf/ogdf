@@ -82,6 +82,6 @@ class NodeSet;
  */
 OGDF_EXPORT bool maximumDensitySubgraph(
 		Graph& G, NodeSet& subgraphNodes,
-		std::function<node(node)> resultNodeMap = [](node v) { return v; }, int64_t timelimit = -1);
-
+		const std::function<node(node)>& resultNodeMap = [](node v) { return v; },
+		int64_t timelimit = -1);
 }

@@ -207,7 +207,7 @@ public:
 	}
 
 	//! Calls \p func on all nodes with indices from \p begin to \p end.
-	void for_all_nodes(uint32_t begin, uint32_t end, std::function<void(uint32_t)> func) {
+	void for_all_nodes(uint32_t begin, uint32_t end, const std::function<void(uint32_t)>& func) {
 		for (uint32_t i = begin; i <= end; i++) {
 			func(i);
 		}

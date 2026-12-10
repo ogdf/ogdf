@@ -66,11 +66,11 @@ using GA = GraphAttributes;
  * \tparam Element Type of the graph element that has the property.
  */
 template<class Attribute, class Element>
-void testAttribute(std::function<List<Element>(const Graph&)> elemFunc,
-		std::function<Attribute&(GraphAttributes&, Element)> refFunc,
-		std::function<Attribute(const GraphAttributes&, Element)> constRefFunc,
-		std::function<Attribute(Element)> defaultValueFunc, Attribute secondValue,
-		long neededAttributes, string attributeName) {
+void testAttribute(const std::function<List<Element>(const Graph&)>& elemFunc,
+		const std::function<Attribute&(GraphAttributes&, Element)>& refFunc,
+		const std::function<Attribute(const GraphAttributes&, Element)>& constRefFunc,
+		const std::function<Attribute(Element)>& defaultValueFunc, Attribute secondValue,
+		long neededAttributes, const string& attributeName) {
 	describe(attributeName, [&] {
 		Graph graph;
 		GraphAttributes attr(graph);
@@ -122,13 +122,14 @@ void testAttribute(std::function<List<Element>(const Graph&)> elemFunc,
 
 //! @see testAttribute
 template<class Attribute, class Element>
-void testAttribute(std::function<List<Element>(const Graph&)> elemFunc,
-		std::function<Attribute&(GraphAttributes&, Element)> refFunc,
-		std::function<Attribute(const GraphAttributes&, Element)> constRefFunc,
-		Attribute defaultValue, Attribute secondValue, long neededAttributes, string attributeName) {
+void testAttribute(const std::function<List<Element>(const Graph&)>& elemFunc,
+		const std::function<Attribute&(GraphAttributes&, Element)>& refFunc,
+		const std::function<Attribute(const GraphAttributes&, Element)>& constRefFunc,
+		Attribute defaultValue, Attribute secondValue, long neededAttributes,
+		const string& attributeName) {
 	testAttribute<Attribute, Element>(
 			elemFunc, refFunc, constRefFunc, [&defaultValue](Element) { return defaultValue; },
-			secondValue, neededAttributes, attributeName);
+			std::move(secondValue), neededAttributes, attributeName);
 }
 
 //! @see testAttribute

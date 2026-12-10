@@ -1804,7 +1804,7 @@ int CPlanaritySub::solveLp() {
 					ArrayBuffer<Variable*> vars(1, false);
 					vars.push(master()->createVariable(best));
 					myAddVars(vars);
-					for (auto elem : bestKickout) {
+					for (const auto& elem : bestKickout) {
 						criticalSinceBranching.del(elem);
 					}
 					m_reportCreation = -1;

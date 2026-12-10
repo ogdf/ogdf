@@ -52,7 +52,7 @@ public:
 	void call(const EdgeWeightedGraph<T>& G, const List<node>& terminals,
 			const NodeArray<bool>& isTerminal, const NodeArray<NodeArray<T>>& distance,
 			const NodeArray<NodeArray<edge>>& pred,
-			std::function<void(node, node, node, node, T)> generateFunction) const {
+			const std::function<void(node, node, node, node, T)>& generateFunction) const {
 		this->forAllTerminalTriples(terminals, distance,
 				[&](node u, node v, node w, const NodeArray<T>& uDistance,
 						const NodeArray<T>& vDistance, const NodeArray<T>& wDistance) {

@@ -151,7 +151,8 @@ ResourceDirectory* ResourceDirectory::getDirectoryByPath(const string& path, boo
 
 std::vector<const ResourceFile*> ResourceDirectory::getFiles() const {
 	std::vector<const ResourceFile*> entries;
-	for (auto it : m_files) {
+	entries.reserve(m_files.size());
+	for (const auto& it : m_files) {
 		entries.push_back(it.second);
 	}
 	return entries;
@@ -159,20 +160,21 @@ std::vector<const ResourceFile*> ResourceDirectory::getFiles() const {
 
 std::vector<const ResourceDirectory*> ResourceDirectory::getDirectories() const {
 	std::vector<const ResourceDirectory*> entries;
-	for (auto it : m_directories) {
+	entries.reserve(m_directories.size());
+	for (const auto& it : m_directories) {
 		entries.push_back(it.second);
 	}
 	return entries;
 }
 
-void ResourceDirectory::forEachFile(std::function<void(const ResourceFile*)> callback,
+void ResourceDirectory::forEachFile(const std::function<void(const ResourceFile*)>& callback,
 		bool recurse) const {
-	for (auto it : m_files) {
+	for (const auto& it : m_files) {
 		callback(it.second);
 	}
 
 	if (recurse) {
-		for (auto it : m_directories) {
+		for (const auto& it : m_directories) {
 			if (it.second == nullptr) {
 				continue;
 			}

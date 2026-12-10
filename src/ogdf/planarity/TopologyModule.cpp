@@ -809,9 +809,9 @@ double TopologyModule::faceSum(PlanRep& PG, const GraphAttributes& GA, face f) {
 	}
 
 	for (ListIterator<DPoint> it = pl.begin(); it.valid(); ++it) {
-		DPoint p = *it;
-		DPoint r = *pl.cyclicSucc(it);
-		DPoint q = *pl.cyclicPred(it);
+		const DPoint& p = *it;
+		const DPoint& r = *pl.cyclicSucc(it);
+		const DPoint& q = *pl.cyclicPred(it);
 		// XXX: swap r, q?
 		rho += p.angle(r, q) - Math::pi;
 	}

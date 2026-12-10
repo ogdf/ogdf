@@ -188,9 +188,8 @@ public:
 	static void allTerminalShortestPaths(const EdgeWeightedGraph<T>& G, const List<node>& terminals,
 			const NodeArray<bool>& isTerminal, NodeArray<NodeArray<T>>& distance,
 			NodeArray<NodeArray<edge>>& pred,
-			std::function<void(const EdgeWeightedGraph<T>&, node, const NodeArray<bool>&,
-					NodeArray<T>&, NodeArray<edge>&)>
-					ssspFunc = singleSourceShortestPaths) {
+			const std::function<void(const EdgeWeightedGraph<T>&, node, const NodeArray<bool>&,
+					NodeArray<T>&, NodeArray<edge>&)>& ssspFunc = singleSourceShortestPaths) {
 		allNodesByListShortestPaths(G, terminals, isTerminal, terminals, distance, pred, ssspFunc);
 	}
 
@@ -214,9 +213,8 @@ public:
 	static void allNodeShortestPaths(const EdgeWeightedGraph<T>& G, const List<node>& terminals,
 			const NodeArray<bool>& isTerminal, NodeArray<NodeArray<T>>& distance,
 			NodeArray<NodeArray<edge>>& pred,
-			std::function<void(const EdgeWeightedGraph<T>&, node, const NodeArray<bool>&,
-					NodeArray<T>&, NodeArray<edge>&)>
-					ssspFunc = singleSourceShortestPaths) {
+			const std::function<void(const EdgeWeightedGraph<T>&, node, const NodeArray<bool>&,
+					NodeArray<T>&, NodeArray<edge>&)>& ssspFunc = singleSourceShortestPaths) {
 		allNodesByListShortestPaths(G, terminals, isTerminal, G.nodes, distance, pred, ssspFunc);
 	}
 
@@ -366,7 +364,7 @@ private:
 
 	//! The inner loop for APSP algorithm to avoid code duplication
 	inline static void apspInnerLoop(node v, const EdgeWeightedGraph<T>& G,
-			NodeArray<NodeArray<T>>& distance, std::function<void(node, node, T)> func) {
+			NodeArray<NodeArray<T>>& distance, const std::function<void(node, node, T)>& func) {
 		for (node u : G.nodes) {
 			const T duv = distance[u][v];
 			if (duv < std::numeric_limits<T>::max()) {
@@ -384,9 +382,8 @@ private:
 	inline static void allNodesByListShortestPaths(const EdgeWeightedGraph<T>& G,
 			const List<node>& terminals, const NodeArray<bool>& isTerminal, const NODELIST& nodes,
 			NodeArray<NodeArray<T>>& distance, NodeArray<NodeArray<edge>>& pred,
-			std::function<void(const EdgeWeightedGraph<T>&, node, const NodeArray<bool>&,
-					NodeArray<T>&, NodeArray<edge>&)>
-					ssspFunc) {
+			const std::function<void(const EdgeWeightedGraph<T>&, node, const NodeArray<bool>&,
+					NodeArray<T>&, NodeArray<edge>&)>& ssspFunc) {
 		distance.init(G);
 		pred.init(G);
 		for (node u : nodes) {

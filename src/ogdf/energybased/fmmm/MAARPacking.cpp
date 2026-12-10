@@ -115,7 +115,7 @@ inline void MAARPacking::presort_rectangles_by_width(List<Rectangle>& R) {
 			GenericComparer<Rectangle, double>([&](const Rectangle& x) { return -x.get_width(); }));
 }
 
-void MAARPacking::B_F_insert_rectangle_in_new_row(Rectangle r, List<PackingRowInfo>& P,
+void MAARPacking::B_F_insert_rectangle_in_new_row(const Rectangle& r, List<PackingRowInfo>& P,
 		List<ListIterator<PackingRowInfo>>& row_of_rectangle, PQueue& total_width_of_row) {
 	PackingRowInfo p;
 
@@ -138,11 +138,11 @@ void MAARPacking::B_F_insert_rectangle_in_new_row(Rectangle r, List<PackingRowIn
 }
 
 ListIterator<PackingRowInfo> MAARPacking::find_Best_Fit_insert_position(
-		ListIterator<Rectangle> rect_item, FMMMOptions::TipOver allow_tipping_over,
+		const ListIterator<Rectangle>& rect_item, FMMMOptions::TipOver allow_tipping_over,
 		double aspect_ratio, double& aspect_ratio_area, PQueue& total_width_of_row) {
 	double area_2;
 	int best_try_index, index_2;
-	Rectangle r = *rect_item;
+	const Rectangle& r = *rect_item;
 
 	if (better_tipp_rectangle_in_new_row(r, aspect_ratio, allow_tipping_over, aspect_ratio_area)) {
 		best_try_index = 2;
@@ -150,7 +150,7 @@ ListIterator<PackingRowInfo> MAARPacking::find_Best_Fit_insert_position(
 		best_try_index = 1;
 	}
 
-	ListIterator<PackingRowInfo> B_F_item = total_width_of_row.topElement();
+	const ListIterator<PackingRowInfo>& B_F_item = total_width_of_row.topElement();
 	PackingRowInfo B_F_row = *B_F_item;
 	if (better_tipp_rectangle_in_this_row(r, aspect_ratio, allow_tipping_over, B_F_row, area_2)) {
 		index_2 = 4;
@@ -178,9 +178,9 @@ ListIterator<PackingRowInfo> MAARPacking::find_Best_Fit_insert_position(
 	}
 }
 
-void MAARPacking::B_F_insert_rectangle(Rectangle r, List<PackingRowInfo>& P,
-		List<ListIterator<PackingRowInfo>>& row_of_rectangle, ListIterator<PackingRowInfo> B_F_item,
-		PQueue& total_width_of_row) {
+void MAARPacking::B_F_insert_rectangle(const Rectangle& r, List<PackingRowInfo>& P,
+		List<ListIterator<PackingRowInfo>>& row_of_rectangle,
+		const ListIterator<PackingRowInfo>& B_F_item, PQueue& total_width_of_row) {
 	ListIterator<PackingRowInfo> null = nullptr;
 	if (B_F_item == null) { //insert into a new row
 		B_F_insert_rectangle_in_new_row(r, P, row_of_rectangle, total_width_of_row);
@@ -244,7 +244,7 @@ void MAARPacking::export_new_rectangle_positions(List<PackingRowInfo>& P,
 	//calculate for each rectangle its new down left corner coordinate
 	Rrow_item = row_of_rectangle.begin();
 
-	for (ListIterator<Rectangle> R_item : rectangle_order) {
+	for (const ListIterator<Rectangle>& R_item : rectangle_order) {
 		r = *R_item;
 		row_item = *Rrow_item;
 		p = *row_item;
@@ -284,7 +284,7 @@ inline double MAARPacking::calculate_aspect_ratio_area(double width, double heig
 	}
 }
 
-bool MAARPacking::better_tipp_rectangle_in_new_row(Rectangle r, double aspect_ratio,
+bool MAARPacking::better_tipp_rectangle_in_new_row(const Rectangle& r, double aspect_ratio,
 		FMMMOptions::TipOver allow_tipping_over, double& best_area) {
 	bool rotate = false;
 
@@ -311,7 +311,7 @@ bool MAARPacking::better_tipp_rectangle_in_new_row(Rectangle r, double aspect_ra
 	return rotate;
 }
 
-bool MAARPacking::better_tipp_rectangle_in_this_row(Rectangle r, double aspect_ratio,
+bool MAARPacking::better_tipp_rectangle_in_this_row(const Rectangle& r, double aspect_ratio,
 		FMMMOptions::TipOver allow_tipping_over, PackingRowInfo B_F_row, double& best_area) {
 	bool rotate = false;
 
@@ -342,8 +342,8 @@ bool MAARPacking::better_tipp_rectangle_in_this_row(Rectangle r, double aspect_r
 	return rotate;
 }
 
-inline Rectangle MAARPacking::tipp_over(ListIterator<Rectangle> rect_item) {
-	Rectangle r = *rect_item;
+inline Rectangle MAARPacking::tipp_over(const ListIterator<Rectangle>& rect_item) {
+	const Rectangle& r = *rect_item;
 	Rectangle r_tipped_over = r;
 	DPoint tipped_dlc;
 

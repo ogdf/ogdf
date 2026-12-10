@@ -550,7 +550,7 @@ public:
 	/**
 	 * The list \p L is empty afterwards.
 	 */
-	ListPure<E>& operator=(ListPure<E>&& L) {
+	ListPure<E>& operator=(ListPure<E>&& L) noexcept {
 		clear();
 		m_head = L.m_head;
 		m_tail = L.m_tail;
@@ -1169,7 +1169,7 @@ public:
 	}
 
 	//! Exchanges the contents of this list and \p other in constant time.
-	void swap(ListPure<E>& other) {
+	void swap(ListPure<E>& other) noexcept {
 		std::swap(m_head, other.m_head);
 		std::swap(m_tail, other.m_tail);
 
@@ -1362,14 +1362,14 @@ public:
 	 * @see chooseIteratorFrom
 	 */
 	const_iterator chooseIterator(
-			std::function<bool(const E&)> includeElement = [](const E&) { return true; },
+			const std::function<bool(const E&)>& includeElement = [](const E&) { return true; },
 			bool isFastTest = true) const {
 		return chooseIteratorFrom(*this, includeElement, isFastTest);
 	}
 
 	//! @copydoc #chooseIterator
 	iterator chooseIterator(
-			std::function<bool(const E&)> includeElement = [](const E&) { return true; },
+			const std::function<bool(const E&)>& includeElement = [](const E&) { return true; },
 			bool isFastTest = true) {
 		return chooseIteratorFrom(*this, includeElement, isFastTest);
 	}
@@ -1383,7 +1383,7 @@ public:
 	 * @see chooseIteratorFrom
 	 */
 	const_reference chooseElement(
-			std::function<bool(const E&)> includeElement = [](const E&) { return true; },
+			const std::function<bool(const E&)>& includeElement = [](const E&) { return true; },
 			bool isFastTest = true) const {
 		const_iterator result = chooseIterator(includeElement, isFastTest);
 		OGDF_ASSERT(result.valid());
@@ -1392,7 +1392,7 @@ public:
 
 	//! @copydoc #chooseElement
 	reference chooseElement(
-			std::function<bool(const E&)> includeElement = [](const E&) { return true; },
+			const std::function<bool(const E&)>& includeElement = [](const E&) { return true; },
 			bool isFastTest = true) {
 		iterator result = chooseIterator(includeElement, isFastTest);
 		OGDF_ASSERT(result.valid());
@@ -1508,7 +1508,7 @@ public:
 	/**
 	 * The list \p L is empty afterwards.
 	 */
-	List<E>& operator=(List<E>&& L) {
+	List<E>& operator=(List<E>&& L) noexcept {
 		m_count = L.m_count;
 		ListPure<E>::operator=(std::move(L));
 		L.m_count = 0;
@@ -1678,7 +1678,7 @@ public:
 	}
 
 	//! @copydoc ogdf::ListPure::swap
-	void swap(List<E>& other) {
+	void swap(List<E>& other) noexcept {
 		ListPure<E>::swap(other);
 		std::swap(m_count, other.m_count);
 	}

@@ -459,7 +459,7 @@ public:
 	/**
 	 * Array \p A is empty afterwards.
 	 */
-	Array<E, INDEX>& operator=(Array<E, INDEX>&& A) {
+	Array<E, INDEX>& operator=(Array<E, INDEX>&& A) noexcept {
 		deconstruct();
 
 		m_vpStart = A.m_vpStart;

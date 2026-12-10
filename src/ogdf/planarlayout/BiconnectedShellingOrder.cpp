@@ -58,7 +58,7 @@ struct PairNodeItem {
 	// constructor
 	PairNodeItem() { }
 
-	explicit PairNodeItem(node v, ListIterator<PairFaceItem> it = ListIterator<PairFaceItem>())
+	explicit PairNodeItem(node v, const ListIterator<PairFaceItem>& it = ListIterator<PairFaceItem>())
 		: m_v(v), m_it(it) { }
 
 	node m_v;
@@ -72,7 +72,7 @@ struct PairFaceItem {
 
 	explicit PairFaceItem(face f) : m_f(f), m_it(nullptr) { }
 
-	PairFaceItem(face f, ListIterator<PairNodeItem> it) : m_f(f), m_it(it) { }
+	PairFaceItem(face f, const ListIterator<PairNodeItem>& it) : m_f(f), m_it(it) { }
 
 	face m_f;
 	ListIterator<PairNodeItem> m_it;

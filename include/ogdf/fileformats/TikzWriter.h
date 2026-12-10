@@ -100,7 +100,7 @@ private:
 	 * @param uniformWidth whether not to set width per node
 	 * @param uniformHeight whether not to set height per node
 	 */
-	void wrapHeaderFooter(std::ostream& os, std::string tikzPic, bool uniformStyle,
+	void wrapHeaderFooter(std::ostream& os, const std::string& tikzPic, bool uniformStyle,
 			bool uniformWidth, bool uniformHeight) const;
 
 	/**
