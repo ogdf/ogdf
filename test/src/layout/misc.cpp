@@ -29,11 +29,17 @@
  * http://www.gnu.org/copyleft/gpl.html
  */
 
+#include <ogdf/basic/List.h>
+
 #include <testing.h>
 // IWYU pragma: begin_keep
 #include <ogdf/basic/PreprocessorLayout.h>
 #include <ogdf/basic/graph_generators/randomized.h>
 #include <ogdf/energybased/FMMMLayout.h>
+#include <ogdf/hypergraph/EdgeStandardRep.h>
+#include <ogdf/hypergraph/Hypergraph.h>
+#include <ogdf/hypergraph/HypergraphAttributes.h>
+#include <ogdf/hypergraph/HypergraphLayout.h>
 #include <ogdf/misclayout/BalloonLayout.h>
 #include <ogdf/misclayout/BertaultLayout.h>
 #include <ogdf/misclayout/CircularLayout.h>
@@ -96,6 +102,32 @@ go_bandit([] {
 		describeLayout<VisibilityLayout>("VisibilityLayout", 0,
 				{GraphProperty::connected, GraphProperty::simple, GraphProperty::sparse}, false,
 				smallSizes);
+	});
+	describe("HypergraphLayoutES", [] {
+		it("keeps edges orthogonal when packing disconnected components", [] {
+			Hypergraph graph;
+			for (int i = 0; i < 2; ++i) {
+				List<hypernode> triangle;
+				for (int j = 0; j < 3; ++j) {
+					triangle.pushBack(graph.newHypernode());
+				}
+				graph.newHyperedge(triangle);
+			}
+
+			HypergraphAttributesES attributes(graph, EdgeStandardType::clique);
+			HypergraphLayoutES layout;
+			layout.call(attributes);
+
+			for (edge e : attributes.repGraph().edges) {
+				DPolyline route = attributes.bends(e);
+				route.pushFront(attributes.repGA().point(e->source()));
+				route.pushBack(attributes.repGA().point(e->target()));
+				for (auto it = route.begin(); it.succ().valid(); ++it) {
+					DSegment segment(*it, *it.succ());
+					AssertThat(segment.isHorizontal() || segment.isVertical(), IsTrue());
+				}
+			}
+		});
 	});
 	describe("ComponentSplitterLayout", [] {
 		it("should preserve edge bends of connected component drawings", [&]() {
