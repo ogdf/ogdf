@@ -198,6 +198,9 @@ void HypergraphLayoutES::packAllCC(const PlanRep& planarRep, const GraphCopySimp
 			pHA.setY(vG, pHA.y(vG) + position[i].m_y);
 
 			for (adjEntry entry : vG->adjEntries) {
+				if (!entry->isSource()) {
+					continue;
+				}
 				for (auto& dp : pHA.bends(entry->theEdge())) {
 					dp.m_x += position[i].m_x;
 					dp.m_y += position[i].m_y;
