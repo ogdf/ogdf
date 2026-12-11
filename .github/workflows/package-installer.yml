@@ -167,7 +167,7 @@ jobs:
 
   build-windows:
     name: "Build on Windows"
-    runs-on: windows-2022
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
       - name: Update library search path for cmake-install-based installation
