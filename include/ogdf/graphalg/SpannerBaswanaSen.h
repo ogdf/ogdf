@@ -46,7 +46,6 @@
 #include <cmath>
 #include <limits>
 #include <string>
-#include <utility>
 
 namespace ogdf {
 
@@ -263,7 +262,7 @@ private:
 				}
 			}
 
-			clusterCenters = std::move(sampledClusterCenters);
+			clusterCenters = sampledClusterCenters;
 		}
 	}
 

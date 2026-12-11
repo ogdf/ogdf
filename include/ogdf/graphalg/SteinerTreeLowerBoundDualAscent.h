@@ -138,7 +138,7 @@ class LowerBoundDualAscent {
 	}
 
 	void removeTerminalData(ListIterator<TerminalData> it) {
-		for (auto ref : (*it).references) {
+		for (const auto& ref : (*it).references) {
 			m_inTerminalCut[ref.v].del(ref.it);
 		}
 

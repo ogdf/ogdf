@@ -151,7 +151,7 @@ List<EdgeIndependentSpanningTrees::Solution> EdgeIndependentSpanningTrees::findA
 			}
 		}
 
-		retvec.pushBack(std::move(f));
+		retvec.pushBack(f); // f is reused by findDo, so it must be copied
 		return true;
 	});
 
@@ -163,7 +163,7 @@ List<EdgeIndependentSpanningTrees::Solution> EdgeIndependentSpanningTrees::findA
 	List<Solution> retvec;
 
 	findDo(k, [&](Solution& f) {
-		retvec.pushBack(std::move(f));
+		retvec.pushBack(f); // f is reused by findDo, so it must be copied
 		return true;
 	});
 
@@ -182,7 +182,8 @@ bool EdgeIndependentSpanningTrees::findOne(unsigned int k, Solution& f) const {
 	return found;
 }
 
-void EdgeIndependentSpanningTrees::findDo(unsigned int k, std::function<bool(Solution&)> func) const {
+void EdgeIndependentSpanningTrees::findDo(unsigned int k,
+		const std::function<bool(Solution&)>& func) const {
 	OGDF_ASSERT(k > 0);
 
 	if (m_G->numberOfNodes() - m_G->numberOfEdges() > 1) {

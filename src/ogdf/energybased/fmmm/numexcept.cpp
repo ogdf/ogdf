@@ -45,8 +45,8 @@ namespace ogdf {
 namespace energybased {
 namespace fmmm {
 
-DPoint numexcept::choose_distinct_random_point_in_disque(DPoint old_point, double xmin, double xmax,
-		double ymin, double ymax) {
+DPoint numexcept::choose_distinct_random_point_in_disque(const DPoint& old_point, double xmin,
+		double xmax, double ymin, double ymax) {
 	const int BILLION = 1000000000;
 	double mindist; //minimal distance from old_point to the boundaries of the disc
 	double mindist_to_xmin, mindist_to_xmax, mindist_to_ymin, mindist_to_ymax;
@@ -102,7 +102,7 @@ DPoint numexcept::choose_distinct_random_point_in_disque(DPoint old_point, doubl
 	return new_point;
 }
 
-DPoint numexcept::choose_distinct_random_point_in_radius_epsilon(DPoint old_pos) {
+DPoint numexcept::choose_distinct_random_point_in_radius_epsilon(const DPoint& old_pos) {
 	double xmin = old_pos.m_x - 1 * epsilon;
 	double xmax = old_pos.m_x + 1 * epsilon;
 	double ymin = old_pos.m_y - 1 * epsilon;
@@ -166,7 +166,7 @@ bool numexcept::nearly_equal(double a, double b) {
 	return (small_b <= a) && (a <= big_b);
 }
 
-DPoint numexcept::f_rep_u_on_v(DPoint pos_u, DPoint pos_v) {
+DPoint numexcept::f_rep_u_on_v(DPoint pos_u, const DPoint& pos_v) {
 	if (pos_u == pos_v) {
 		// Exception handling if two nodes have the same position
 		pos_u = choose_distinct_random_point_in_radius_epsilon(pos_u);
@@ -180,7 +180,6 @@ DPoint numexcept::f_rep_u_on_v(DPoint pos_u, DPoint pos_v) {
 	}
 	return f_rep_u_on_v;
 }
-
 }
 }
 }

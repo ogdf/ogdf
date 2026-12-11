@@ -90,7 +90,7 @@ public:
 	BendString(const BendString& bs) { init(bs); }
 
 	// copy constructor (move semantics)
-	BendString(BendString&& bs) : m_pBend(bs.m_pBend), m_len(bs.m_len) {
+	BendString(BendString&& bs) noexcept : m_pBend(bs.m_pBend), m_len(bs.m_len) {
 		bs.m_pBend = nullptr;
 		bs.m_len = 0;
 	}
@@ -152,7 +152,7 @@ public:
 	}
 
 	// assignment operator (move semantics)
-	BendString& operator=(BendString&& bs) {
+	BendString& operator=(BendString&& bs) noexcept {
 		if (&bs != this) {
 			delete[] m_pBend;
 			m_pBend = bs.m_pBend;

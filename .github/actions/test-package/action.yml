@@ -50,7 +50,7 @@ runs:
     - name: Install ZIP (Windows)
       shell: bash
       run: |
-        unzip ./packages/OGDF-*-win64.zip -d ./packages/unzip
+        7z x ./packages/OGDF-*-win64.zip -o./packages/unzip
         mv ./packages/unzip/OGDF-PROJECT-*-win64 ./OGDF-ROOT
         ls *
       if: ${{ inputs.distro == 'windows' }}

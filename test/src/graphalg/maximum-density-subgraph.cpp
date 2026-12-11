@@ -45,7 +45,8 @@
 
 #include <testing.h>
 
-void test(const std::string& description, std::function<void(Graph& G, NodeSet& expected)> setup) {
+void test(const std::string& description,
+		const std::function<void(Graph& G, NodeSet& expected)>& setup) {
 	Graph G;
 	NodeSet expected(G);
 	setup(G, expected);

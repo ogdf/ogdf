@@ -163,7 +163,8 @@ public:
 	 * \param callback A function that will be called for each file in the directory.
 	 * \param recurse Whether to include sub directories.
 	 */
-	void forEachFile(std::function<void(const ResourceFile*)> callback, bool recurse = false) const;
+	void forEachFile(const std::function<void(const ResourceFile*)>& callback,
+			bool recurse = false) const;
 
 	//! Retrieves a resource directory with given path
 	/**
@@ -219,7 +220,8 @@ using resources::ResourceDirectory;
  * \param callback A function that will be called for each file in the directory.
  * \param recurse Whether to include sub directories.
  */
-inline void for_each_file(const string &directory, std::function<void(const ResourceFile*)> callback, bool recurse = false) {
+inline void for_each_file(const string& directory,
+		const std::function<void(const ResourceFile*)>& callback, bool recurse = false) {
 	const ResourceDirectory* dir = ResourceDirectory::get(directory);
 	if (dir != nullptr) {
 		dir->forEachFile(callback, recurse);
@@ -233,7 +235,8 @@ inline void for_each_file(const string &directory, std::function<void(const Reso
  * \param testFunc The actual test to be performed.
  * \param reader The function used to parse the files, defaults to GraphIO::readGML.
  */
-inline void for_each_graph_it(const string &title, const std::vector<string> &filenames, std::function<void(Graph&)> testFunc, GraphIO::ReaderFunc reader = GraphIO::readGML) {
+inline void for_each_graph_it(const string& title, const std::vector<string>& filenames,
+		const std::function<void(Graph&)>& testFunc, GraphIO::ReaderFunc reader = GraphIO::readGML) {
 	for(const string &filename : filenames) {
 		bandit::it(title + " [" + filename.c_str() + "]", [&] {
 			Graph graph;

@@ -73,8 +73,8 @@ DPoint SpringEmbedderGridVariant::ForceModelBase::computeRepulsiveForce(int j, d
 }
 
 DPoint SpringEmbedderGridVariant::ForceModelBase::computeMixedForcesDisplacement(int j,
-		int boxLength, std::function<DPoint(double, const DPoint&)> attractiveChange,
-		std::function<double()> attractiveFinal) const {
+		int boxLength, const std::function<DPoint(double, const DPoint&)>& attractiveChange,
+		const std::function<double()>& attractiveFinal) const {
 	DPoint disp(computeRepulsiveForce(j, boxLength, 2));
 
 	const NodeInfo& vj = m_vInfo[j];

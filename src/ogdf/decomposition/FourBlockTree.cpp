@@ -452,6 +452,7 @@ void FourBlockTreeBuilder::orderTriangles() {
 	const auto byFoundWithEdge =
 			countingSort(byInternalAngle, [&](size_t i) { return foundWithEdge[i]; });
 	std::vector<triangle_t> res;
+	res.reserve(byFoundWithEdge.size());
 	for (const size_t i : byFoundWithEdge) {
 		res.push_back(m_sepTriangles[i]);
 	}
@@ -568,6 +569,7 @@ std::unique_ptr<FourBlockTree> FourBlockTreeBuilder::buildTree() {
 		b.parentFace = nullptr;
 		const auto bDummy = b.g->newNode();
 		std::vector<edge> bEdges;
+		bEdges.reserve(b_m);
 		for (size_t i = 0; i < b_m; ++i) {
 			bEdges.push_back(b.g->newEdge(bDummy, bDummy));
 		}
@@ -633,6 +635,7 @@ std::unique_ptr<FourBlockTree> FourBlockTreeBuilder::buildTree() {
 		res.parentFace = nullptr;
 		const auto bDummy = res.g->newNode();
 		std::vector<edge> bEdges;
+		bEdges.reserve(b_m);
 		for (size_t i = 0; i < b_m; ++i) {
 			bEdges.push_back(res.g->newEdge(bDummy, bDummy));
 		}

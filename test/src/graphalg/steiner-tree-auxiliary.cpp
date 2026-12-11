@@ -104,9 +104,9 @@ struct Instance {
 	Array<node> v;
 
 	//! Constructs a custom instance
-	Instance(std::vector<int> terminalList, std::vector<EdgeData<T>> edges) {
+	Instance(const std::vector<int>& terminalList, const std::vector<EdgeData<T>>& edges) {
 		int n = 0;
-		for (auto e : edges) {
+		for (const auto& e : edges) {
 			Math::updateMax(n, e.source + 1);
 			Math::updateMax(n, e.target + 1);
 		}
@@ -116,7 +116,7 @@ struct Instance {
 			v[i] = graph.newNode();
 		}
 
-		for (auto e : edges) {
+		for (const auto& e : edges) {
 			graph.newEdge(v[e.source], v[e.target], e.cost);
 		}
 
@@ -124,10 +124,9 @@ struct Instance {
 	}
 
 	//! Constructs a predefined instance with index \p i
-	explicit Instance(int i)
-		: Instance(predefinedInstanceData<T>(i).first, predefinedInstanceData<T>(i).second) { }
+	explicit Instance(int i) : Instance(predefinedInstanceData<T>(i)) { }
 
-	void setTerminals(std::vector<int> terminalList) {
+	void setTerminals(const std::vector<int>& terminalList) {
 		isTerminal.init(graph, false);
 		for (auto t : terminalList) {
 			OGDF_ASSERT(t <= v.high());
@@ -136,6 +135,11 @@ struct Instance {
 		terminals.clear();
 		MinSteinerTreeModule<T>::getTerminals(terminals, graph, isTerminal);
 	}
+
+private:
+	//! Constructs an instance from a pair of terminal list and edge list
+	explicit Instance(const std::pair<std::vector<int>, std::vector<EdgeData<T>>>& data)
+		: Instance(data.first, data.second) { }
 };
 
 template<typename T>
@@ -154,7 +158,7 @@ struct ModifiedShortestPathAlgorithmsTest {
 
 	//! Test a predefined instance
 	static void testIt(std::string&& title, int instance,
-			std::function<void(const Instance<T>&, Arguments<T>&)> doAPSP,
+			const std::function<void(const Instance<T>&, Arguments<T>&)>& doAPSP,
 			std::initializer_list<AssertFrom> list) {
 		it(title, [&] {
 			Instance<T> S(instance);
@@ -162,7 +166,7 @@ struct ModifiedShortestPathAlgorithmsTest {
 
 			doAPSP(S, arg);
 
-			for (auto af : list) {
+			for (const auto& af : list) {
 				af.doAssert(S, arg.distance[S.v[af.start]], arg.pred[S.v[af.start]]);
 			}
 		});
@@ -197,8 +201,8 @@ struct ModifiedShortestPathAlgorithmsTest {
 		}
 	}
 
-	static void itMimicsOrdinaryShortestPath(const std::string spName,
-			std::function<void(const Instance<T>& S, Arguments<T>& arg)> spAlg) {
+	static void itMimicsOrdinaryShortestPath(const std::string& spName,
+			const std::function<void(const Instance<T>& S, Arguments<T>& arg)>& spAlg) {
 		testIt("mimics ordinary " + spName + " when terminals are not in between", 1, spAlg,
 				{{0,
 						 [&](const Instance<T>& S, const NodeArray<T>& distance,
@@ -217,8 +221,8 @@ struct ModifiedShortestPathAlgorithmsTest {
 	}
 
 	//! The test for the algorithm variants preferring paths over terminals
-	static void callExpectPreferTerminals(const std::string spName,
-			std::function<void(const Instance<T>& S, Arguments<T>& arg)> spAlg) {
+	static void callExpectPreferTerminals(const std::string& spName,
+			const std::function<void(const Instance<T>& S, Arguments<T>& arg)>& spAlg) {
 		describe(spName + " preferring terminals heuristic", [&] {
 			itMimicsOrdinaryShortestPath(spName, spAlg);
 
@@ -257,8 +261,8 @@ struct ModifiedShortestPathAlgorithmsTest {
 	}
 
 	//! The test for the algorithm variants avoiding paths over terminals
-	static void callExpectStandard(const std::string spName,
-			std::function<void(const Instance<T>& S, Arguments<T>& arg)> spAlg) {
+	static void callExpectStandard(const std::string& spName,
+			const std::function<void(const Instance<T>& S, Arguments<T>& arg)>& spAlg) {
 		describe(spName + " (standard)", [&] {
 			itMimicsOrdinaryShortestPath(spName, spAlg);
 
@@ -517,7 +521,7 @@ static void testFull2ComponentGenerator(const steiner_tree::Full2ComponentGenera
 }
 
 template<typename T>
-static void testFull3ComponentGeneratorModule(std::string name,
+static void testFull3ComponentGeneratorModule(const std::string& name,
 		const steiner_tree::Full3ComponentGeneratorModule<T>& fcg) {
 	describe(name, [&] {
 		std::unique_ptr<Instance<T>> S; // a pointer because we may change the instance in the "it"s

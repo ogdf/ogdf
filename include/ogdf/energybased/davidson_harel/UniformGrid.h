@@ -159,8 +159,8 @@ private:
 	bool crossesCell(IPoint, IPoint, const IPoint&) const;
 	bool crossesCell(DPoint, DPoint, const IPoint&) const;
 
-	void checkBresenham(DPoint, DPoint) const;
-	void checkBresenham(IPoint, IPoint) const;
+	void checkBresenham(const DPoint&, const DPoint&) const;
+	void checkBresenham(const IPoint&, const IPoint&) const;
 	bool intervalIntersect(double, double, double, double) const;
 	friend std::ostream& operator<<(std::ostream&, const UniformGrid&);
 	int m_crossingTests;

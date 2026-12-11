@@ -54,7 +54,7 @@ class Thread : public std::thread {
 public:
 	Thread() : thread() { }
 
-	Thread(Thread&& other) : thread(std::move((thread &&) other)) { }
+	Thread(Thread&& other) noexcept : thread(std::move((thread &&) other)) { }
 
 	// Visual C++ 2013 Preview cannot compile that combination of variadic templates and lambda function (though it should).
 	// Therefore we use the version without function arguments for MSVC untils this works.
@@ -77,7 +77,7 @@ public:
 				std::forward<Args>(args)...) { }
 #endif
 
-	Thread& operator=(Thread&& other) {
+	Thread& operator=(Thread&& other) noexcept {
 		thread::operator=(std::move((thread &&) other));
 		return *this;
 	}

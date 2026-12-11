@@ -173,8 +173,9 @@ inline void NewMultipoleMethod::calculate_repulsive_forces_by_exact_method(const
 	ExactMethod.calculate_exact_repulsive_forces(G, A, F_rep);
 }
 
-void NewMultipoleMethod::make_initialisations(const Graph& G, double bl, DPoint d_l_c, int p_i_l,
-		int p, FMMMOptions::ReducedTreeConstruction t_c_w, FMMMOptions::SmallestCellFinding f_s_c) {
+void NewMultipoleMethod::make_initialisations(const Graph& G, double bl, const DPoint& d_l_c,
+		int p_i_l, int p, FMMMOptions::ReducedTreeConstruction t_c_w,
+		FMMMOptions::SmallestCellFinding f_s_c) {
 	if (G.numberOfNodes() >= MIN_NODE_NUMBER) { // using_NMM
 		using_NMM = true; //indicate that NMM is used for force calculation
 
@@ -197,7 +198,7 @@ void NewMultipoleMethod::deallocate_memory() {
 	}
 }
 
-void NewMultipoleMethod::update_boxlength_and_cornercoordinate(double b_l, DPoint d_l_c) {
+void NewMultipoleMethod::update_boxlength_and_cornercoordinate(double b_l, const DPoint& d_l_c) {
 	if (using_NMM) {
 		boxlength = b_l;
 		down_left_corner = d_l_c;
@@ -490,8 +491,8 @@ inline void NewMultipoleMethod::calculate_boundaries_of_act_node(QuadTreeNodeNM*
 	max = DPoint((*L_x_ptr->rbegin()).get_x_y_coord(), (*L_y_ptr->rbegin()).get_x_y_coord());
 }
 
-bool NewMultipoleMethod::quadHelper(DPoint min, DPoint max, DPoint bottomleft, DPoint topright,
-		QuadTreeNodeNM* act_ptr) {
+bool NewMultipoleMethod::quadHelper(const DPoint& min, const DPoint& max, DPoint bottomleft,
+		DPoint topright, QuadTreeNodeNM* act_ptr) {
 	bottomleft += act_ptr->get_Sm_downleftcorner();
 	topright += act_ptr->get_Sm_downleftcorner();
 	return (bottomleft.m_x <= min.m_x && max.m_x < topright.m_x && bottomleft.m_y <= min.m_y
@@ -499,24 +500,24 @@ bool NewMultipoleMethod::quadHelper(DPoint min, DPoint max, DPoint bottomleft, D
 			|| (min == max && max == topright && topright == bottomleft);
 }
 
-bool NewMultipoleMethod::in_lt_quad(QuadTreeNodeNM* act_ptr, DPoint min, DPoint max) {
+bool NewMultipoleMethod::in_lt_quad(QuadTreeNodeNM* act_ptr, const DPoint& min, const DPoint& max) {
 	double lo = act_ptr->get_Sm_boxlength() / 2;
 	double hi = act_ptr->get_Sm_boxlength();
 	return quadHelper(min, max, DPoint(0, lo), DPoint(lo, hi), act_ptr);
 }
 
-bool NewMultipoleMethod::in_rt_quad(QuadTreeNodeNM* act_ptr, DPoint min, DPoint max) {
+bool NewMultipoleMethod::in_rt_quad(QuadTreeNodeNM* act_ptr, const DPoint& min, const DPoint& max) {
 	double lo = act_ptr->get_Sm_boxlength() / 2;
 	double hi = act_ptr->get_Sm_boxlength();
 	return quadHelper(min, max, DPoint(lo, lo), DPoint(hi, hi), act_ptr);
 }
 
-bool NewMultipoleMethod::in_lb_quad(QuadTreeNodeNM* act_ptr, DPoint min, DPoint max) {
+bool NewMultipoleMethod::in_lb_quad(QuadTreeNodeNM* act_ptr, const DPoint& min, const DPoint& max) {
 	double lo = act_ptr->get_Sm_boxlength() / 2;
 	return quadHelper(min, max, DPoint(0, 0), DPoint(lo, lo), act_ptr);
 }
 
-bool NewMultipoleMethod::in_rb_quad(QuadTreeNodeNM* act_ptr, DPoint min, DPoint max) {
+bool NewMultipoleMethod::in_rb_quad(QuadTreeNodeNM* act_ptr, const DPoint& min, const DPoint& max) {
 	double lo = act_ptr->get_Sm_boxlength() / 2;
 	double hi = act_ptr->get_Sm_boxlength();
 	return quadHelper(min, max, DPoint(lo, 0), DPoint(hi, lo), act_ptr);
@@ -1213,7 +1214,8 @@ bool NewMultipoleMethod::find_smallest_quad(NodeArray<NodeAttributes>& A, QuadTr
 	return false;
 }
 
-void NewMultipoleMethod::find_small_cell_iteratively(QuadTreeNodeNM* act_ptr, DPoint min, DPoint max) {
+void NewMultipoleMethod::find_small_cell_iteratively(QuadTreeNodeNM* act_ptr, const DPoint& min,
+		const DPoint& max) {
 	while (max.m_x - min.m_x >= MIN_BOX_LENGTH || max.m_y - min.m_y >= MIN_BOX_LENGTH) {
 		double new_boxlength = act_ptr->get_Sm_boxlength() / 2;
 		DPoint new_dlc(act_ptr->get_Sm_downleftcorner());

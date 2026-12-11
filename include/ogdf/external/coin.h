@@ -38,6 +38,7 @@
 #include <ogdf/lib/abacus/osiinclude.h>
 #include <coin/OsiSolverInterface.hpp> // IWYU pragma: export
 // not used here but always necessary when using COIN
+#include <coin/CoinPackedMatrix.hpp> // IWYU pragma: export
 #include <coin/CoinPackedVector.hpp> // IWYU pragma: export
 
 namespace ogdf {

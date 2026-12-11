@@ -69,6 +69,7 @@ static std::vector<int> randomVector(size_t n) {
 	std::uniform_int_distribution<int> dist;
 
 	std::vector<int> values;
+	values.reserve(n);
 	for (size_t i = 0; i < n; i++) {
 		values.push_back(dist(rng));
 	}

@@ -120,7 +120,7 @@ jobs:
 
   build-macos:
     name: "Build on MacOS"
-    runs-on: macos-15
+    runs-on: macos-latest
     steps:
       - name: Install macos build utils
         shell: bash
@@ -145,7 +145,7 @@ jobs:
 
   test-macos:
     name: "Test on MacOS"
-    runs-on: macos-15
+    runs-on: macos-latest
     needs: [ build-macos ]
     steps:
       - name: Install macos build utils
@@ -167,7 +167,7 @@ jobs:
 
   build-windows:
     name: "Build on Windows"
-    runs-on: windows-2022
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
       - name: Update library search path for cmake-install-based installation
@@ -183,7 +183,7 @@ jobs:
             -DBUILD_SHARED_LIBS=ON -DOGDF_MEMORY_MANAGER=POOL_NTS
             -DOGDF_USE_ASSERT_EXCEPTIONS=ON
             -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=TRUE -DCMAKE_POLICY_DEFAULT_CMP0069=NEW
-            -DCPACK_GENERATOR="NSIS;ZIP"
+            -DCPACK_GENERATOR="ZIP"
           cmake_test_args: >
             -DCMAKE_CONFIGURATION_TYPES="Debug;Release"
         env:

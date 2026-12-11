@@ -101,7 +101,7 @@ struct DijkstraTestInstance {
 	 * @return itself for method chaining
 	 */
 	DijkstraTestInstance& edges(List<DijkstraTestEdge<T>> edgeList) {
-		m_edges = edgeList;
+		m_edges = std::move(edgeList);
 		return *this;
 	}
 
@@ -117,7 +117,7 @@ struct DijkstraTestInstance {
 	 * @return itself for method chaining
 	 */
 	DijkstraTestInstance& expectedPredecessorRelation(Array<DijkstraTestNode<T>> expectedNodeData) {
-		m_nodes = expectedNodeData;
+		m_nodes = std::move(expectedNodeData);
 		return *this;
 	}
 
@@ -129,7 +129,7 @@ struct DijkstraTestInstance {
 	 */
 	DijkstraTestInstance& terminationTarget(int node, Array<DijkstraTestNode<T>> expectedNodeData) {
 		m_terminationTarget = node;
-		m_terminationTarget_nodes = expectedNodeData;
+		m_terminationTarget_nodes = std::move(expectedNodeData);
 		return *this;
 	}
 
@@ -142,7 +142,7 @@ struct DijkstraTestInstance {
 	DijkstraTestInstance& terminationDistance(T distance,
 			Array<DijkstraTestNode<T>> expectedNodeData) {
 		m_terminationDistance = distance;
-		m_terminationDistance_nodes = expectedNodeData;
+		m_terminationDistance_nodes = std::move(expectedNodeData);
 		return *this;
 	}
 

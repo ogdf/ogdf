@@ -93,7 +93,7 @@ public:
 	/**
 	 * The array buffer \p buffer is empty (and growable) afterwards.
 	 */
-	ArrayBuffer(ArrayBuffer<E, INDEX>&& buffer)
+	ArrayBuffer(ArrayBuffer<E, INDEX>&& buffer) noexcept
 		: Array<E, INDEX>(std::move(buffer)), num(buffer.num), growable(buffer.growable) {
 		buffer.num = 0;
 		buffer.growable = true;
@@ -272,7 +272,7 @@ public:
 	/**
 	 * The array buffer \p buffer is empty (and growable) afterwards.
 	 */
-	ArrayBuffer<E, INDEX>& operator=(ArrayBuffer<E, INDEX>&& buffer) {
+	ArrayBuffer<E, INDEX>& operator=(ArrayBuffer<E, INDEX>&& buffer) noexcept {
 		Array<E, INDEX>::operator=(std::move(buffer));
 		num = buffer.num;
 		growable = buffer.growable;

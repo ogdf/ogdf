@@ -49,7 +49,7 @@ namespace ogdf {
  */
 template<typename CONTAINER>
 inline void safeForEach(CONTAINER& container,
-		std::function<void(typename CONTAINER::value_type)> func) {
+		const std::function<void(typename CONTAINER::value_type)>& func) {
 	for (auto it = container.begin(); it != container.end();) {
 		auto prev = it++;
 		func(*prev);
@@ -64,7 +64,7 @@ inline void safeForEach(CONTAINER& container,
  */
 template<typename CONTAINER>
 inline bool safeTestForEach(CONTAINER& container,
-		std::function<bool(typename CONTAINER::value_type)> func) {
+		const std::function<bool(typename CONTAINER::value_type)>& func) {
 	for (auto it = container.begin(); it != container.end();) {
 		auto prev = it++;
 		if (!func(*prev)) {
@@ -109,7 +109,7 @@ namespace internal {
  */
 template<typename CONTAINER, typename TYPE, typename ITERATOR>
 ITERATOR chooseIteratorByFastTest(CONTAINER& container,
-		std::function<bool(const TYPE&)> includeElement) {
+		const std::function<bool(const TYPE&)>& includeElement) {
 	int nElements = 0;
 
 	for (const auto& e : container) {
@@ -143,7 +143,7 @@ ITERATOR chooseIteratorByFastTest(CONTAINER& container,
  */
 template<typename CONTAINER, typename TYPE, typename ITERATOR>
 ITERATOR chooseIteratorBySlowTest(CONTAINER& container,
-		std::function<bool(const TYPE&)> includeElement, int size) {
+		const std::function<bool(const TYPE&)>& includeElement, int size) {
 	Array<ITERATOR> other(size);
 
 	int i = 0;
@@ -156,7 +156,7 @@ ITERATOR chooseIteratorBySlowTest(CONTAINER& container,
 
 	ITERATOR result = container.end();
 
-	for (auto it : other) {
+	for (const auto& it : other) {
 		if (includeElement(*it)) {
 			result = it;
 			break;
@@ -185,8 +185,8 @@ ITERATOR chooseIteratorBySlowTest(CONTAINER& container,
  * @return An iterator to the picked element or an invalid iterator if no such element exists.
  */
 template<typename CONTAINER, typename TYPE, typename ITERATOR>
-ITERATOR chooseIteratorFrom(CONTAINER& container, std::function<bool(const TYPE&)> includeElement,
-		bool isFastTest) {
+ITERATOR chooseIteratorFrom(CONTAINER& container,
+		const std::function<bool(const TYPE&)>& includeElement, bool isFastTest) {
 	ITERATOR result = container.begin();
 	int size = container.size();
 
@@ -212,15 +212,13 @@ ITERATOR chooseIteratorFrom(CONTAINER& container, std::function<bool(const TYPE&
 
 	return result;
 }
-
-
 }
 
 //! @copydoc ogdf::internal::chooseIteratorFrom
 template<typename CONTAINER, typename TYPE>
 typename CONTAINER::iterator chooseIteratorFrom(
 		CONTAINER& container,
-		std::function<bool(const TYPE&)> includeElement = [](const TYPE&) { return true; },
+		const std::function<bool(const TYPE&)>& includeElement = [](const TYPE&) { return true; },
 		bool isFastTest = true) {
 	return internal::chooseIteratorFrom<CONTAINER, TYPE, typename CONTAINER::iterator>(container,
 			includeElement, isFastTest);
@@ -230,10 +228,9 @@ typename CONTAINER::iterator chooseIteratorFrom(
 template<typename CONTAINER, typename TYPE>
 typename CONTAINER::const_iterator chooseIteratorFrom(
 		const CONTAINER& container,
-		std::function<bool(const TYPE&)> includeElement = [](const TYPE&) { return true; },
+		const std::function<bool(const TYPE&)>& includeElement = [](const TYPE&) { return true; },
 		bool isFastTest = true) {
 	return internal::chooseIteratorFrom<const CONTAINER, TYPE, typename CONTAINER::const_iterator>(
 			container, includeElement, isFastTest);
 }
-
 }

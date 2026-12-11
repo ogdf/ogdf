@@ -242,7 +242,7 @@ private:
 	 */
 	void findTriangle(GraphCopy& copy, edge currentEdge, const EdgeArray<TCost>* pCost,
 			DisjointSets<>& components, NodeArray<int>& set,
-			std::function<bool(node, edge, edge)> callback) {
+			const std::function<bool(node, edge, edge)>& callback) {
 		node source = currentEdge->source();
 		node target = currentEdge->target();
 		auto sourceIt = source->adjEntries.begin();

@@ -45,6 +45,7 @@
 #include <cmath>
 #include <memory>
 #include <string>
+#include <utility>
 
 namespace ogdf {
 
@@ -742,7 +743,7 @@ void SeparatorHarPeled::makeTree() {
 
 bool SeparatorHarPeled::finalize(std::string exit, const List<node>& region, List<node>& separator,
 		List<node>& first, List<node>& second) {
-	exitPoint = exit;
+	exitPoint = std::move(exit);
 	for (node n : region) {
 		separator.pushBack(graph->original(n));
 		graph->delNode(n);

@@ -43,6 +43,7 @@
 #include <ogdf/graphalg/steiner_tree/EdgeWeightedGraph.h>
 
 #include <limits>
+#include <utility>
 
 namespace ogdf {
 template<typename T>
@@ -159,7 +160,7 @@ class FullComponentGeneratorDreyfusWagnerWithoutMatrix {
 		ArrayBuffer<edge> edges;
 		ArrayBuffer<const DWMData*> subgraphs;
 
-		DWMData(T _cost, ArrayBuffer<edge> _edges) : cost(_cost), edges(_edges) { }
+		DWMData(T _cost, ArrayBuffer<edge> _edges) : cost(_cost), edges(std::move(_edges)) { }
 
 		explicit DWMData(T _cost = std::numeric_limits<T>::max()) : cost(_cost) { }
 

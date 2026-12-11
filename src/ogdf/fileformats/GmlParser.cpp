@@ -447,46 +447,46 @@ public:
 	virtual ~BasicHandler() = default;
 
 	BasicHandler& eachInt(std::function<bool(const int&)> handler) {
-		m_handleInt = handler;
+		m_handleInt = std::move(handler);
 		return *this;
 	}
 
 	BasicHandler& eachDouble(std::function<bool(const double&)> handler) {
-		m_handleDouble = handler;
+		m_handleDouble = std::move(handler);
 		return *this;
 	}
 
 	BasicHandler& eachString(std::function<bool(const string&)> handler) {
-		m_handleString = handler;
+		m_handleString = std::move(handler);
 		return *this;
 	}
 
 	BasicHandler& each(std::function<bool(Object*)> handler) {
-		m_handleObject = handler;
+		m_handleObject = std::move(handler);
 		return *this;
 	}
 
 	BasicHandler& storeInt(long gattr, std::function<void(const int&)> save) {
 		m_requiredGAs = gattr;
-		m_saveInt = save;
+		m_saveInt = std::move(save);
 		return *this;
 	}
 
 	BasicHandler& storeDouble(long gattr, std::function<void(const double&)> save) {
 		m_requiredGAs = gattr;
-		m_saveDouble = save;
+		m_saveDouble = std::move(save);
 		return *this;
 	}
 
 	BasicHandler& storeString(long gattr, std::function<void(const string&)> save) {
 		m_requiredGAs = gattr;
-		m_saveString = save;
+		m_saveString = std::move(save);
 		return *this;
 	}
 
 	BasicHandler& store(long gattr, std::function<void(Object*)> save) {
 		m_requiredGAs = gattr;
-		m_saveObject = save;
+		m_saveObject = std::move(save);
 		return *this;
 	}
 
@@ -599,7 +599,7 @@ class CustomHandler : public IHandler {
 public:
 	CustomHandler() { }
 
-	void each(std::function<void(Object*)> handler) { m_handle = handler; }
+	void each(std::function<void(Object*)> handler) { m_handle = std::move(handler); }
 
 	void handle(Object* obj) override { m_handle(obj); }
 
@@ -637,12 +637,12 @@ public:
 	}
 
 	ListHandler& beforeEach(std::function<void()> init) {
-		m_beforeEach = init;
+		m_beforeEach = std::move(init);
 		return *this;
 	}
 
 	ListHandler& afterEach(std::function<bool()> check) {
-		m_afterEach = check;
+		m_afterEach = std::move(check);
 		return *this;
 	}
 

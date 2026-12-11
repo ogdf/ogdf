@@ -59,7 +59,7 @@ public:
 	GraphSizes(int n) : GraphSizes(n, n, 1) {}
 
 	//! calls \p func for each feasible graph size
-	void forEachSize(std::function<void(int size)> func) const {
+	void forEachSize(const std::function<void(int size)>& func) const {
 		for(int n = m_min; n <= m_max; n += m_step) {
 			func(n);
 		}
@@ -301,13 +301,13 @@ inline void splitParallelEdges(Graph& G) {
  * @param maxSize Maximum number of nodes as a requirement for tested instances.
  * @param describable Whether bandit::describe() should be used on \p doTest instead of bandit::it().
  */
-inline void forEachGraphItWorks(std::set<GraphProperty> requirements,
-		std::function<void(Graph&, const std::string &graphName, const std::set<GraphProperty>& props)> doTest,
-		GraphSizes sizes = GraphSizes(),
-		int minSize = 0,
-		int maxSize = std::numeric_limits<int>::max(),
-		bool describable = false) {
-	auto testInstance = [&](const string& desc, std::set<GraphProperty> props, std::function<void(Graph&)> generateGraph) {
+inline void forEachGraphItWorks(const std::set<GraphProperty>& requirements,
+		const std::function<void(Graph&, const std::string& graphName,
+				const std::set<GraphProperty>& props)>& doTest,
+		GraphSizes sizes = GraphSizes(), int minSize = 0,
+		int maxSize = std::numeric_limits<int>::max(), bool describable = false) {
+	auto testInstance = [&](const string& desc, std::set<GraphProperty> props,
+								const std::function<void(Graph&)>& generateGraph) {
 		performImplications(props);
 
 		if (doesInclude(requirements, props)) {
@@ -329,7 +329,8 @@ inline void forEachGraphItWorks(std::set<GraphProperty> requirements,
 		}
 	};
 
-	auto testInstances = [&](const string& desc, std::set<GraphProperty> props, std::function<void(Graph&, int)> generateGraph) {
+	auto testInstances = [&](const string& desc, std::set<GraphProperty> props,
+								 const std::function<void(Graph&, int)>& generateGraph) {
 		sizes.forEachSize([&](int n) {
 			testInstance(desc + " [n≈" + to_string(n) + "]", props, [&](Graph& G) { generateGraph(G, n); });
 		});
@@ -636,10 +637,8 @@ inline void forEachGraphItWorks(std::set<GraphProperty> requirements,
 		});
 }
 
-inline void forEachGraphItWorks(std::set<GraphProperty> requirements,
-		std::function<void(Graph&)> doTest,
-		GraphSizes sizes = GraphSizes(),
-		int minSize = 0,
+inline void forEachGraphItWorks(const std::set<GraphProperty>& requirements,
+		const std::function<void(Graph&)>& doTest, GraphSizes sizes = GraphSizes(), int minSize = 0,
 		int maxSize = std::numeric_limits<int>::max()) {
 	forEachGraphItWorks(
 			requirements,
@@ -648,18 +647,16 @@ inline void forEachGraphItWorks(std::set<GraphProperty> requirements,
 }
 
 //! Shorthand for forEachGraphItWorks() with describable set to true.
-inline void forEachGraphDescribe(std::set<GraphProperty> requirements,
-		std::function<void(Graph&, const std::string &graphName, const std::set<GraphProperty>& props)> doTest,
-		GraphSizes sizes = GraphSizes(),
-		int minSize = 0,
+inline void forEachGraphDescribe(const std::set<GraphProperty>& requirements,
+		const std::function<void(Graph&, const std::string& graphName,
+				const std::set<GraphProperty>& props)>& doTest,
+		GraphSizes sizes = GraphSizes(), int minSize = 0,
 		int maxSize = std::numeric_limits<int>::max()) {
 	forEachGraphItWorks(requirements, doTest, sizes, minSize, maxSize, true);
 }
 
-inline void forEachGraphDescribe(std::set<GraphProperty> requirements,
-		std::function<void(Graph&)> doTest,
-		GraphSizes sizes = GraphSizes(),
-		int minSize = 0,
+inline void forEachGraphDescribe(const std::set<GraphProperty>& requirements,
+		const std::function<void(Graph&)>& doTest, GraphSizes sizes = GraphSizes(), int minSize = 0,
 		int maxSize = std::numeric_limits<int>::max()) {
 	forEachGraphDescribe(
 			requirements,

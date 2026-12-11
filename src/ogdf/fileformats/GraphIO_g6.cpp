@@ -40,6 +40,7 @@
 #include <cmath>
 #include <istream>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace ogdf {
@@ -48,7 +49,7 @@ namespace ogdf {
 class G6Abstract {
 protected:
 	G6Abstract(string header_, unsigned char startCharacter_ = static_cast<unsigned char>(0))
-		: startCharacter(startCharacter_), header(header_) { }
+		: startCharacter(startCharacter_), header(std::move(header_)) { }
 
 	virtual ~G6Abstract() = default;
 

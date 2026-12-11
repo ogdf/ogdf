@@ -42,7 +42,7 @@
 #include <testing.h>
 
 template<typename DisjointSetsClass>
-static void registerTestSuite(const string typeName) {
+static void registerTestSuite(const string& typeName) {
 	describe(typeName, [&]() {
 		std::unique_ptr<DisjointSetsClass> disjointSets;
 		int sets[42];

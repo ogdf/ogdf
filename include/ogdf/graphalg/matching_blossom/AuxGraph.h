@@ -382,7 +382,7 @@ public:
 #ifdef OGDF_DEBUG
 		// check that all nodes are in a component
 		int count = 0;
-		for (auto component : components) {
+		for (const auto& component : components) {
 			count += component.size();
 		}
 		OGDF_ASSERT(count == m_graph.numberOfNodes());

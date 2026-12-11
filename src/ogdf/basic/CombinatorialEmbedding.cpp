@@ -447,7 +447,7 @@ void CombinatorialEmbedding::clear() {
 #endif
 }
 
-face ConstCombinatorialEmbedding::chooseFace(std::function<bool(face)> includeFace,
+face ConstCombinatorialEmbedding::chooseFace(const std::function<bool(face)>& includeFace,
 		bool isFastTest) const {
 	return *chooseIteratorFrom<internal::GraphObjectContainer<FaceElement>, face>(
 			const_cast<internal::GraphObjectContainer<FaceElement>&>(faces),

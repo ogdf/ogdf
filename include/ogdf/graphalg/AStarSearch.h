@@ -112,7 +112,7 @@ public:
 		m_distance.init(graph);
 		m_predecessor = &predecessor;
 		m_predecessor->init(graph);
-		m_heuristic = heuristic;
+		m_heuristic = std::move(heuristic);
 
 		m_folded.init(graph, false);
 		NodeQueue queue(graph);

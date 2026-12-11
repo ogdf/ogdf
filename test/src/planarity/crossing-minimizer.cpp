@@ -169,7 +169,7 @@ void testComputation(CrossingMinimizationModule& cmm, const Graph& graph, int ex
  * \param title a human-readable title of the algorithm
  * \param isOptimal whether the algorithm is optimal
  */
-void testModule(CrossingMinimizationModule& cmm, const std::string title, bool isOptimal) {
+void testModule(CrossingMinimizationModule& cmm, const std::string& title, bool isOptimal) {
 	describe(title, [&]() {
 		Graph graph;
 
@@ -308,7 +308,7 @@ void setRemoveReinsert(MultiEdgeApproxInserter& edgeInserter, RemoveReinsertType
  */
 template<typename EdgeInserter>
 void testSPRRType(SubgraphPlanarizer& heuristic, EdgeInserter* edgeInserter,
-		RemoveReinsertType rrType, const std::string name) {
+		RemoveReinsertType rrType, const std::string& name) {
 	auto performTest = [&]() {
 		setRemoveReinsert(*edgeInserter, rrType);
 		heuristic.permutations(1);
@@ -325,7 +325,7 @@ void testSPRRType(SubgraphPlanarizer& heuristic, EdgeInserter* edgeInserter,
  * Test the ogdf::SubgraphPlanarizer with a specific ogdf::EdgeInsertionModule.
  */
 template<typename EdgeInserter>
-void testSPEdgeInserter(EdgeInserter* edgeInserter, const std::string name) {
+void testSPEdgeInserter(EdgeInserter* edgeInserter, const std::string& name) {
 	describe("edge insertion: " + name, [&]() {
 		SubgraphPlanarizer heuristic;
 		heuristic.setInserter(edgeInserter);

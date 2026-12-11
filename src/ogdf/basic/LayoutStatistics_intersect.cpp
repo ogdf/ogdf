@@ -325,7 +325,7 @@ using YSequence = SortedSequence<DSegmentHandle, SeqItemXY, SweepCmp>;
 struct SeqItemY {
 	SeqItemY() : m_iterY(), m_origNode(nullptr) { }
 
-	SeqItemY(YSequence::iterator iterY) : m_iterY(iterY), m_origNode(nullptr) { }
+	SeqItemY(const YSequence::iterator& iterY) : m_iterY(iterY), m_origNode(nullptr) { }
 
 	explicit SeqItemY(node vOrig) : m_iterY(), m_origNode(vOrig) { }
 
@@ -336,19 +336,19 @@ struct SeqItemY {
 struct SeqItemXY {
 	SeqItemXY() { }
 
-	SeqItemXY(XSequence::iterator iterX) : m_iterX(iterX) { }
+	SeqItemXY(const XSequence::iterator& iterX) : m_iterX(iterX) { }
 
-	SeqItemXY(YSequence::iterator iterY) : m_iterY(iterY) { }
+	SeqItemXY(const YSequence::iterator& iterY) : m_iterY(iterY) { }
 
 	XSequence::iterator m_iterX;
 	YSequence::iterator m_iterY;
 };
 
 static void computeIntersection(XSequence& xStructure, YSequence& yStructure,
-		YSequence::iterator sit0) {
+		const YSequence::iterator& sit0) {
 	YSequence::iterator sit1 = sit0.succ();
-	DSegmentHandle s0 = sit0.key();
-	DSegmentHandle s1 = sit1.key();
+	const DSegmentHandle& s0 = sit0.key();
+	const DSegmentHandle& s1 = sit1.key();
 
 	if (orientation(s0, s1.end()) <= 0 && orientation(s1, s0.end()) >= 0) {
 		DPointHandle q;
@@ -385,8 +385,8 @@ static void addSegment(const DPointHandle& p, const DPointHandle& q, edge e, nod
 		return;
 	}
 
-	DPointHandle p1 = it1.key();
-	DPointHandle p2 = it2.key();
+	const DPointHandle& p1 = it1.key();
+	const DPointHandle& p2 = it2.key();
 
 	EventCmp eventCmp;
 	DSegmentHandle s1 =

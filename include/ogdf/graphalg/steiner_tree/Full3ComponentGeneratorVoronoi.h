@@ -53,7 +53,7 @@ public:
 	void call(const EdgeWeightedGraph<T>& G, const List<node>& terminals,
 			const NodeArray<bool>& isTerminal, const NodeArray<NodeArray<T>>& distance,
 			const NodeArray<NodeArray<edge>>& pred,
-			std::function<void(node, node, node, node, T)> generateFunction) const {
+			const std::function<void(node, node, node, node, T)>& generateFunction) const {
 		Voronoi<T> voronoi(G, G.edgeWeights(), terminals);
 		this->forAllTerminalTriples(terminals, distance,
 				[&](node u, node v, node w, const NodeArray<T>& uDistance,

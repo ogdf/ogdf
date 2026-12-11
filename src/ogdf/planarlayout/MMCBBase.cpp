@@ -350,7 +350,7 @@ int MMCBBase::workOn(GridLayout& gl, node v) {
 }
 
 static void doForEachCoordinate(const PlanRep& PG, GridLayout& gl,
-		std::function<void(int&, int&)> func) {
+		const std::function<void(int&, int&)>& func) {
 	for (edge e : PG.edges) {
 		for (IPoint& p : gl.bends(e)) {
 			func(p.m_x, p.m_y);

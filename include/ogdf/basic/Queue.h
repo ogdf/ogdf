@@ -78,7 +78,7 @@ public:
 	/**
 	 * Queue \p Q is empty afterwards.
 	 */
-	QueuePure(QueuePure<E>&& Q) : SListPure<E>(std::move(Q)) { }
+	QueuePure(QueuePure<E>&& Q) noexcept : SListPure<E>(std::move(Q)) { }
 
 	//! Destruction
 	~QueuePure() { }
@@ -152,7 +152,7 @@ public:
 	/**
 	 * Queue \p Q is empty afterwards.
 	 */
-	QueuePure<E>& operator=(QueuePure<E>&& Q) {
+	QueuePure<E>& operator=(QueuePure<E>&& Q) noexcept {
 		SListPure<E>::operator=(std::move(Q));
 		return *this;
 	}
@@ -228,7 +228,7 @@ public:
 	/**
 	 * Queue \p Q is empty afterwards.
 	 */
-	Queue(Queue<E>&& Q) : SList<E>(std::move(Q)) { }
+	Queue(Queue<E>&& Q) noexcept : SList<E>(std::move(Q)) { }
 
 	//! Destruction
 	~Queue() { }
@@ -305,7 +305,7 @@ public:
 	/**
 	 * Queue \p Q is empty afterwards.
 	 */
-	Queue<E>& operator=(Queue<E>&& Q) {
+	Queue<E>& operator=(Queue<E>&& Q) noexcept {
 		SList<E>::operator=(std::move(Q));
 		return *this;
 	}

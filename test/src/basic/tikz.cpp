@@ -150,7 +150,7 @@ void randomTikzAttributes(GraphAttributes& GA) {
  * @param attr the attributes to use for drawTikz
  * @return std::string drawTikz output
  */
-std::string drawTikzToString(GraphAttributes attr) {
+std::string drawTikzToString(const GraphAttributes& attr) {
 	std::ostringstream write;
 	AssertThat(GraphIO::drawTikz(attr, write), IsTrue());
 	std::string tikzString = write.str();

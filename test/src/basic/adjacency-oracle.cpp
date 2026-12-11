@@ -42,7 +42,7 @@
 
 #include <testing.h>
 
-static void describeAdjacencyOracleWithDegreeThreshold(string title, int degreeThreshold) {
+static void describeAdjacencyOracleWithDegreeThreshold(const string& title, int degreeThreshold) {
 	describe(title + " (degree threshold = " + std::to_string(degreeThreshold) + ")", [&] {
 		forEachGraphItWorks({}, [&](const Graph& graph) {
 			AdjacencyOracle oracle {graph, degreeThreshold};

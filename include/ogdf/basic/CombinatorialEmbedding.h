@@ -294,7 +294,7 @@ public:
 	 * @see chooseIteratorFrom
 	 */
 	face chooseFace(
-			std::function<bool(face)> includeFace = [](face) { return true; },
+			const std::function<bool(face)>& includeFace = [](face) { return true; },
 			bool isFastTest = true) const;
 
 	//! Returns a face of maximal size.

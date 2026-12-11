@@ -361,13 +361,13 @@ void Graph::reverseAdjEdges() {
 	}
 }
 
-node Graph::chooseNode(std::function<bool(node)> includeNode, bool isFastTest) const {
+node Graph::chooseNode(const std::function<bool(node)>& includeNode, bool isFastTest) const {
 	return *chooseIteratorFrom<internal::GraphObjectContainer<NodeElement>, node>(
 			const_cast<internal::GraphObjectContainer<NodeElement>&>(nodes),
 			[&](const node& v) { return includeNode(v); }, isFastTest);
 }
 
-edge Graph::chooseEdge(std::function<bool(edge)> includeEdge, bool isFastTest) const {
+edge Graph::chooseEdge(const std::function<bool(edge)>& includeEdge, bool isFastTest) const {
 	return *chooseIteratorFrom<internal::GraphObjectContainer<EdgeElement>, edge>(
 			const_cast<internal::GraphObjectContainer<EdgeElement>&>(edges),
 			[&](const edge& e) { return includeEdge(e); }, isFastTest);

@@ -72,10 +72,10 @@ using CGA = ClusterGraphAttributes;
  * \tparam Element Type of the graph element that has the property.
  */
 template<class Attribute, class Element>
-void testAttribute(std::function<List<Element>(const ClusterGraph&)> elemFunc,
-		std::function<Attribute&(CGA&, Element)> refFunc,
-		std::function<Attribute(const CGA&, Element)> constRefFunc, Attribute defaultValue,
-		Attribute secondValue, long neededAttributes, string attributeName) {
+void testAttribute(const std::function<List<Element>(const ClusterGraph&)>& elemFunc,
+		const std::function<Attribute&(CGA&, Element)>& refFunc,
+		const std::function<Attribute(const CGA&, Element)>& constRefFunc, Attribute defaultValue,
+		Attribute secondValue, long neededAttributes, const string& attributeName) {
 	describe(attributeName, [&] {
 		Graph graph;
 		ClusterGraph cGraph(graph);

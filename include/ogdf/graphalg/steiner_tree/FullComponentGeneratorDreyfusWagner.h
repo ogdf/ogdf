@@ -40,6 +40,7 @@
 #include <ogdf/basic/basic.h>
 
 #include <limits>
+#include <utility>
 
 namespace ogdf {
 template<typename T>
@@ -74,7 +75,7 @@ class FullComponentGeneratorDreyfusWagner {
 		NodePairs nodepairs;
 		ArrayBuffer<const DWMData*> subgraphs;
 
-		DWMData(T _cost, NodePairs _nodepairs) : cost(_cost), nodepairs(_nodepairs) { }
+		DWMData(T _cost, NodePairs _nodepairs) : cost(_cost), nodepairs(std::move(_nodepairs)) { }
 
 		explicit DWMData(T _cost = std::numeric_limits<T>::max()) : cost(_cost) { }
 

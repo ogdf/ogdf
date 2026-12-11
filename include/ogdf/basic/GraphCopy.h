@@ -799,6 +799,5 @@ protected:
 };
 
 OGDF_EXPORT void copyEmbedding(const Graph& from, Graph& to,
-		std::function<adjEntry(adjEntry)> adjMapFromTo);
-
+		const std::function<adjEntry(adjEntry)>& adjMapFromTo);
 }

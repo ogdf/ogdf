@@ -57,7 +57,7 @@ public:
 			NodeArray<DPoint>& F_rep);
 
 	//! Make all initialisations that are needed for FruchtermanReingold.
-	void make_initialisations(double boxlength, DPoint down_left_corner, int grid_quotient);
+	void make_initialisations(double boxlength, const DPoint& down_left_corner, int grid_quotient);
 
 	//! Import updated information of the drawing area.
 	void update_boxlength_and_cornercoordinate(double b_l, DPoint d_l_c) {

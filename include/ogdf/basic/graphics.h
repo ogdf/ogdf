@@ -569,7 +569,7 @@ inline string toString(FromClass key) {
 };
 
 template<class ToClass>
-inline ToClass fromString(string key) {
+inline ToClass fromString(const string& key) {
 	auto map = graphics::getMapToEnum<ToClass>();
 	if (map->empty()) {
 		graphics::init<ToClass>();

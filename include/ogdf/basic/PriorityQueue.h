@@ -131,13 +131,13 @@ public:
 	}
 
 	//! Swaps the contents.
-	void swap(PriorityQueue& other) {
+	void swap(PriorityQueue& other) noexcept {
 		std::swap(m_size, other.m_size);
 		std::swap(m_impl, other.m_impl);
 	}
 
 	//! Swaps the contents.
-	friend void swap(PriorityQueue& a, PriorityQueue& b) { a.swap(b); }
+	friend void swap(PriorityQueue& a, PriorityQueue& b) noexcept { a.swap(b); }
 
 	//! Returns reference to the top element in the queue.
 	const T& top() const { return m_impl->top(); }

@@ -33,7 +33,7 @@
 
 #include <ogdf/basic/Array.h>
 #include <ogdf/basic/Graph.h>
-#include <ogdf/basic/List.h>
+#include <ogdf/basic/List.h> // IWYU pragma: keep // for customGraph()
 #include <ogdf/basic/basic.h>
 
 #include <utility>
@@ -49,10 +49,11 @@ namespace ogdf {
 //! @{
 
 /**
- * @copydoc ogdf::customGraph(Graph &G, int n, List<std::pair<int,int>> edges)
+ * @copydoc ogdf::customGraph(Graph &G, int n, const List<std::pair<int,int>> &edges)
  * @param nodes resulting array mapping node index to the actual node
  */
-OGDF_EXPORT void customGraph(Graph& G, int n, List<std::pair<int, int>> edges, Array<node>& nodes);
+OGDF_EXPORT void customGraph(Graph& G, int n, const List<std::pair<int, int>>& edges,
+		Array<node>& nodes);
 
 //! Creates a custom graph using a list of pairs to determine the graph's edges.
 /**
@@ -61,7 +62,7 @@ OGDF_EXPORT void customGraph(Graph& G, int n, List<std::pair<int, int>> edges, A
  * @param edges is a list of pairs, each one representing two nodes that should
  *        be connected by an edge in the generated graph.
  */
-inline void customGraph(Graph& G, int n, List<std::pair<int, int>> edges) {
+inline void customGraph(Graph& G, int n, const List<std::pair<int, int>>& edges) {
 	Array<node> nodes;
 	customGraph(G, n, edges, nodes);
 }
@@ -82,13 +83,13 @@ inline void customGraph(Graph& G, int n, List<std::pair<int, int>> edges) {
  * ogdf::circulantGraph(G, 11, ogdf::Array<int>({1,2,4}));
  * @endcode
  */
-OGDF_EXPORT void circulantGraph(Graph& G, int n, Array<int> jumps);
+OGDF_EXPORT void circulantGraph(Graph& G, int n, const Array<int>& jumps);
 
 //! Creates a regular lattice graph.
 /**
  * Generates a cycle on \p n sequential nodes, where any two nodes whose
  * distance is at most \p k / 2 are connected by an additional edge.
- * @see ::circulantGraph(Graph&, int, Array<int>)
+ * @see ::circulantGraph(Graph&, int, const Array<int>&)
  *
  * @param G is assigned the generated graph.
  * @param n is the number of nodes in the graph.

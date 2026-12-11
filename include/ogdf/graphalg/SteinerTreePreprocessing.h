@@ -499,7 +499,7 @@ public:
 	//! @}
 
 	//! Auxiliary function: Repeats a function until it returns false (used for iteratively applying reductions)
-	static bool repeat(std::function<bool()> f) {
+	static bool repeat(const std::function<bool()>& f) {
 		bool changed = false;
 		while (f()) {
 			changed = true;

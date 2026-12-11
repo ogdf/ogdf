@@ -510,7 +510,7 @@ void UniformGrid::markCells(SList<IPoint>& result, Array2D<bool>& cells) const {
 	}
 }
 
-void UniformGrid::checkBresenham(DPoint p1, DPoint p2) const {
+void UniformGrid::checkBresenham(const DPoint& p1, const DPoint& p2) const {
 	int crossed = 0;
 	DPoint bottomleft(min(p1.m_x, p2.m_x), min(p1.m_y, p2.m_y));
 	DPoint topright(max(max(p1.m_x, p2.m_x), bottomleft.m_x + 1.0),
@@ -587,7 +587,7 @@ void UniformGrid::checkBresenham(DPoint p1, DPoint p2) const {
 	std::cout << "\n";
 }
 
-void UniformGrid::checkBresenham(IPoint p1, IPoint p2) const {
+void UniformGrid::checkBresenham(const IPoint& p1, const IPoint& p2) const {
 	int crossed = 0;
 	int left = min(p1.m_x, p2.m_x) - 1;
 	int right = max(max(p1.m_x, p2.m_x), left + 1);

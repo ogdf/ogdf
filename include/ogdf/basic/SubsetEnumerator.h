@@ -201,7 +201,7 @@ public:
 	}
 
 	//! Calls \p func for each member in the subset.
-	void forEachMember(std::function<void(const T&)> func) const {
+	void forEachMember(const std::function<void(const T&)>& func) const {
 		for (int index : m_index) {
 			func(m_subset[index]);
 		}
@@ -221,8 +221,8 @@ public:
 	}
 
 	//! Calls \p funcIn for each subset member and \p funcNotIn for each other element of the set.
-	void forEachMemberAndNonmember(std::function<void(const T&)> funcIn,
-			std::function<void(const T&)> funcNotIn) const {
+	void forEachMemberAndNonmember(const std::function<void(const T&)>& funcIn,
+			const std::function<void(const T&)>& funcNotIn) const {
 		for (int i = 0, j = 0; i < m_subset.size(); ++i) {
 			if (j < m_index.size() && m_index[j] == i) {
 				funcIn(m_subset[i]);
@@ -236,7 +236,7 @@ public:
 	//! Obtains a container of the subset members and a container of the other elements of the set.
 	template<typename ContainerType>
 	void getSubsetAndComplement(ContainerType& subset, ContainerType& complement,
-			std::function<void(ContainerType&, T)> func) const {
+			const std::function<void(ContainerType&, T)>& func) const {
 		forEachMemberAndNonmember([&](const T& member) { func(subset, member); },
 				[&](const T& nonmember) { func(complement, nonmember); });
 	}
@@ -248,7 +248,7 @@ public:
 	}
 
 	//! Tests \p predicate for all subset members.
-	bool testForAll(std::function<bool(const T&)> predicate) const {
+	bool testForAll(const std::function<bool(const T&)>& predicate) const {
 		for (int index : m_index) {
 			if (!predicate(m_subset[index])) {
 				return false;
@@ -258,7 +258,7 @@ public:
 	}
 
 	//! Prints subset to output stream \p os using delimiter \p delim
-	void print(std::ostream& os, string delim = " ") const {
+	void print(std::ostream& os, const string& delim = " ") const {
 		if (valid()) {
 			if (size() > 0) {
 				os << m_subset[m_index[0]];

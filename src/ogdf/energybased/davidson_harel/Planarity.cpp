@@ -112,8 +112,7 @@ bool Planarity::intersect(const edge e1, const edge e2) const {
 // tests if two lines given by four points cross
 bool Planarity::lowLevelIntersect(const DPoint& e1s, const DPoint& e1t, const DPoint& e2s,
 		const DPoint& e2t) const {
-	DPoint s1(e1s), t1(e1t), s2(e2s), t2(e2t);
-	DSegment l1(s1, t1), l2(s2, t2);
+	DSegment l1(e1s, e1t), l2(e2s, e2t);
 	DPoint dummy;
 	// TODO: What to do when IntersectionType::Overlapping is returned?
 	return l1.intersection(l2, dummy) == IntersectionType::SinglePoint;

@@ -169,7 +169,7 @@ DIntersectableRect DIntersectableRect::intersection(const DIntersectableRect& ot
 }
 
 // gives the segment starting at point 'it'
-DSegment DPolygon::segment(ListConstIterator<DPoint> it) const {
+DSegment DPolygon::segment(const ListConstIterator<DPoint>& it) const {
 	OGDF_ASSERT(!empty());
 	OGDF_ASSERT(size() != 1);
 	return DSegment(*it, *cyclicSucc(it));
@@ -178,18 +178,17 @@ DSegment DPolygon::segment(ListConstIterator<DPoint> it) const {
 // Assignment operator (for assigning from a rectangle).
 DPolygon& DPolygon::operator=(const DRect& rect) {
 	clear();
-	DRect r1(rect);
-	DRect r2(rect);
+	DRect rect2(rect);
 	if (m_counterclock) {
-		r2.xInvert();
+		rect2.xInvert();
 	} else {
-		r2.yInvert();
+		rect2.yInvert();
 	}
 
-	pushBack(r1.p1());
-	pushBack(r2.p1());
-	pushBack(r1.p2());
-	pushBack(r2.p2());
+	pushBack(rect.p1());
+	pushBack(rect2.p1());
+	pushBack(rect.p2());
+	pushBack(rect2.p2());
 
 	unify();
 	return *this;
@@ -197,8 +196,8 @@ DPolygon& DPolygon::operator=(const DRect& rect) {
 
 // inserts the point p, which must ly on the boarder of the polygon, between the two points p1 and p2
 // returns the index to that point, which is inserted only once
-ListIterator<DPoint> DPolygon::insertPoint(const DPoint& p, ListIterator<DPoint> p1,
-		ListIterator<DPoint> p2) {
+ListIterator<DPoint> DPolygon::insertPoint(const DPoint& p, const ListIterator<DPoint>& p1,
+		const ListIterator<DPoint>& p2) {
 	ListIterator<DPoint> i = p1;
 
 	do {

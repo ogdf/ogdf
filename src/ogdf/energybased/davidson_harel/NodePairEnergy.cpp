@@ -48,7 +48,7 @@
 namespace ogdf {
 namespace davidson_harel {
 
-NodePairEnergy::NodePairEnergy(const string energyname, GraphAttributes& AG)
+NodePairEnergy::NodePairEnergy(const string& energyname, GraphAttributes& AG)
 	: EnergyFunction(energyname, AG), m_candPairEnergy(m_G), m_shape(m_G), m_adjacentOracle(m_G) {
 	for (node v : m_G.nodes) { //saving the shapes of the nodes in m_shape
 		DPoint center(AG.x(v), AG.y(v));

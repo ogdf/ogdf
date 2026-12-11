@@ -878,7 +878,7 @@ private:
 
 		std::vector<std::string> extraKeys;
 		std::vector<std::string> otherKeys;
-		for (auto entry : m_stats) {
+		for (const auto& entry : m_stats) {
 			if (entry.first.substr(0, 5) == "extra") {
 				extraKeys.push_back(entry.first);
 			} else {
@@ -888,11 +888,11 @@ private:
 		std::sort(extraKeys.begin(), extraKeys.end());
 		std::sort(otherKeys.begin(), otherKeys.end());
 
-		for (auto key : otherKeys) {
+		for (const auto& key : otherKeys) {
 			total += processStatisticEntry(key);
 		}
 		louth() << "Total tracked time: " << total << " ms" << std::endl;
-		for (auto key : extraKeys) {
+		for (const auto& key : extraKeys) {
 			processStatisticEntry(key);
 		}
 	}
@@ -911,8 +911,8 @@ private:
 				edgeCount[i][j]++;
 			}
 		}
-		for (auto iEntry : edgeCount) {
-			for (auto jEntry : iEntry.second) {
+		for (const auto& iEntry : edgeCount) {
+			for (const auto& jEntry : iEntry.second) {
 				int count = jEntry.second;
 				if (count > max) {
 					max = count;

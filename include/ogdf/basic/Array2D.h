@@ -76,7 +76,7 @@ public:
 	/**
 	 * The array \p A is empty afterwards.
 	 */
-	Array2D(Array2D<E>&& A)
+	Array2D(Array2D<E>&& A) noexcept
 		: m_vpStart(A.m_vpStart)
 		, m_lenDim2(A.m_lenDim2)
 		, m_pStart(A.m_pStart)
@@ -162,7 +162,7 @@ public:
 	/**
 	 * Array \p A is empty afterwards.
 	 */
-	Array2D<E>& operator=(Array2D<E>&& A) {
+	Array2D<E>& operator=(Array2D<E>&& A) noexcept {
 		deconstruct();
 
 		m_vpStart = A.m_vpStart;

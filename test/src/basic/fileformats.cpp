@@ -294,7 +294,7 @@ void assertEqualCGAs(const ClusterGraphAttributes& CGA1, const ClusterGraphAttri
 
 //! Writes the graph \p out using \p writer, then reads it into \p in using \p reader
 //! and checks if \p out and \p in seem to be "equivalent" graphs.
-void testWriteAndRead(const Graph& out, Writer writer, Graph& in, Reader reader) {
+void testWriteAndRead(const Graph& out, const Writer& writer, Graph& in, const Reader& reader) {
 	std::ostringstream write;
 	AssertThat(writer(out, write), IsTrue());
 	std::istringstream read(write.str());
@@ -303,13 +303,13 @@ void testWriteAndRead(const Graph& out, Writer writer, Graph& in, Reader reader)
 }
 
 //! Shortcut of #testWriteAndRead for the case that you do not need to process the read graph
-void testWriteAndRead(const Graph& out, Writer writer, Reader reader) {
+void testWriteAndRead(const Graph& out, const Writer& writer, const Reader& reader) {
 	Graph in;
 	testWriteAndRead(out, writer, in, reader);
 }
 
-void testWriteAndRead(const ClusterGraph& out, ClusterWriter writer, ClusterGraph& in, Graph& inG,
-		ClusterReader reader) {
+void testWriteAndRead(const ClusterGraph& out, const ClusterWriter& writer, ClusterGraph& in,
+		Graph& inG, const ClusterReader& reader) {
 	std::ostringstream write;
 	AssertThat(writer(out, write), IsTrue());
 	std::istringstream read(write.str());
@@ -317,15 +317,16 @@ void testWriteAndRead(const ClusterGraph& out, ClusterWriter writer, ClusterGrap
 	assertSeemsEqual(out, in);
 }
 
-void testWriteAndRead(const ClusterGraph& out, ClusterWriter writer, ClusterReader reader) {
+void testWriteAndRead(const ClusterGraph& out, const ClusterWriter& writer,
+		const ClusterReader& reader) {
 	Graph inG;
 	ClusterGraph in(inG);
 	testWriteAndRead(out, writer, in, inG, reader);
 }
 
 //! Perform tests that first write and then read a file with given \p writer and \p reader
-static void describeWriteAndRead(std::set<GraphProperty> reqs, Writer writer, Reader reader,
-		int minSize = 0) {
+static void describeWriteAndRead(const std::set<GraphProperty>& reqs, const Writer& writer,
+		const Reader& reader, int minSize = 0) {
 	describe("first writing then reading", [&] {
 		forEachGraphItWorks(
 				reqs, [&](const Graph& graph) { testWriteAndRead(graph, writer, reader); },
@@ -340,8 +341,8 @@ static void describeWriteAndRead(std::set<GraphProperty> reqs, Writer writer, Re
 }
 
 //! Perform tests that first write and then read a file with given cluster \p writer and \p reader
-static void describeWriteAndRead(std::set<GraphProperty> reqs, ClusterWriter writer,
-		ClusterReader reader) {
+static void describeWriteAndRead(const std::set<GraphProperty>& reqs, const ClusterWriter& writer,
+		const ClusterReader& reader) {
 	describe("first writing then reading", [&] {
 		forEachGraphItWorks(
 				reqs,
@@ -355,7 +356,7 @@ static void describeWriteAndRead(std::set<GraphProperty> reqs, ClusterWriter wri
 }
 
 //! Perform tests reading resource files with given \p reader
-static void describeResourceBased(const std::string name, bool isXml, Reader reader) {
+static void describeResourceBased(const std::string& name, bool isXml, const Reader& reader) {
 	describe("reading particular files", [&] {
 		std::string lowerCaseName {name};
 		std::transform(lowerCaseName.begin(), lowerCaseName.end(), lowerCaseName.begin(), ::tolower);
@@ -396,7 +397,7 @@ static void describeResourceBased(const std::string name, bool isXml, Reader rea
 	});
 }
 
-void describeIssueHandling(Reader reader, Writer writer, int minSize) {
+void describeIssueHandling(const Reader& reader, const Writer& writer, int minSize) {
 	describe("general issue handling", [&] {
 		it("detects invalid input streams", [&]() {
 			Graph G;
@@ -442,7 +443,7 @@ void describeIssueHandling(Reader reader, Writer writer, int minSize) {
 	});
 }
 
-void describeIssueHandling(ClusterReader reader, ClusterWriter writer) {
+void describeIssueHandling(const ClusterReader& reader, const ClusterWriter& writer) {
 	describe("general issue handling", [&] {
 		it("detects invalid input streams", [&]() {
 			Graph G;
@@ -505,8 +506,8 @@ void describeIssueHandling(ClusterReader reader, ClusterWriter writer) {
  * \param reqs The requirements a graph has to fulfill in order to be read and written properly using the format.
  * \param minSize Minimum number of nodes for tested instances.
  */
-void describeFormat(const std::string name, Reader reader, Writer writer, bool isXml,
-		std::set<GraphProperty> reqs = {}, int minSize = 0) {
+void describeFormat(const std::string& name, const Reader& reader, const Writer& writer, bool isXml,
+		const std::set<GraphProperty>& reqs = {}, int minSize = 0) {
 	OGDF_ASSERT(reader != nullptr);
 	describeResourceBased(name, isXml, reader);
 	if (writer != nullptr) {
@@ -516,14 +517,14 @@ void describeFormat(const std::string name, Reader reader, Writer writer, bool i
 }
 
 // Auxiliary function to cast between std::function and function pointer
-void describeFormat(const std::string name, GraphIO::ReaderFunc reader, GraphIO::WriterFunc writer,
-		bool isXml, std::set<GraphProperty> reqs = {}, int minSize = 0) {
+void describeFormat(const std::string& name, GraphIO::ReaderFunc reader, GraphIO::WriterFunc writer,
+		bool isXml, const std::set<GraphProperty>& reqs = {}, int minSize = 0) {
 	describeFormat(name, static_cast<Reader>(reader), static_cast<Writer>(writer), isXml, reqs,
 			minSize);
 }
 
-void describeClusterFormat(ClusterReader reader, ClusterWriter writer,
-		std::set<GraphProperty> reqs = {}) {
+void describeClusterFormat(const ClusterReader& reader, const ClusterWriter& writer,
+		const std::set<GraphProperty>& reqs = {}) {
 	describe("ClusterGraph handling", [&] {
 		if (writer != nullptr) {
 			describeWriteAndRead(reqs, writer, reader);
@@ -533,7 +534,7 @@ void describeClusterFormat(ClusterReader reader, ClusterWriter writer,
 }
 
 void describeClusterFormat(GraphIO::ClusterReaderFunc reader, GraphIO::ClusterWriterFunc writer,
-		std::set<GraphProperty> reqs = {}) {
+		const std::set<GraphProperty>& reqs = {}) {
 	describeClusterFormat(static_cast<ClusterReader>(reader), static_cast<ClusterWriter>(writer),
 			reqs);
 }
@@ -702,9 +703,9 @@ void writeAndReadGraphAttributes(GraphIO::AttrReaderFunc readerGA, GraphIO::Attr
  * @param reqs The requirements a graph has to fulfill in order to be read and written properly using the format.
  * @param supportsDirected Whether the format can encode directedness of edges
  */
-void describeGAFormat(const std::string name, GraphIO::AttrReaderFunc readerGA,
-		GraphIO::AttrWriterFunc writerGA, bool isXml, long attr, std::set<GraphProperty> reqs = {},
-		bool supportsDirected = true) {
+void describeGAFormat(const std::string& name, GraphIO::AttrReaderFunc readerGA,
+		GraphIO::AttrWriterFunc writerGA, bool isXml, long attr,
+		const std::set<GraphProperty>& reqs = {}, bool supportsDirected = true) {
 	Reader graphOnlyReader = [&](Graph& G, istream& is) {
 		GraphAttributes GA(G, 0);
 		return readerGA(GA, G, is);
@@ -766,8 +767,8 @@ void describeGAFormat(const std::string name, GraphIO::AttrReaderFunc readerGA,
 }
 
 void describeClusterGAFormat(GraphIO::ClusterAttrReaderFunc readerGA,
-		GraphIO::ClusterAttrWriterFunc writerGA, long attr, std::set<GraphProperty> reqs = {},
-		bool supportsDirected = true) {
+		GraphIO::ClusterAttrWriterFunc writerGA, long attr,
+		const std::set<GraphProperty>& reqs = {}, bool supportsDirected = true) {
 	ClusterReader graphOnlyReader = [&](ClusterGraph& CG, Graph& G, istream& is) {
 		ClusterGraphAttributes CGA(CG, 0);
 		return readerGA(CGA, CG, G, is);
@@ -819,9 +820,9 @@ void describeClusterGAFormat(GraphIO::ClusterAttrReaderFunc readerGA,
  * @copydoc describeGAFormat
  * Use this if the fileformat does not support both edgeDoubleWeight and edgeIntWeight simultaneously!
  */
-void describeGAFormatPerEdgeWeightType(const std::string name, GraphIO::AttrReaderFunc readerGA,
-		GraphIO::AttrWriterFunc writerGA, bool isXml, long attr, std::set<GraphProperty> reqs = {},
-		bool supportsDirected = true) {
+void describeGAFormatPerEdgeWeightType(const std::string& name, GraphIO::AttrReaderFunc readerGA,
+		GraphIO::AttrWriterFunc writerGA, bool isXml, long attr,
+		const std::set<GraphProperty>& reqs = {}, bool supportsDirected = true) {
 	attr &= ~(GraphAttributes::edgeDoubleWeight | GraphAttributes::edgeIntWeight);
 	describeGAFormat(name, readerGA, writerGA, isXml, attr | GraphAttributes::edgeDoubleWeight,
 			reqs, supportsDirected);
@@ -834,8 +835,8 @@ void describeGAFormatPerEdgeWeightType(const std::string name, GraphIO::AttrRead
  * Use this if the fileformat does not support both edgeDoubleWeight and edgeIntWeight simultaneously!
  */
 void describeClusterGAFormatPerEdgeWeightType(GraphIO::ClusterAttrReaderFunc readerGA,
-		GraphIO::ClusterAttrWriterFunc writerGA, long attr, std::set<GraphProperty> reqs = {},
-		bool supportsDirected = true) {
+		GraphIO::ClusterAttrWriterFunc writerGA, long attr,
+		const std::set<GraphProperty>& reqs = {}, bool supportsDirected = true) {
 	attr &= ~(GraphAttributes::edgeDoubleWeight | GraphAttributes::edgeIntWeight);
 	describeClusterGAFormat(readerGA, writerGA, attr | GraphAttributes::edgeDoubleWeight, reqs,
 			supportsDirected);

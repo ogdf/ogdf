@@ -423,7 +423,7 @@ public:
 	/**
 	 * The list \p L is empty afterwards.
 	 */
-	SListPure<E>& operator=(SListPure<E>&& L) {
+	SListPure<E>& operator=(SListPure<E>&& L) noexcept {
 		clear();
 		m_head = L.m_head;
 		m_tail = L.m_tail;
@@ -763,21 +763,21 @@ public:
 
 	//! @copydoc ogdf::List#chooseIterator
 	const_iterator chooseIterator(
-			std::function<bool(const E&)> includeElement = [](const E&) { return true; },
+			const std::function<bool(const E&)>& includeElement = [](const E&) { return true; },
 			bool isFastTest = true) const {
 		return chooseIteratorFrom(*this, includeElement, isFastTest);
 	}
 
 	//! @copydoc #chooseIterator
 	iterator chooseIterator(
-			std::function<bool(const E&)> includeElement = [](const E&) { return true; },
+			const std::function<bool(const E&)>& includeElement = [](const E&) { return true; },
 			bool isFastTest = true) {
 		return chooseIteratorFrom(*this, includeElement, isFastTest);
 	}
 
 	//! @copydoc ogdf::List#chooseElement
 	const_reference chooseElement(
-			std::function<bool(const E&)> includeElement = [](const E&) { return true; },
+			const std::function<bool(const E&)>& includeElement = [](const E&) { return true; },
 			bool isFastTest = true) const {
 		const_iterator result = chooseIterator(includeElement, isFastTest);
 		OGDF_ASSERT(result.valid());
@@ -786,7 +786,7 @@ public:
 
 	//! @copydoc #chooseElement
 	reference chooseElement(
-			std::function<bool(const E&)> includeElement = [](const E&) { return true; },
+			const std::function<bool(const E&)>& includeElement = [](const E&) { return true; },
 			bool isFastTest = true) {
 		iterator result = chooseIterator(includeElement, isFastTest);
 		OGDF_ASSERT(result.valid());
@@ -900,7 +900,7 @@ public:
 	/**
 	 * The list \p L is empty afterwards.
 	 */
-	SList<E>& operator=(SList<E>&& L) {
+	SList<E>& operator=(SList<E>&& L) noexcept {
 		m_count = L.m_count;
 		SListPure<E>::operator=(std::move(L));
 		L.m_count = 0;

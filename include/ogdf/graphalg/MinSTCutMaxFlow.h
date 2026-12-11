@@ -219,7 +219,7 @@ private:
 	 * @param frontCut Should be set to true, iff \p startNode is s.
 	 * @param origNode A function which maps the internal nodes to the nodes of the input graph.
 	 */
-	void markCut(node startNode, bool frontCut, std::function<node(node)> origNode) {
+	void markCut(node startNode, bool frontCut, const std::function<node(node)>& origNode) {
 		List<node> queue;
 		queue.pushBack(startNode);
 		m_nodeSet[origNode(startNode)] = (frontCut ? cutType::FRONT_CUT : cutType::BACK_CUT);
@@ -253,8 +253,8 @@ private:
 	 * @param target The target node.
 	 * @param edgeList A list in which the edges of the cut are stored in.
 	 */
-	void computeCut(const Graph& graph, std::function<edge(edge)> origEdge,
-			std::function<node(node)> origNode, const node source, const node target,
+	void computeCut(const Graph& graph, const std::function<edge(edge)>& origEdge,
+			const std::function<node(node)>& origNode, const node source, const node target,
 			List<edge>& edgeList) {
 		m_frontCutCount = 0;
 		m_backCutCount = 0;
