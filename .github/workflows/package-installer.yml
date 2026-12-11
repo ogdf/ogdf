@@ -120,7 +120,7 @@ jobs:
 
   build-macos:
     name: "Build on MacOS"
-    runs-on: macos-15
+    runs-on: macos-latest
     steps:
       - name: Install macos build utils
         shell: bash
@@ -145,7 +145,7 @@ jobs:
 
   test-macos:
     name: "Test on MacOS"
-    runs-on: macos-15
+    runs-on: macos-latest
     needs: [ build-macos ]
     steps:
       - name: Install macos build utils
