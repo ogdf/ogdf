@@ -51,7 +51,10 @@
 #	include <omp.h>
 #endif
 
-#include <ogdf/basic/internal/intrinsics.h>
+#if defined(__SSE2__) || defined(_M_X64) || (defined(_M_IX86_FP) && _M_IX86_FP >= 2)
+#	define OGDF_SPRINGEMBEDDERFREXACT_USE_SSE2
+#	include <emmintrin.h>
+#endif
 
 #include <algorithm>
 
@@ -180,18 +183,13 @@ void SpringEmbedderFRExact::call(GraphAttributes& AG) {
 	Array<DPoint> boundingBox(component.numberOfCCs());
 
 	int i;
-	const bool haveSSE3 = System::cpuSupports(CPUFeature::SSE3);
 	for (i = 0; i < component.numberOfCCs(); ++i) {
 		component.initCC(i);
 
 		if (component.numberOfNodes() >= 2) {
 			initialize(component);
 
-			if (haveSSE3) {
-				mainStep_sse3(component);
-			} else {
-				mainStep(component);
-			}
+			mainStep_sse2(component);
 		}
 
 		double minX, maxX, minY, maxY;
@@ -401,8 +399,8 @@ void SpringEmbedderFRExact::mainStep(ArrayGraph& C) {
 	System::alignedMemoryFree(disp_y);
 }
 
-void SpringEmbedderFRExact::mainStep_sse3(ArrayGraph& C) {
-#ifdef OGDF_SSE3_EXTENSIONS
+void SpringEmbedderFRExact::mainStep_sse2(ArrayGraph& C) {
+#ifdef OGDF_SPRINGEMBEDDERFREXACT_USE_SSE2
 	const int n = C.numberOfNodes();
 
 #	ifdef _OPENMP
@@ -503,8 +501,9 @@ void SpringEmbedderFRExact::mainStep_sse3(ArrayGraph& C) {
 					compute_sd(u);
 				}
 
-				mm_disp_xv = _mm_hadd_pd(mm_disp_xv, mm_disp_xv);
-				mm_disp_yv = _mm_hadd_pd(mm_disp_yv, mm_disp_yv);
+				// add the upper to the lower half (the upper half is not used afterwards)
+				mm_disp_xv = _mm_add_sd(mm_disp_xv, _mm_unpackhi_pd(mm_disp_xv, mm_disp_xv));
+				mm_disp_yv = _mm_add_sd(mm_disp_yv, _mm_unpackhi_pd(mm_disp_yv, mm_disp_yv));
 
 				_mm_store_sd(&disp_x[v], _mm_mul_sd(mm_disp_xv, mm_c_rep));
 				_mm_store_sd(&disp_y[v], _mm_mul_sd(mm_disp_yv, mm_c_rep));

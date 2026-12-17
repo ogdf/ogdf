@@ -216,8 +216,6 @@ lack some of these instructions.
 If you need certain instruction set extensions in portable binaries, set `OGDF_ARCH`
 to the oldest architecture you want to support, e.g., `x86-64-v3` for x86-64 CPUs with AVX2
 (if supported by your compiler).
-Note that OGDF's SSE3 code is only used if the chosen architecture includes SSE3,
-which is usually not the case for the default of x86-64 compilers.
 
 ## System-wide Installation
 
