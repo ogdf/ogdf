@@ -52,7 +52,10 @@ $ cmake .
 -- Performing Test has_mallinfo2
 -- Performing Test has_mallinfo2 - Failed
 -- Performing Test has_sse3_pmmintrin
--- Performing Test has_sse3_pmmintrin - Success
+-- Performing Test has_sse3_pmmintrin - Failed
+-- Performing Test has_sse3_intrin
+-- Performing Test has_sse3_intrin - Failed
+-- SSE3 could not be activated
 -- Performing Test has_linux_cpu_macros
 -- Performing Test has_linux_cpu_macros - Success
 -- Found Doxygen: /bin/doxygen (found version "1.8.13")
@@ -193,6 +196,28 @@ By also setting the `OGDF_USE_ASSERT_EXCEPTIONS_WITH_STACK_TRACE` variable to
 from binutils is installed), or `ON_LIBUNWIND` (if libunwind is installed),
 a stack trace will be part of the exception's `what()` return string.
 As far as we know, this feature only works on Linux.
+
+#### On the target architecture
+
+When compiling with GCC or Clang, the advanced option `OGDF_ARCH` specifies the
+CPU (micro)architecture that is passed to the compiler via `-march`.
+It is empty by default, in which case OGDF does not set `-march` and the default
+of your compiler is used.
+
+If you only run OGDF on the machine you build it on, you can allow the compiler
+to use all instructions supported by your CPU, which may improve the running time:
+
+```
+$ cmake -DOGDF_ARCH=native ../OGDF
+```
+
+Do not distribute binaries that are built this way: they may crash on CPUs that
+lack some of these instructions.
+If you need certain instruction set extensions in portable binaries, set `OGDF_ARCH`
+to the oldest architecture you want to support, e.g., `x86-64-v3` for x86-64 CPUs with AVX2
+(if supported by your compiler).
+Note that OGDF's SSE3 code is only used if the chosen architecture includes SSE3,
+which is usually not the case for the default of x86-64 compilers.
 
 ## System-wide Installation
 
