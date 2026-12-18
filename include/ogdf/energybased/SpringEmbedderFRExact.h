@@ -150,7 +150,9 @@ private:
 
 	void initialize(ArrayGraph& component);
 	void mainStep(ArrayGraph& component);
-	void mainStep_sse3(ArrayGraph& component);
+
+	//! Like mainStep() but uses SSE2 intrinsics if available (on x86), otherwise calls mainStep().
+	void mainStep_sse2(ArrayGraph& component);
 
 #if 0
 	// Fruchterman, Reingold
