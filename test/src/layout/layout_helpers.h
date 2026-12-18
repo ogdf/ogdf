@@ -58,6 +58,7 @@
 #include <limits>
 #include <random>
 #include <set>
+#include <sstream>
 #include <string>
 #include <type_traits>
 
@@ -76,6 +77,17 @@ int drawingCounter = 0;
 #endif
 
 /**
+ * Prints the indented name of a \p measure followed by a colon and sets the
+ * width of std::cout such that the value printed next is right-aligned.
+ */
+inline void printLayoutStatisticsLabel(const std::string& measure) {
+	const int infoLength = 39;
+	const int spaces = infoLength - measure.length() - 2;
+	const std::string indent = "        ";
+	std::cout << indent << measure << ": " << std::setw(spaces);
+}
+
+/**
  * Prints out the layout statistics given by a function called on \p values,
  * usually the mean.
  *
@@ -83,22 +95,19 @@ int drawingCounter = 0;
  * @param measure is the name of the measure that is calculated.
  * @param values are used as a basis for calculation. In general this is the
  * return value of a LayoutStatistics-function applied to some GraphAttributes.
- * @param angularResolution determines whether the angular resolution is
- * calculated instead of the mean.
+ * @param minAngle determines whether the minimum of the \p values (interpreted
+ * as angles in radians) is calculated as a percentage of 2pi instead of the mean.
  */
 template<typename Container, typename = std::enable_if_t<!std::is_arithmetic<Container>::value>>
 inline void printLayoutStatistics(const std::string& measure, const Container& values,
-		bool angularResolution = false) {
-	const int infoLength = 39;
-	const int spaces = infoLength - measure.length() - 2;
-	const std::string indent = "        ";
-	std::cout << indent << measure << ": " << std::setw(spaces);
+		bool minAngle = false) {
+	printLayoutStatisticsLabel(measure);
 
 	if (values.empty()) {
 		std::cout << "N/A" << std::endl;
 	} else {
-		double result = angularResolution ? (Math::minValue(values) * 100) / (2 * Math::pi)
-										  : Math::mean(values);
+		double result =
+				minAngle ? (Math::minValue(values) * 100) / (2 * Math::pi) : Math::mean(values);
 
 		std::cout << std::setprecision(2) << std::fixed << result << std::endl;
 
@@ -111,49 +120,44 @@ inline void printLayoutStatistics(const std::string& measure, const Container& v
 
 // Overload for arithmetic scalars (wrap into an ArrayBuffer<double>)
 template<typename T, typename = std::enable_if_t<std::is_arithmetic<T>::value>>
-inline void printLayoutStatistics(const std::string& measure, T value,
-		bool angularResolution = false) {
+inline void printLayoutStatistics(const std::string& measure, T value, bool minAngle = false) {
 	ArrayBuffer<double> tmp;
 	tmp.push(static_cast<double>(value));
-	printLayoutStatistics(measure, tmp, angularResolution);
+	printLayoutStatistics(measure, tmp, minAngle);
 }
 
 // Overload NodeArray<T>
 template<typename T>
 inline void printLayoutStatistics(const std::string& measure, const ogdf::NodeArray<T>& nodeArray,
-		bool angularResolution = false) {
-	const std::string indent = "        ";
-
-	// Check if NodeArray is empty
-	if (nodeArray.graphOf() == nullptr || nodeArray.graphOf()->numberOfNodes() == 0) {
-		std::cout << indent << measure << ": N/A" << std::endl;
+		bool minAngle = false) {
+	ArrayBuffer<double> buffer;
+	if (nodeArray.graphOf() == nullptr) {
+		// Print N/A via the container overload
+		printLayoutStatistics(measure, buffer, minAngle);
 		return;
 	}
 
-	ArrayBuffer<double> buffer;
 	for (auto node : nodeArray.graphOf()->nodes) {
 		buffer.push(static_cast<double>(nodeArray[node]));
 	}
-	printLayoutStatistics(measure, buffer, angularResolution);
+	printLayoutStatistics(measure, buffer, minAngle);
 }
 
 // Overload EdgeArray<T>
 template<typename T>
 inline void printLayoutStatistics(const std::string& measure, const ogdf::EdgeArray<T>& edgeArray,
-		bool angularResolution = false) {
-	const std::string indent = "        ";
-
-	// Check if EdgeArray is empty
-	if (edgeArray.graphOf() == nullptr || edgeArray.graphOf()->numberOfEdges() == 0) {
-		std::cout << indent << measure << ": N/A" << std::endl;
+		bool minAngle = false) {
+	ArrayBuffer<double> buffer;
+	if (edgeArray.graphOf() == nullptr) {
+		// Print N/A via the container overload
+		printLayoutStatistics(measure, buffer, minAngle);
 		return;
 	}
 
-	ArrayBuffer<double> buffer;
 	for (auto edge : edgeArray.graphOf()->edges) {
 		buffer.push(static_cast<double>(edgeArray[edge]));
 	}
-	printLayoutStatistics(measure, buffer, angularResolution);
+	printLayoutStatistics(measure, buffer, minAngle);
 }
 
 inline void getRandomLayout(GraphAttributes& GA) {
@@ -252,7 +256,7 @@ inline int64_t callLayout(const string& name, const Graph& G, LayoutModule& L, l
 
 	std::cout << std::endl;
 
-	printLayoutStatistics("angular resolution", LayoutStatistics::angles(GA), true);
+	printLayoutStatistics("minimum angle (% of 2pi)", LayoutStatistics::angles(GA), true);
 	printLayoutStatistics("average edge length", LayoutStatistics::edgeLengths(GA));
 	printLayoutStatistics("average bends per edge", LayoutStatistics::numberOfBends(GA));
 	printLayoutStatistics("average node crossings per edge",
@@ -260,39 +264,35 @@ inline int64_t callLayout(const string& name, const Graph& G, LayoutModule& L, l
 	printLayoutStatistics("average node overlaps per node",
 			LayoutStatistics::numberOfNodeOverlaps(GA));
 	EdgeArray<double> edgeArrayDouble(G, 0.0);
-	printLayoutStatistics("edge length deviation: ",
+	printLayoutStatistics("edge length deviation",
 			LayoutStatistics::edgeLengthDeviation(GA, edgeArrayDouble));
-	printLayoutStatistics("neighbourhood preservation ratio: ",
+	printLayoutStatistics("neighbourhood preservation ratio",
 			LayoutStatistics::neighbourhoodPreservation(GA));
 	Graph gabrielOut = Graph();
-	printLayoutStatistics("calculates gabriel ratio: ",
-			LayoutStatistics::gabrielRatio(GA, gabrielOut));
-	printLayoutStatistics("node resolution: ", LayoutStatistics::nodeResolution(GA));
-	printLayoutStatistics("angular resolution: ", LayoutStatistics::angularResolution(GA));
-	printLayoutStatistics("aspect ratio: ", LayoutStatistics::aspectRatio(GA));
-	printLayoutStatistics("node uniformity: ", LayoutStatistics::nodeUniformity(GA));
-	printLayoutStatistics("edge orthogonality: ", LayoutStatistics::edgeOrthogonality(GA));
+	printLayoutStatistics("gabriel ratio", LayoutStatistics::gabrielRatio(GA, gabrielOut));
+	printLayoutStatistics("node resolution", LayoutStatistics::nodeResolution(GA));
+	printLayoutStatistics("angular resolution", LayoutStatistics::angularResolution(GA));
+	printLayoutStatistics("aspect ratio", LayoutStatistics::aspectRatio(GA));
+	printLayoutStatistics("node uniformity", LayoutStatistics::nodeUniformity(GA));
+	printLayoutStatistics("edge orthogonality", LayoutStatistics::edgeOrthogonality(GA));
 
-	// centerOfMass returns a pair<double,double> -> print directly
+	// centerOfMass returns a point -> print its coordinates as one value
 	{
 		DPoint massCenter = LayoutStatistics::centerOfMass(GA);
-		const std::string indent = "        ";
-		std::cout << indent << "center of mass: (" << massCenter.m_x << ", " << massCenter.m_y
-				  << ")\n";
+		std::ostringstream massCenterStr;
+		massCenterStr << std::setprecision(2) << std::fixed << "(" << massCenter.m_x << ", "
+					  << massCenter.m_y << ")";
+		printLayoutStatisticsLabel("center of mass");
+		std::cout << massCenterStr.str() << std::endl;
 	}
 
-	// closestPairOfPoints returns a scalar -> wrap into container for printLayoutStatistics
-	{
-		ArrayBuffer<double> tmp;
-		tmp.push(LayoutStatistics::closestPairOfPoints(GA));
-		printLayoutStatistics("closest pair of points: ", tmp);
-	}
+	printLayoutStatistics("closest pair of points", LayoutStatistics::closestPairOfPoints(GA));
 
-	printLayoutStatistics("horizontal vertical balance: ",
+	printLayoutStatistics("horizontal vertical balance",
 			LayoutStatistics::horizontalVerticalBalance(GA));
-	printLayoutStatistics("node orthogonality: ", LayoutStatistics::nodeOrthogonality(GA));
-	printLayoutStatistics("average flow: ", LayoutStatistics::averageFlow(GA));
-	printLayoutStatistics("upwards flow: ", LayoutStatistics::upwardsFlow(GA));
+	printLayoutStatistics("node orthogonality", LayoutStatistics::nodeOrthogonality(GA));
+	printLayoutStatistics("average flow", LayoutStatistics::averageFlow(GA));
+	printLayoutStatistics("upwards flow", LayoutStatistics::upwardsFlow(GA));
 	printLayoutStatistics("concentration", LayoutStatistics::concentration(GA));
 
 	// Assert that we do not have any needless bendpoints
@@ -312,8 +312,8 @@ inline int64_t callLayout(const string& name, const Graph& G, LayoutModule& L, l
 	// Assume that any layout algorithm that requires planar graphs or planarize produces planar drawings
 	if (algoPlanarizes || algoRequiresPlanar) {
 		int crossingNumber = Math::sum(LayoutStatistics::numberOfCrossings(GA)) / 2;
-		std::cout << "        "
-				  << "crossing number: " << std::setw(22) << crossingNumber << std::endl;
+		printLayoutStatisticsLabel("crossing number");
+		std::cout << crossingNumber << std::endl;
 
 		// When our layout algorithms produce nodes that are very close together, the crossing test fails
 		// due to imprecision. Limit checking it to instances where this does not happen. This limit value
