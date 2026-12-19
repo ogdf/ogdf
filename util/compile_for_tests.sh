@@ -41,10 +41,6 @@ fi
 
 set -o pipefail
 
-if [ -z "$OGDF_KEEP_TMP" ]; then
-	trap "rm -rf $tmp/CMakeFiles $tmp/libOGDF.a $tmp/libCOIN.a" EXIT
-fi
-
 #detect OS
 unamestr=`uname`
 
@@ -57,6 +53,10 @@ tmp=`realpath $6`
 sourcedir=`realpath $5`
 
 mkdir -p $tmp
+
+if [ -z "$OGDF_KEEP_TMP" ]; then
+	trap "rm -rf $tmp/CMakeFiles $tmp/libOGDF.a $tmp/libCOIN.a" EXIT
+fi
 export CCACHE_BASEDIR="$sourcedir"
 
 # CMake config according to the arguments
