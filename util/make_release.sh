@@ -248,7 +248,7 @@ fi
 REL_PORTING_GUIDE="$PORTING_DIR/$RELEASE_LCNAME.md"
 if test -f "$REL_PORTING_GUIDE"
 then
-  fixthat "$REL_PORTING_GUIDE already exists. Expecting release notes in $UNREL_PORTING_GUIDE."
+  fixthat "$REL_PORTING_GUIDE already exists. Expecting the porting guide in $UNREL_PORTING_GUIDE."
 fi
 
 cat >"$REL_PORTING_GUIDE" <<EOF
