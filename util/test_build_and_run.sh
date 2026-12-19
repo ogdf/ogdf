@@ -21,7 +21,7 @@ check_ret() {
 	msg="$1"
 	shift
 	echo "$msg via $@"
-	eval "$@"
+	"$@"
 	ret=$?
 	if [ $ret != 0 ]; then
 		echo "$msg failed with exit code $ret"
