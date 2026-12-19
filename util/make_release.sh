@@ -192,7 +192,7 @@ EOF
 yessir
 
 ### Get names of last and new release
-git fetch --quiet --tags $GITHUB_URL || "git fetch failed."
+git fetch --quiet --tags $GITHUB_URL || die "git fetch failed."
 LAST_RELEASE_TAG="$(git tag --list '*-[0-9][0-9][0-9][0-9][0-9][0-9]' | sort -t"-" -k"2" | tail -n1)"
 if test -z "$LAST_RELEASE_TAG"
 then
