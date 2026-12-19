@@ -80,7 +80,7 @@ dir=$1/test/bin
 make_tmpdir $0 $1
 
 tests=$($OGDF_FIND $dir -maxdepth 1 -type f -executable -printf '%f\n')
-count=$(echo "$tests" | wc -l)
+count=$(echo -n "$tests" | grep -c "^")
 
 if [ $count == 0 ]
 then
