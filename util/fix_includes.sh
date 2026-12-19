@@ -254,7 +254,7 @@ fi
 
 if [ $fix_ret != 0 ]; then
   echo "Warning: fix_includes exited with code $fix_ret"
-  exit $ret
+  exit $fix_ret
 fi
 
 # To test:
