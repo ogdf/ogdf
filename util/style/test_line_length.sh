@@ -10,7 +10,7 @@ TABSIZE=8
 LENGTH=200
 TABS="$((LENGTH/TABSIZE))"
 CHARS="$((LENGTH-TABS*TABSIZE))"
-regex="(\\t|.{$TABSIZE}){$TABS}.{$CHARS}"
+regex="(\\t|.{$TABSIZE}){$TABS}.{$((CHARS+1))}"
 
 files="$(git ls-files CMakeLists.txt cmake README.md 'doc/*.md' util | $OGDF_XARGS grep -l -P "$regex")"
 
