@@ -30,7 +30,7 @@ Get-ChildItem "test\bin\$dir" -Filter *.exe | Foreach-Object {
 		param($filename)
 		$testlog = & "test\bin\$using:dir\$filename" --break-on-failure --reporter=crash 2>&1
 		If (-Not $?) {
-			$errors = Select-String -InputObject $testlog -Pattern "^#" -Context 1,5
+			$errors = $testlog | Select-String -Pattern "^#" -Context 1,5
 			If (-Not $errors) {
 				$errors = Write-Output -InputObject $testlog | Select-Object -Last 10
 			}
