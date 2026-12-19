@@ -1,4 +1,4 @@
-#/usr/bin/env sh
+#!/usr/bin/env sh
 #
 # If you want to change a commit within a reviewed branch, use this
 # script as follows:

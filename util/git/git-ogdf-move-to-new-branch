@@ -1,4 +1,4 @@
-#/usr/bin/env sh
+#!/usr/bin/env sh
 #
 # If you accidentally commited to master instead of a new branch,
 # use this script with a new branch as argument. Then the commits
