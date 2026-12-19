@@ -370,7 +370,7 @@ To publish the release, do the following steps:
  2. Add $RELEASE_NAME page in ogdf.net's Wordpress
      * Look at the last release page as a "template"
      * Upload file $SRCZIP
-     * Copy the release notes (e.g. from the output of "grip $REL_PORTING_GUIDE")
+     * Copy the release notes (e.g. from the output of "grip $RELNOTES_NEW")
      * Rewrite beginning as "Today we have released"...
      * Update links from the release notes, e.g., to the porting guide
      * Use category "release"
