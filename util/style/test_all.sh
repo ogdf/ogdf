@@ -4,11 +4,11 @@
 #
 # Author: Simon D. Fink
 
-prog_args="$@"
+prog_args=("$@")
 
 run_test() {
   echo "Running $1"
-  util/style/$1 "$prog_args"
+  util/style/$1 "${prog_args[@]}"
   status=$?
   if [ $status -ne 0 ]; then
     echo "$1 failed with exit code $status, aborting."
