@@ -98,13 +98,17 @@ SRC_DIRS=( "${SRC_DIRS[@]//.h/.cpp}" )
 echo "Will process the following ${#SRC_DIRS[@]} files/directories:"
 printf "\t%s\n" "${SRC_DIRS[@]}"
 
-readarray -t SRC_DIRS < <(for d in "${SRC_DIRS[@]}"; do
-  if ! realpath --canonicalize-existing "$d"; then
-    echo "One of the given paths does not exist!" >&2
+for d in "${SRC_DIRS[@]}"; do
+  if ! realpath --canonicalize-existing "$d" > /dev/null; then
+    echo "The given path $d does not exist!" >&2
     usage >&2
     rm -rf src/ogdf/iwyu-dummy
     exit 255
   fi
+done
+
+readarray -t SRC_DIRS < <(for d in "${SRC_DIRS[@]}"; do
+  realpath "$d"
   d="${d//src\/ogdf/src\/ogdf\/iwyu-dummy}"
   if [ -e "$d" ]; then
       realpath "$d"
