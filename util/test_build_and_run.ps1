@@ -29,7 +29,7 @@ Get-ChildItem "test\bin\$dir" -Filter *.exe | Foreach-Object {
 	$ScriptBlock = {
 		param($filename)
 		$testlog = & "test\bin\$using:dir\$filename" --break-on-failure --reporter=crash 2>&1
-		If (-Not $?) {
+		If ($LASTEXITCODE -ne 0) {
 			$errors = $testlog | Select-String -Pattern "^#" -Context 1,5
 			If (-Not $errors) {
 				$errors = Write-Output -InputObject $testlog | Select-Object -Last 10
@@ -47,7 +47,7 @@ Get-ChildItem "doc\examples" -Recurse -Filter ex-*.exe -Exclude ex-multilevelmix
 	$ScriptBlock = {
 		param($filename)
 		& "$filename"
-		If (-Not $?) {
+		If ($LASTEXITCODE -ne 0) {
 			Write-Error -ErrorAction Stop -Message "Example Error: $filename`r`n"
 		}
 	}
