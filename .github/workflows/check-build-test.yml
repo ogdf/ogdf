@@ -463,7 +463,7 @@ jobs:
       - name: Set-up ccache HTTP proxy
         uses: ./.github/actions/ccache-proxy
       - name: Test ${{ matrix.mode }} build and run
-        run: powershell util\test_build_and_run.ps1 ${{ matrix.mode == 'debug' && '-debug' }}
+        run: powershell util\test_build_and_run.ps1 ${{ matrix.mode == 'debug' && '-debug' || '' }}
         env:
           CMAKE_C_COMPILER_LAUNCHER: ccache.exe
           CMAKE_CXX_COMPILER_LAUNCHER: ccache.exe

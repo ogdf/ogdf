@@ -6,7 +6,7 @@
 
 . util/util-functions.sh || exit 123
 
-if [ "$#" -lt 3 ]
+if [ "$#" -lt 4 ]
 then
 	echo "Usage: $0 <1st> <2nd> <3rd> <4th> [cmake arguments]"
 	echo
@@ -21,7 +21,7 @@ check_ret() {
 	msg="$1"
 	shift
 	echo "$msg via $@"
-	eval "$@"
+	"$@"
 	ret=$?
 	if [ $ret != 0 ]; then
 		echo "$msg failed with exit code $ret"

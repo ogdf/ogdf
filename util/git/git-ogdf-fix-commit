@@ -1,4 +1,4 @@
-#/usr/bin/env sh
+#!/usr/bin/env sh
 #
 # If you want to change a commit within a reviewed branch, use this
 # script as follows:
@@ -53,7 +53,7 @@ EOF
 	echo "$COMMITSHA" > "$MODEFILE"
 	echo "$FEATUREBRANCH" >> "$MODEFILE"
 	cat <<EOF
-================================================================'
+================================================================
 
 The commit to change ($COMMITSHA) is checked out.
 Make your changes and stage all changes you want to apply
@@ -69,7 +69,7 @@ else # finish
 	COMMITSHA="$(head -n 1 "$MODEFILE")"
 	FEATUREBRANCH="$(tail -n 1 "$MODEFILE")"
 
-	if [ -z "$COMMITSHA" ]
+	if [ -n "$1" ]
 	then
 		cat <<EOF
 There is already a fix-commit session in progress
@@ -87,8 +87,8 @@ and that's it.
 If you want to abort the fix-commit session instead, make sure
 you have no uncommited changes and run
 
-	rm \"$MODEFILE\"
-	git checkout \"$FEATUREBRANCH\"
+	rm "$MODEFILE"
+	git checkout "$FEATUREBRANCH"
 EOF
 		exit 1
 	else
@@ -100,8 +100,8 @@ EOF
 			exit 2
 		fi
 
-		git commit --amend &&
-		git rebase --onto HEAD "$COMMITSHA" "$FEATUREBRANCH"
+		git commit --amend || exit
 		rm -f "$MODEFILE"
+		git rebase --onto HEAD "$COMMITSHA" "$FEATUREBRANCH"
 	fi
 fi

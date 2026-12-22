@@ -19,8 +19,8 @@ registry="$1"
 shift
 
 [[ -n "$1" ]] || die "$(usage)"
-if [[ "$1" =~ ^{gcc,clang}:[0-9][0-9\.]*$ ]]; then
-  echo "Warning: Image not of the form ^{gcc,clang}:[0-9][0-9\.]*$"
+if ! [[ "$1" =~ ^(gcc|clang):[0-9][0-9.]*$ ]]; then
+  echo "Warning: Image not of the form ^(gcc|clang):[0-9][0-9.]*$"
   echo "and hence untested. Proceed with caution."
 fi
 base="$(echo "$1" | cut -d":" -f1)"

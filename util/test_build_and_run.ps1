@@ -29,8 +29,8 @@ Get-ChildItem "test\bin\$dir" -Filter *.exe | Foreach-Object {
 	$ScriptBlock = {
 		param($filename)
 		$testlog = & "test\bin\$using:dir\$filename" --break-on-failure --reporter=crash 2>&1
-		If (-Not $?) {
-			$errors = Select-String -InputObject $testlog -Pattern "^#" -Context 1,5
+		If ($LASTEXITCODE -ne 0) {
+			$errors = $testlog | Select-String -Pattern "^#" -Context 1,5
 			If (-Not $errors) {
 				$errors = Write-Output -InputObject $testlog | Select-Object -Last 10
 			}
@@ -40,21 +40,21 @@ Get-ChildItem "test\bin\$dir" -Filter *.exe | Foreach-Object {
 	}
 
 	$name = $_.BaseName
-	Start-Job -Name "$id $name" -Init ([ScriptBlock]::Create("Set-Location $pwd")) -Scrip $ScriptBlock -ArgumentList $_ | select State, Name
+	Start-Job -Name "$id $name" -Init ([ScriptBlock]::Create("Set-Location '$pwd'")) -Scrip $ScriptBlock -ArgumentList $_.Name | select State, Name
 }
 
 Get-ChildItem "doc\examples" -Recurse -Filter ex-*.exe -Exclude ex-multilevelmixer*.exe | Foreach-Object {
 	$ScriptBlock = {
 		param($filename)
 		& "$filename"
-		If (-Not $?) {
+		If ($LASTEXITCODE -ne 0) {
 			Write-Error -ErrorAction Stop -Message "Example Error: $filename`r`n"
 		}
 	}
 
 	$name = $_.BaseName
 	$dir = $_.DirectoryName
-	Start-Job -Name "$id $name" -Init ([ScriptBlock]::Create("Set-Location $dir\..")) -Scrip $ScriptBlock -ArgumentList $_ | select State, Name
+	Start-Job -Name "$id $name" -Init ([ScriptBlock]::Create("Set-Location '$dir\..'")) -Scrip $ScriptBlock -ArgumentList $_.FullName | select State, Name
 }
 
 $errorCode = 0

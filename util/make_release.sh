@@ -192,7 +192,7 @@ EOF
 yessir
 
 ### Get names of last and new release
-git fetch --quiet --tags $GITHUB_URL || "git fetch failed."
+git fetch --quiet --tags $GITHUB_URL || die "git fetch failed."
 LAST_RELEASE_TAG="$(git tag --list '*-[0-9][0-9][0-9][0-9][0-9][0-9]' | sort -t"-" -k"2" | tail -n1)"
 if test -z "$LAST_RELEASE_TAG"
 then
@@ -248,7 +248,7 @@ fi
 REL_PORTING_GUIDE="$PORTING_DIR/$RELEASE_LCNAME.md"
 if test -f "$REL_PORTING_GUIDE"
 then
-  fixthat "$REL_PORTING_GUIDE already exists. Expecting release notes in $UNREL_PORTING_GUIDE."
+  fixthat "$REL_PORTING_GUIDE already exists. Expecting the porting guide in $UNREL_PORTING_GUIDE."
 fi
 
 cat >"$REL_PORTING_GUIDE" <<EOF
@@ -370,7 +370,7 @@ To publish the release, do the following steps:
  2. Add $RELEASE_NAME page in ogdf.net's Wordpress
      * Look at the last release page as a "template"
      * Upload file $SRCZIP
-     * Copy the release notes (e.g. from the output of "grip $REL_PORTING_GUIDE")
+     * Copy the release notes (e.g. from the output of "grip $RELNOTES_NEW")
      * Rewrite beginning as "Today we have released"...
      * Update links from the release notes, e.g., to the porting guide
      * Use category "release"

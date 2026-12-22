@@ -10,16 +10,16 @@ docker login MY_CONTAINER_REGISTRY
 ```
 
 Then invoke the build script, using the registry and the tag of the base image
-as arguments. Examples:
+and the Debian release name as arguments. Examples:
 ```
 # for Docker Hub, user ogdf:
-./build.sh ogdf gcc:10
+./build.sh ogdf gcc:13 bookworm
 
 # or, for a different container registry:
-./build.sh MY_CONTAINER_REGISTRY/ogdf gcc:10
+./build.sh MY_CONTAINER_REGISTRY/ogdf gcc:13 bookworm
 ```
 
-This will fetch the gcc:10 base image from Docker Hub, install the libraries
+This will fetch the gcc:13-bookworm base image from Docker Hub, install the libraries
 necessary for the OGDF on top of it, and publish the new image.
 
 If the base image is of the form 'clang:{version number}', first build a clang

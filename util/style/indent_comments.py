@@ -30,7 +30,7 @@ for line in fi.input(files=args.filename, inplace=args.inplace):
                 file=sys.stderr)
             broken = True
             if args.fix:
-                print(indent, "*", line.strip())
+                print(f"{indent} * {line.strip()}".rstrip())
 
         elif args.fix:
             print(indent, m.group(2))  # inserts single space between args
