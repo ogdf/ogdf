@@ -306,11 +306,13 @@ protected:
 	void splitInMinorTypes(const SListPure<adjEntry>& externalFacePath, int marker);
 
 	//! Extracts external subgraph from node \p stop to ancestors of node with DFI \p root (without bundles)
-	void extractExternalSubgraph(const node stop, int root, SListPure<int>& externalStartnodes,
+	//! Returns the largest DFI of any ancestor reached by these paths.
+	int extractExternalSubgraph(const node stop, int root, SListPure<int>& externalStartnodes,
 			SListPure<node>& externalEndnodes);
 	//! Extracts external subgraph from node \p stop to ancestors of node with DFI \p root (with bundles)
-	void extractExternalSubgraphBundles(const node stop, int root,
-			SListPure<edge>& externalSubgraph, int nodeMarker);
+	//! Returns the largest DFI of any ancestor reached by these paths.
+	int extractExternalSubgraphBundles(const node stop, int root, SListPure<edge>& externalSubgraph,
+			int nodeMarker);
 
 	//! Extracts pertinent subgraph from all wNodes to \a V (without bundles)
 #if 1

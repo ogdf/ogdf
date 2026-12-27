@@ -473,6 +473,28 @@ go_bandit([]() {
 		describeModule("Boyer-Myrvold", bm);
 		describeDestructiveBoyerMyrvold();
 
+		it("finds a subdivision when the first structure yields only a skipped E2 minor", []() {
+			Graph G;
+			customGraph(G, 6,
+					{{0, 1}, {1, 2}, {2, 0}, {2, 3}, {3, 4}, {4, 2}, {5, 4}, {5, 3}, {5, 1}, {0, 4},
+							{0, 3}});
+			BoyerMyrvold boyerMyrvold;
+			for (bool bundles : {false, true}) {
+				for (bool limitStructures : {false, true}) {
+					SList<KuratowskiWrapper> output;
+					bool planar = boyerMyrvold.planarEmbed(G, output, 1, bundles, limitStructures);
+					AssertThat(planar, IsFalse());
+					AssertThat(output.size(), Equals(1));
+					EdgeArray<int> used(G, 0);
+					for (edge e : output.front().edgeList) {
+						used[e] = 1;
+					}
+					AssertThat(ExtractKuratowskis::whichKuratowskiArray(G, used),
+							Equals(ExtractKuratowskis::KuratowskiType::K33));
+				}
+			}
+		});
+
 		it("transforms based on the right graph, when it's a GraphCopySimple", []() {
 			Graph G;
 			randomRegularGraph(G, 10, 6);
