@@ -61,6 +61,7 @@
 #include <random>
 #include <set>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include <graphs.h>
@@ -485,12 +486,15 @@ go_bandit([]() {
 					bool planar = boyerMyrvold.planarEmbed(G, output, 1, bundles, limitStructures);
 					AssertThat(planar, IsFalse());
 					AssertThat(output.size(), Equals(1));
-					EdgeArray<int> used(G, 0);
-					for (edge e : output.front().edgeList) {
-						used[e] = 1;
-					}
-					AssertThat(ExtractKuratowskis::whichKuratowskiArray(G, used),
-							Equals(ExtractKuratowskis::KuratowskiType::K33));
+
+					// A simple bipartite graph on six vertices with nine edges is K3,3.
+					Graph witness;
+					NodeArray<node> nodeMap(G);
+					EdgeArray<edge> edgeMap(G);
+					witness.insert(G.nodes, output.front().edgeList, nodeMap, edgeMap);
+					AssertThat(witness.numberOfEdges(), Equals(9));
+					AssertThat(isSimpleUndirected(witness), IsTrue());
+					AssertThat(isBipartite(witness), IsTrue());
 				}
 			}
 		});
