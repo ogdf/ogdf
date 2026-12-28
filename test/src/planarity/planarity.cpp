@@ -61,6 +61,7 @@
 #include <random>
 #include <set>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include <graphs.h>
@@ -472,6 +473,31 @@ go_bandit([]() {
 		BoyerMyrvold bm;
 		describeModule("Boyer-Myrvold", bm);
 		describeDestructiveBoyerMyrvold();
+
+		it("finds a subdivision when the first structure yields only a skipped E2 minor", []() {
+			Graph G;
+			customGraph(G, 6,
+					{{0, 1}, {1, 2}, {2, 0}, {2, 3}, {3, 4}, {4, 2}, {5, 4}, {5, 3}, {5, 1}, {0, 4},
+							{0, 3}});
+			BoyerMyrvold boyerMyrvold;
+			for (bool bundles : {false, true}) {
+				for (bool limitStructures : {false, true}) {
+					SList<KuratowskiWrapper> output;
+					bool planar = boyerMyrvold.planarEmbed(G, output, 1, bundles, limitStructures);
+					AssertThat(planar, IsFalse());
+					AssertThat(output.size(), Equals(1));
+
+					// A simple bipartite graph on six vertices with nine edges is K3,3.
+					Graph witness;
+					NodeArray<node> nodeMap(G);
+					EdgeArray<edge> edgeMap(G);
+					witness.insert(G.nodes, output.front().edgeList, nodeMap, edgeMap);
+					AssertThat(witness.numberOfEdges(), Equals(9));
+					AssertThat(isSimpleUndirected(witness), IsTrue());
+					AssertThat(isBipartite(witness), IsTrue());
+				}
+			}
+		});
 
 		it("transforms based on the right graph, when it's a GraphCopySimple", []() {
 			Graph G;

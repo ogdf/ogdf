@@ -41,6 +41,8 @@
 #include <ogdf/planarity/boyer_myrvold/BoyerMyrvoldPlanar.h>
 #include <ogdf/planarity/boyer_myrvold/FindKuratowskis.h>
 
+#include <algorithm>
+
 namespace ogdf {
 
 
@@ -512,11 +514,12 @@ void FindKuratowskis::splitInMinorTypes(const SListPure<adjEntry>& externalFaceP
 	}
 }
 
-// extracts and adds external subgraph from stopnode to ancestors of the node with dfi root
-// to edgelist, nodeMarker is used as a visited flag. returns the endnode with lowest dfi.
-void FindKuratowskis::extractExternalSubgraph(const node stop, int root,
+// Record the start and end nodes of external paths to ancestors of the node with DFI root.
+int FindKuratowskis::extractExternalSubgraph(const node stop, int root,
 		SListPure<int>& externalStartnodes, SListPure<node>& externalEndnodes) {
+	int maxDFI = 0;
 	if (m_leastAncestor[stop] < root) {
+		maxDFI = m_leastAncestor[stop];
 		externalStartnodes.pushBack(m_dfi[stop]);
 		externalEndnodes.pushBack(m_nodeFromDFI[m_leastAncestor[stop]]);
 	}
@@ -528,14 +531,16 @@ void FindKuratowskis::extractExternalSubgraph(const node stop, int root,
 			break;
 		}
 
+		maxDFI = std::max(maxDFI, lowpoint);
 		externalStartnodes.pushBack(m_dfi[temp]);
 		externalEndnodes.pushBack(m_nodeFromDFI[lowpoint]);
 	}
+	return maxDFI;
 }
 
 // extract and add external subgraph from stopnode to ancestors of the node with dfi root
-// to edgelist, nodeMarker is used as a visited flag. returns the endnode with lowest dfi.
-void FindKuratowskis::extractExternalSubgraphBundles(const node stop, int root,
+// to edgelist, nodeMarker is used as a visited flag.
+int FindKuratowskis::extractExternalSubgraphBundles(const node stop, int root,
 		SListPure<edge>& externalSubgraph, int nodeMarker) {
 #ifdef OGDF_DEBUG
 	for (node v : m_g.nodes) {
@@ -543,6 +548,7 @@ void FindKuratowskis::extractExternalSubgraphBundles(const node stop, int root,
 	}
 #endif
 
+	int maxDFI = 0;
 	ArrayBuffer<node> stack; // stack for dfs-traversal
 	stack.push(stop);
 	while (!stack.empty()) {
@@ -563,6 +569,7 @@ void FindKuratowskis::extractExternalSubgraphBundles(const node stop, int root,
 			// go along backedges to ancestor (ignore virtual nodes)
 			if (m_dfi[temp] < root && m_dfi[temp] > 0) {
 				OGDF_ASSERT(m_edgeType[adj->theEdge()] == BoyerMyrvoldEdgeType::Back);
+				maxDFI = std::max(maxDFI, m_dfi[temp]);
 				externalSubgraph.pushBack(adj->theEdge());
 			} else if (v != stop && m_dfi[temp] >= m_dfi[v]) {
 				// set flag and push unvisited nodes
@@ -584,6 +591,7 @@ void FindKuratowskis::extractExternalSubgraphBundles(const node stop, int root,
 			stack.push(m_nodeFromDFI[-m_dfi[temp]]);
 		}
 	}
+	return maxDFI;
 }
 
 // extract pertinent paths from all w-nodes to k.V to edgelist
@@ -761,16 +769,13 @@ void FindKuratowskis::addKuratowskiStructure(const node currentNode, const node 
 	extractExternalFacePath(k.externalFacePath, k.highestFacePath, m_nodeMarker, m_nodeMarker - 2);
 
 	// extract external subgraph from stopX and stopY to ancestors of R
+	int maxX, maxY;
 	if (m_bundles) {
-		extractExternalSubgraphBundles(k.stopX, k.V_DFI, k.externalSubgraph, ++m_nodeMarker);
+		maxX = extractExternalSubgraphBundles(k.stopX, k.V_DFI, k.externalSubgraph, ++m_nodeMarker);
+		maxY = extractExternalSubgraphBundles(k.stopY, k.V_DFI, k.externalSubgraph, ++m_nodeMarker);
 	} else {
-		extractExternalSubgraph(k.stopX, k.V_DFI, k.stopXStartnodes, k.stopXEndnodes);
-	}
-
-	if (m_bundles) {
-		extractExternalSubgraphBundles(k.stopY, k.V_DFI, k.externalSubgraph, ++m_nodeMarker);
-	} else {
-		extractExternalSubgraph(k.stopY, k.V_DFI, k.stopYStartnodes, k.stopYEndnodes);
+		maxX = extractExternalSubgraph(k.stopX, k.V_DFI, k.stopXStartnodes, k.stopXEndnodes);
+		maxY = extractExternalSubgraph(k.stopY, k.V_DFI, k.stopYStartnodes, k.stopYEndnodes);
 	}
 
 	// pass pertinent nodes in the lists of possible different minor-types
@@ -781,6 +786,21 @@ void FindKuratowskis::addKuratowskiStructure(const node currentNode, const node 
 		extractPertinentSubgraphBundles(k.wNodes, k.V, k.pertinentSubgraph, ++m_nodeMarker);
 	} else {
 		extractPertinentSubgraph(k.wNodes /*,k.V*/);
+	}
+
+	// An E2-only structure would consume the limit even though extraction
+	// skips it. Process its backedges above before continuing the search.
+	if (m_embeddingGrade > 0 && pBM->m_avoidE2Minors && k.wNodes.size() == 1
+			&& k.externE.size() == 1) {
+		const WInfo& info = k.wNodes.front();
+		// With Z = W and the highest XY path joining the stops, only E2
+		// applies if every Z path ends strictly below all X and Y endpoints.
+		if (info.minorType == static_cast<int>(WInfo::MinorType::E)
+				&& k.externE.front().theNode == info.w && (*info.highestXYPath)[0]->theNode() == k.stopX
+				&& info.highestXYPath->top()->theNode() == k.stopY
+				&& !pBM->externallyActive(info.w, std::max(maxX, maxY) + 1)) {
+			return;
+		}
 	}
 
 	// add Kuratowski to KuratowskisOnNode
